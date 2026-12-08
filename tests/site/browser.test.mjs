@@ -219,6 +219,23 @@ try {
   await page.locator("#cwt-mother").selectOption("mexh");
   await waitCwtIdle(page);
   check((await stackDomain(page)).computations > computationsBefore, "Changing the mother wavelet recomputes CWT");
+  const scalogramPixels = () => page.locator("#seeg-scalogram-rows canvas").first().evaluate((canvas) => {
+    const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+    let hash = 0;
+    for (let i = 0; i < pixels.length; i += 97) hash = (hash * 31 + pixels[i]) >>> 0;
+    return hash;
+  });
+  const beforeFilter = { pixels: await scalogramPixels(), computations: (await stackDomain(page)).computations };
+  await page.locator("#seeg-bp-low").fill("30");
+  await page.locator("#seeg-bp-high").fill("60");
+  await page.locator("#seeg-bp-high").dispatchEvent("change");
+  if (!(await page.locator("#seeg-bp").isChecked())) await page.locator("#seeg-bp").check();
+  await waitCwtIdle(page);
+  await nextFrame();
+  check((await stackDomain(page)).computations > beforeFilter.computations, "Band-pass filter recomputes the CWT");
+  check((await scalogramPixels()) !== beforeFilter.pixels, "Band-pass filter changes the scalogram");
+  await page.locator("#seeg-bp").uncheck();
+  await waitCwtIdle(page);
 
   // --- Recruitment → sEEG link -------------------------------------------------------
   await page.locator("#edf-recruitment").scrollIntoViewIfNeeded();
@@ -281,8 +298,10 @@ try {
   await plain.locator("#mri-viewer").scrollIntoViewIfNeeded();
   await plain.waitForFunction(() => ["true", "placeholder"].includes(document.querySelector("#mri-viewer-grid")?.dataset.ready), null, { timeout: 30000 });
   const state = await plain.locator("#mri-viewer-grid").getAttribute("data-ready");
-  check(state === "true" || await plain.locator("#mri-placeholder").isVisible(), "Missing MRI volume shows the placeholder");
-  check(plainErrors.length === 0, `No page errors without the MRI volume: ${plainErrors.join(" | ")}`);
+  const published = (await (await fetch(`${BASE}/data/mri/volume.json`)).status) === 200;
+  if (published) check(state === "true", "Published MRI volume loads in the viewer");
+  else check(await plain.locator("#mri-placeholder").isVisible(), "Missing MRI volume shows the placeholder");
+  check(plainErrors.length === 0, `No page errors with the real data: ${plainErrors.join(" | ")}`);
   console.log(`Browser checks passed: ${checks}`);
 } finally {
   if (browser) await browser.close();

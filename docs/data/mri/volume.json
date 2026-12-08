@@ -1,0 +1,117 @@
+{
+  "deface": {
+    "keep_margin_mm": 6.0,
+    "method": "intensity set to 0 farther than keep_margin_mm from brain_mask | artifact_mask"
+  },
+  "format": "derived-mri-volume-u8-v1",
+  "grid": {
+    "d_col_mm": [
+      1.7891544555893117,
+      0.07502238739159921,
+      -0.14851848726672656
+    ],
+    "d_row_mm": [
+      -0.10629535539497657,
+      1.7492699242589593,
+      -0.39688259615341404
+    ],
+    "d_slice_mm": [
+      0.14248433441997577,
+      0.4496284290599988,
+      1.943587530885992
+    ],
+    "downsample_factor": 2,
+    "index_order": "(k, i, j) = (slice, row, column), C order, uint8",
+    "origin_mm": [
+      -115.08098159663642,
+      -129.77916849925234,
+      -66.42150815127953
+    ],
+    "patient_frame": "DICOM LPS: +x Left, +y Posterior, +z Superior",
+    "shape": [
+      96,
+      128,
+      128
+    ],
+    "spacing_mm": [
+      1.9999999999973932,
+      1.7968749999999898,
+      1.796875000000005
+    ]
+  },
+  "notes": "Derived, defaced, downsampled research/education view. Not for diagnosis. Axis-aligned voxel-grid reslices, not true anatomical planes.",
+  "sha256": {
+    "anomaly.u8.bin": "4718776f051ed1ea30b53f6d4ef14e6ed2a5185aafd9271c6793eabad6e690ae",
+    "heterogeneity.u8.bin": "45a404c2dd90300ccad212040eb254f04acf7a5214bdced2ba3d2f168eef4f90",
+    "masks.u8.bin": "f40122cbbdd3286e8cc51e038d6628a3f06ded1f85b9769ed3c18b0f8b0cae52",
+    "t1.u8.bin": "3cbf5ffb57aaebc91973f58d0446e5f0c5f48f126df4b9b5d7bd0bb10c8d41eb",
+    "t2.u8.bin": "d219e3aa2522bc171059a79469ca65542bda39973195c408910ca3a21871fb9c"
+  },
+  "source_grid": {
+    "note": "T2 resampled onto this grid with the DICOM affines (trilinear)",
+    "series": "T1 MPRAGE (series grid)",
+    "shape": [
+      192,
+      256,
+      256
+    ]
+  },
+  "sources": {
+    "dicom_published": false,
+    "npz": "multimodal_result/structural_anomaly.npz",
+    "npz_sha256": "e4565cf5d0009e71f19e5f72e4a5c9cd68290830a15f9990356a517d2336788a"
+  },
+  "volumes": {
+    "anomaly": {
+      "decode": "z = q * scale + offset",
+      "file": "anomaly.u8.bin",
+      "kind": "zmap",
+      "offset": -2.0,
+      "range": [
+        -2.0,
+        10.0
+      ],
+      "scale": 0.047058823529411764,
+      "source": "combined_anomaly"
+    },
+    "heterogeneity": {
+      "decode": "z = q * scale + offset",
+      "file": "heterogeneity.u8.bin",
+      "kind": "zmap",
+      "offset": 0.0,
+      "range": [
+        0.0,
+        4.0
+      ],
+      "scale": 0.01568627450980392,
+      "source": "combined_heterogeneity"
+    },
+    "masks": {
+      "bits": {
+        "artifact": 4,
+        "brain": 1,
+        "csf": 2
+      },
+      "file": "masks.u8.bin",
+      "kind": "bitmask"
+    },
+    "t1": {
+      "default_window_u8": [
+        6,
+        248
+      ],
+      "file": "t1.u8.bin",
+      "kind": "intensity",
+      "quantization": "percentile 0.5..99.5 inside the kept region -> 0..255"
+    },
+    "t2": {
+      "default_window_u8": [
+        2,
+        225
+      ],
+      "file": "t2.u8.bin",
+      "kind": "intensity",
+      "quantization": "percentile 0.5..99.5 inside the kept region -> 0..255"
+    }
+  }
+}

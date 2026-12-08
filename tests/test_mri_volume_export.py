@@ -9,10 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 MRI = DOCS / "data/mri"
-ALLOWED_VOLUME_KEYS = {
-    "format", "note", "privacy", "source_math", "grid", "volumes", "masks", "files",
-    "downsample_factor", "keep_margin_mm", "orientation", "sources",
-}
+# Must stay in sync with ALLOWED_KEYS in scripts/export_mri_volume.py.
+ALLOWED_VOLUME_KEYS = {"format", "grid", "source_grid", "deface", "volumes", "sha256", "sources", "notes"}
 FORBIDDEN_TEXT = ("PatientName", "PatientID", "PatientBirthDate", "StudyDate", "InstitutionName", "AccessionNumber")
 
 
@@ -45,6 +43,8 @@ def test_published_volume_has_only_allowed_metadata():
     assert manifest["derived_mri_volume_published"] is True
     record = manifest["additional_exports"]["mri_volume"]
     assert record["volume_json_sha256"] == hashlib.sha256(volume_json.read_bytes()).hexdigest()
+    assert meta["sources"]["dicom_published"] is False
+    assert meta["deface"]["keep_margin_mm"] > 0
     assert not list(MRI.glob("*.dcm"))
 
 

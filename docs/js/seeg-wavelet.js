@@ -23,7 +23,7 @@ const TEXT = {
     traces: "Трассы", cwt: "CWT", bands: "Мощность по диапазонам, дБ отн. медианы", overview: "Обзор −60…+20 с: тяните окно; нижняя дорожка — интервалы A и B",
     frequency: "Частота, Гц", time: "Время от события, с", power: "log10 амплитуды CWT",
     caption: "Время относительно аннотированного события 10396.445 с (0 с). Линии: бирюзовые — EDF+ аннотации, жёлтая — глобальное τmin, оранжевая — recruitment latency канала. Штриховка — конус влияния: края окна свёртки не интерпретируются как физиология. Отображение не является новой детекцией.",
-    filterCaption: "Трассы отфильтрованы для отображения: Butterworth 2-го порядка HP {lo} Гц + LP {hi} Гц, прямой и обратный проход (нулевая фаза). CWT считается по нефильтрованному сигналу.",
+    filterCaption: "Трассы отфильтрованы для отображения: Butterworth 2-го порядка HP {lo} Гц + LP {hi} Гц, прямой и обратный проход (нулевая фаза). CWT и band power считаются по тому же отфильтрованному сигналу.",
     markerEvent: "EDF+ annotation", markerRecruitment: "Recruitment latency канала", markerEarliest: "Глобальное τmin",
     active: "Активный канал", collapse: "Свернуть", expand: "Развернуть",
     spectrumTitle: "Глобальный wavelet-спектр активного канала", spectrumLead: "Средняя мощность по времени для двух интервалов. Интервалы перетаскиваются на нижней дорожке обзора или задаются ползунками.",
@@ -48,7 +48,7 @@ const TEXT = {
     traces: "Traces", cwt: "CWT", bands: "Band power, dB re median", overview: "Overview −60…+20 s: drag the window; bottom lane holds intervals A and B",
     frequency: "Frequency, Hz", time: "Time from event, s", power: "CWT log10 amplitude",
     caption: "Time relative to the annotated event at 10396.445 s (0 s). Lines: teal = EDF+ annotations, yellow = global τmin, orange = channel recruitment latency. Hatching = cone of influence: convolution edges are not physiology. This display is not a new detection.",
-    filterCaption: "Traces are filtered for display: 2nd-order Butterworth HP {lo} Hz + LP {hi} Hz, forward and backward (zero phase). The CWT uses the unfiltered signal.",
+    filterCaption: "Traces are filtered for display: 2nd-order Butterworth HP {lo} Hz + LP {hi} Hz, forward and backward (zero phase). The CWT and band power use the same filtered signal.",
     markerEvent: "EDF+ annotation", markerRecruitment: "Channel recruitment latency", markerEarliest: "Global τmin",
     active: "Active channel", collapse: "Collapse", expand: "Expand",
     spectrumTitle: "Global wavelet spectrum of the active channel", spectrumLead: "Time-averaged power for two intervals. Drag the intervals on the overview's bottom lane or set them with the sliders.",
@@ -144,7 +144,8 @@ function frequencySettings() {
   return logarithmicFrequencies(S.fmin, S.fmax, Math.round(S.bins));
 }
 
-const cacheKey = (id) => `${id}|${S.mother}|${S.fmin}|${S.fmax}|${Math.round(S.bins)}`;
+// The filter is part of the key: the CWT is computed on the same (optionally band-passed) signal as the traces.
+const cacheKey = (id) => `${id}|${S.mother}|${S.fmin}|${S.fmax}|${Math.round(S.bins)}|${S.bp ? `${S.bpLow}-${S.bpHigh}` : "raw"}`;
 
 function cacheGet(id) {
   const key = cacheKey(id);
@@ -198,7 +199,7 @@ function pump() {
   running = { ...job, id: ++jobId };
   byId("cwt-progress").value = 0;
   updateStatus();
-  worker.postMessage({ id: running.id, values: Float64Array.from(channel.values_uv), sfreq: data.window.sfreq, frequencies: job.frequencies, mother: job.mother });
+  worker.postMessage({ id: running.id, values: Float64Array.from(displaySignal(channel)), sfreq: data.window.sfreq, frequencies: job.frequencies, mother: job.mother });
 }
 
 function requestCwt() {
@@ -1024,6 +1025,7 @@ function bindControls() {
       return;
     }
     Object.assign(S, { bp: enabled, bpLow: low, bpHigh: high });
+    requestCwt();
     scheduleRender();
   };
   for (const id of ["seeg-bp", "seeg-bp-low", "seeg-bp-high"]) byId(id).addEventListener("change", filterInput);

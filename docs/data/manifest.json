@@ -5,8 +5,27 @@
       "script": "scripts/export_electrodes.py",
       "source": "electrode_registration_result/electrode_registration_result.json",
       "source_sha256": "c8b596ce19640e705fff1b357eba81a83aa0bab57ab6f8c011db513924dafd82"
+    },
+    "mri_volume": {
+      "files": {
+        "data/mri/anomaly.u8.bin": "4718776f051ed1ea30b53f6d4ef14e6ed2a5185aafd9271c6793eabad6e690ae",
+        "data/mri/heterogeneity.u8.bin": "45a404c2dd90300ccad212040eb254f04acf7a5214bdced2ba3d2f168eef4f90",
+        "data/mri/masks.u8.bin": "f40122cbbdd3286e8cc51e038d6628a3f06ded1f85b9769ed3c18b0f8b0cae52",
+        "data/mri/t1.u8.bin": "3cbf5ffb57aaebc91973f58d0446e5f0c5f48f126df4b9b5d7bd0bb10c8d41eb",
+        "data/mri/t2.u8.bin": "d219e3aa2522bc171059a79469ca65542bda39973195c408910ca3a21871fb9c"
+      },
+      "keep_margin_mm": 6.0,
+      "npz_sha256": "e4565cf5d0009e71f19e5f72e4a5c9cd68290830a15f9990356a517d2336788a",
+      "script": "scripts/export_mri_volume.py",
+      "volume_json_sha256": "db89eec2e7ef3a3b31b3c879a60088e53c25e02bf192d29a4ef05e4ca1acf350"
     }
   },
+  "derived_mri_spacing_mm": [
+    1.9999999999973932,
+    1.7968749999999898,
+    1.796875000000005
+  ],
+  "derived_mri_volume_published": true,
   "dicom_source_published": false,
   "exported_at": "2026-12-08T16:27:57.966513+00:00",
   "generated_files": [
