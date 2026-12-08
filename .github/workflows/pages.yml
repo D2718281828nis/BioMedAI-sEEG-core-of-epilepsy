@@ -8,8 +8,12 @@ on:
       - "scripts/export_multimodal_lab.py"
       - "scripts/export_seeg_wavelet_data.py"
       - "scripts/export_edf_recruitment.py"
+      - "scripts/export_electrodes.py"
+      - "scripts/export_mri_volume.py"
+      - "electrode_registration_result/electrode_registration_result.json"
       - "tests/site/**"
       - "tests/test_multimodal_lab_export.py"
+      - "tests/test_mri_volume_export.py"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/pages.yml"
@@ -42,7 +46,9 @@ jobs:
       - run: python scripts/export_multimodal_lab.py --check
       - run: python scripts/export_seeg_wavelet_data.py --check
       - run: python scripts/export_edf_recruitment.py --check
-      - run: python -m pytest -q tests/test_multimodal_lab_export.py
+      - run: python scripts/export_electrodes.py --check
+      - run: python scripts/export_mri_volume.py --check
+      - run: python -m pytest -q tests/test_multimodal_lab_export.py tests/test_mri_volume_export.py
       - run: npm run test:graph
       - run: npx playwright install chromium --with-deps
       - run: npm run test:browser

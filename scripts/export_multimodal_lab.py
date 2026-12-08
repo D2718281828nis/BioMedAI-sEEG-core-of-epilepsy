@@ -395,6 +395,13 @@ def export(dicom_dir: Path | None, check_only: bool = False) -> None:
         "npz_source_published": False,
         "generated_files": generated,
     }
+    previous_path = DATA / "manifest.json"
+    if previous_path.is_file():
+        # Keep records written by the other exporters (electrodes, derived MRI volume).
+        previous = read_json(previous_path)
+        for key in ("additional_exports", "derived_mri_volume_published", "derived_mri_spacing_mm"):
+            if key in previous:
+                manifest[key] = previous[key]
     write_json(DATA / "manifest.json", manifest)
     print(f"Exported laboratory data to {DATA} ({image_mode} image mode).")
 

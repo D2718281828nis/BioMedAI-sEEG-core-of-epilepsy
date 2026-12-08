@@ -143,3 +143,59 @@ export function cwtMorlet(input, sfreq, frequencies, { bandwidth = 1.5, center =
     fftLength,
   };
 }
+
+// Edge-affected half-width (s) of the cone of influence: sqrt(2) * scale / sfreq = sqrt(2) * center / f.
+export function coneOfInfluenceSeconds(frequency, mother = "cmor1.5-1.0") {
+  if (!(frequency > 0)) throw new RangeError("frequency must be positive");
+  const center = MOTHER_WAVELETS[mother]?.center;
+  if (center === undefined) throw new RangeError(`Unknown mother wavelet: ${mother}`);
+  return Math.SQRT2 * center / frequency;
+}
+
+export const BANDS = [
+  { id: "delta", low: 1, high: 4 },
+  { id: "theta", low: 4, high: 8 },
+  { id: "alpha", low: 8, high: 13 },
+  { id: "beta", low: 13, high: 30 },
+  { id: "gamma", low: 30, high: 80 },
+  { id: "hfo", low: 80, high: 128 },
+];
+
+// Mean CWT power (dB, 20*log10 amplitude) per band and time sample from a log10-amplitude matrix.
+export function bandPowerSeries(power, width, frequencies, bands = BANDS) {
+  return bands.map((band) => {
+    const rows = [];
+    frequencies.forEach((frequency, row) => { if (frequency >= band.low && frequency < band.high) rows.push(row); });
+    if (!rows.length) return { ...band, rows: 0, values: null };
+    const values = new Float32Array(width);
+    for (let time = 0; time < width; time += 1) {
+      let sum = 0;
+      for (const row of rows) sum += 10 ** (2 * power[row * width + time]);
+      values[time] = 10 * Math.log10(sum / rows.length + 1e-24);
+    }
+    return { ...band, rows: rows.length, values };
+  });
+}
+
+// Time-averaged power (dB) per frequency row over sample range [first, last].
+export function globalSpectrum(power, width, height, first, last) {
+  const lo = Math.max(0, Math.min(first, last));
+  const hi = Math.min(width - 1, Math.max(first, last));
+  const out = new Float64Array(height);
+  for (let row = 0; row < height; row += 1) {
+    let sum = 0;
+    for (let time = lo; time <= hi; time += 1) sum += 10 ** (2 * power[row * width + time]);
+    out[row] = 10 * Math.log10(sum / Math.max(1, hi - lo + 1) + 1e-24);
+  }
+  return out;
+}
+
+export function percentileLimits(power, lowPercent = 2, highPercent = 98) {
+  const stride = Math.max(1, Math.floor(power.length / 100000));
+  const sample = [];
+  for (let index = 0; index < power.length; index += stride) sample.push(power[index]);
+  sample.sort((left, right) => left - right);
+  const low = sample[Math.floor((sample.length - 1) * lowPercent / 100)];
+  const high = sample[Math.floor((sample.length - 1) * highPercent / 100)];
+  return { low, high: high > low ? high : low + 1e-9 };
+}

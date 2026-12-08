@@ -1,4 +1,12 @@
 {
+  "additional_exports": {
+    "electrodes": {
+      "output_sha256": "f17ec52c2bc06f4d71422bc7b1513bff3ceb10de760d10b483790da23d65cb75",
+      "script": "scripts/export_electrodes.py",
+      "source": "electrode_registration_result/electrode_registration_result.json",
+      "source_sha256": "c8b596ce19640e705fff1b357eba81a83aa0bab57ab6f8c011db513924dafd82"
+    }
+  },
   "dicom_source_published": false,
   "exported_at": "2026-12-08T16:27:57.966513+00:00",
   "generated_files": [

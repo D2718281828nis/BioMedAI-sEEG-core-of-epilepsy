@@ -7,8 +7,12 @@ on:
       - "scripts/export_multimodal_lab.py"
       - "scripts/export_seeg_wavelet_data.py"
       - "scripts/export_edf_recruitment.py"
+      - "scripts/export_electrodes.py"
+      - "scripts/export_mri_volume.py"
+      - "electrode_registration_result/electrode_registration_result.json"
       - "tests/site/**"
       - "tests/test_multimodal_lab_export.py"
+      - "tests/test_mri_volume_export.py"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/site-check.yml"
@@ -19,8 +23,12 @@ on:
       - "scripts/export_multimodal_lab.py"
       - "scripts/export_seeg_wavelet_data.py"
       - "scripts/export_edf_recruitment.py"
+      - "scripts/export_electrodes.py"
+      - "scripts/export_mri_volume.py"
+      - "electrode_registration_result/electrode_registration_result.json"
       - "tests/site/**"
       - "tests/test_multimodal_lab_export.py"
+      - "tests/test_mri_volume_export.py"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/site-check.yml"
@@ -50,8 +58,12 @@ jobs:
         run: python scripts/export_seeg_wavelet_data.py --check
       - name: Validate EDF recruitment export
         run: python scripts/export_edf_recruitment.py --check
+      - name: Validate electrode registration export
+        run: python scripts/export_electrodes.py --check
+      - name: Validate derived MRI volume export (passes when not published)
+        run: python scripts/export_mri_volume.py --check
       - name: Run export tests
-        run: python -m pytest -q tests/test_multimodal_lab_export.py
+        run: python -m pytest -q tests/test_multimodal_lab_export.py tests/test_mri_volume_export.py
       - name: Run graph and source-value tests
         run: npm run test:graph
       - name: Install Chromium

@@ -30,6 +30,52 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 - интерактивная EDF recruitment тепловая карта: 97 каналов, фильтры роли/времени/z, поиск и таблица;
 - отдельная sEEG/CWT-секция: сырые трассы и CWT только с метками панели A.
 
+### Элементы управления
+
+Общие контролы находятся в `docs/js/controls.js` и используются во всех секциях:
+
+- `dualRange` — двойной ползунок (диапазон вокселей и пикового z, видимый интервал временной шкалы, окно recruitment по времени и z, окно sEEG, интервалы A/B спектра);
+- `checkboxGroup` — группа флажков с кнопками «все/нет» (канал, полушарие, столбцы таблицы, метрики полушарий, слои шкалы, роли и полушария recruitment);
+- `searchableListbox` — список с поиском и группами по стволам (каналы sEEG, до 12; стволы recruitment).
+
+Каждый контрол попадает в permalink и в экспорт состояния (`modules`, `permalink`).
+
+### Графики
+
+- 01: столбцы right/left по выбранным метрикам и маркер LI на оси −1…+1;
+- 02: scatter «воксели × пиковое z» с прямоугольным выделением (brush), которое фильтрует таблицу и граф;
+- 04: node-link или матрица смежности, перебор порога 0–80 мм (рёбра, компоненты, изолированные узлы), гистограмма степеней, раскладки groups/axial/coronal/sagittal;
+- 07: растр онсетов, гистограмма латентностей, сводка по стволам;
+- 08: band power (delta…HFO) и глобальный вейвлет-спектр для интервалов A/B;
+- 03: длины стволов по регистрации электродов.
+
+У каждого графика есть табличная альтернатива и подсказки.
+
+### Синхронный стек sEEG + CWT (секция 08)
+
+Трассы, скалограммы выбранных каналов, band power и обзорная полоса используют одну ось времени (`docs/js/time-axis.js`) и одинаковые поля слева/справа, поэтому работают как subplots с общей осью x:
+
+- колесо — масштаб вокруг курсора; перетаскивание — сдвиг; Shift+перетаскивание — выделение интервала; двойной щелчок — сброс;
+- кисть обзорной полосы задаёт окно; перекрестие и readout показывают время, амплитуду, частоту и мощность;
+- щелчок по трассе делает канал активным; ←/→ сдвиг, +/− масштаб, кнопка воспроизведения прокручивает окно;
+- CWT считается один раз на канал (LRU-кэш 12 записей) в одном переиспользуемом Web Worker; масштаб и сдвиг не запускают пересчёт;
+- опционально рисуется cone of influence (√2·center/f), трассы прореживаются min/max;
+- фильтр полосы (Butterworth, filtfilt) применяется только к отображению.
+
+Данные sEEG и MRI загружаются лениво, при приближении к секции.
+
+### Связи между секциями
+
+- кнопка «Показать в sEEG» в таблице кандидатов (06) открывает окно −60…+20 с вокруг аннотации;
+- выбор канала в recruitment (07) делает его активным в sEEG; кнопка «Открыть в sEEG» ещё и прокручивает к секции с окном онсет ±5 с;
+- выбор кластера (02/04) переводит MRI-просмотрщик (03) на пиковый воксель.
+
+### MRI / DICOM просмотрщик (секция 03)
+
+Порт `OrthogonalViewer` из `src/dicom_viewer` на Canvas: три ортогональные проекции, ползунок и ◀/▶ на каждой, колесо — срез, Ctrl/⌘+колесо — масштаб, Shift- или средняя кнопка — сдвиг, правая кнопка — окно/уровень, щелчок — перекрестие, двойной щелчок — сброс вида. Модальность T1/T2/fused, окно/уровень, инверсия, палитра, сглаживание, оверлеи anomaly/heterogeneity/artifact/brain/CSF с прозрачностью и порогом, маркеры кластеров и стволов, переход к кластеру или стволу, readout воксель/patient xyz/интенсивности/маски. Буквы ориентации вычисляются из аффинной матрицы LPS; верх изображения — superior.
+
+Пока объём не опубликован, вместо просмотрщика показывается заглушка; остальная страница работает.
+
 CWT вычисляется на лету в браузере через FFT в Web Worker. Доступны Morlet, Mexican hat/Ricker и Gaussian derivative m=1; смена материнского вейвлета запускает пересчёт. Файл `docs/data/seeg-wavelet.json` содержит все 100 не-MKR каналов сырых отсчётов 256 Гц и метки; `wavelet_precomputed=false`. Частотный диапазон, mother wavelet и каналы можно менять без повторного экспорта.
 
 `docs/data/edf-recruitment.json` содержит 97 × 756 z-score из исходной `_beta_gamma_z_scores`; фильтры меняют только отображение и не выбирают новый top N.
@@ -44,7 +90,24 @@ CWT вычисляется на лету в браузере через FFT в W
 python3 scripts/export_multimodal_lab.py
 python3 scripts/export_seeg_wavelet_data.py
 python3 scripts/export_edf_recruitment.py
+python3 scripts/export_electrodes.py
 ```
+
+`export_electrodes.py` строит `docs/data/electrodes.json` из `electrode_registration_result/electrode_registration_result.json` (12 стволов, длины, полушария, концы в patient-координатах).
+
+### Производный MRI-объём
+
+```bash
+python3 scripts/export_mri_volume.py --confirm-derived-publication
+```
+
+Без флага `--confirm-derived-publication` скрипт отказывается работать (код 2): решение о публикации производных медицинских изображений принимает владелец данных. Скрипт:
+
+- читает DICOM локально через `multimodal_approach.dicom_geometry`, уменьшает сетку T1 в 2 раза блочным средним (96×128×128, ~2,0×1,8×1,8 мм);
+- переносит T2 на сетку T1, квантует T1/T2 в uint8, z-карты anomaly/heterogeneity — в uint8 с `scale/offset`, маски brain/CSF/artifact — в битовую маску;
+- обнуляет воксели дальше 6 мм от маски мозга и артефакта (defacing);
+- пишет только `docs/data/mri/volume.json` и `.bin`, без DICOM-тегов, и проверяет отсутствие идентифицирующих строк;
+- записывает SHA-256 в `manifest.additional_exports.mri_volume`; `dicom_source_published` остаётся `false`.
 
 Если `dataset/MRI-with-electrodes/DCM` доступен, скрипт использует существующий `multimodal_approach.dicom_geometry` и создаёт 30 срезов. Иначе он переходит на существующие composite PNG и явно записывает `image_mode=composite`.
 
@@ -60,7 +123,11 @@ python3 scripts/export_multimodal_lab.py --skip-dicom
 python3 scripts/export_multimodal_lab.py --check
 python3 scripts/export_seeg_wavelet_data.py --check
 python3 scripts/export_edf_recruitment.py --check
+python3 scripts/export_electrodes.py --check
+python3 scripts/export_mri_volume.py --check
 ```
+
+`export_mri_volume.py --check` проходит и без опубликованного объёма; если объём есть — проверяет допустимые ключи, размеры, хэши и запись в manifest.
 
 После пересчёта `multimodal_result` необходимо заново выполнить экспорт, тесты и только затем опубликовать изменения. `docs/data/manifest.json` содержит Git commit, timestamp, SHA-256 источников, версии, единицы, graph config, masking method и список файлов.
 
@@ -72,8 +139,10 @@ npx playwright install chromium
 npm run test:graph
 npm run test:browser
 python3 scripts/export_multimodal_lab.py --check
-python3 -m pytest -q tests/test_multimodal_lab_export.py
+python3 -m pytest -q tests/test_multimodal_lab_export.py tests/test_mri_volume_export.py
 ```
+
+Браузерный тест подставляет синтетический MRI-фантом (`tests/site/mri-fixture.mjs`) и проверяет синхронность стека sEEG, кэш CWT, связи между секциями, просмотрщик, permalink, RU/EN, тёмную тему, отсутствие внешних запросов и переполнения на 360 px.
 
 `npm test` запускает численные и браузерные проверки. Playwright используется только для разработки; production-сайт не имеет JavaScript-зависимостей, backend, CDN, API keys или телеметрии.
 
@@ -105,18 +174,28 @@ docs/js/wavelet-worker.js       фоновое вычисление CWT
 docs/js/seeg-wavelet.js         сырые трассы, CWT-A и mother wavelet
 docs/js/edf-recruitment.js      интерактивная recruitment-тепловая карта
 docs/js/data-utils.js           форматирование и JSON download
+docs/js/controls.js             dualRange, checkboxGroup, searchableListbox
+docs/js/chart-utils.js          шкалы, оси, палитры, подсказки, canvas DPR
+docs/js/time-axis.js            общая ось времени (zoom/pan/ticks)
+docs/js/filter-core.js          biquad Butterworth и filtfilt для отображения
+docs/js/url-state.js            permalink и реестр экспортируемого состояния
+docs/js/volume-core.js          геометрия срезов, LPS-аффинная матрица, LUT
+docs/js/dicom-viewer.js         ортогональный MRI-просмотрщик
 docs/data/                      browser-friendly результаты и manifest
 docs/assets/                    производные PNG, без исходных DICOM/NPZ
 scripts/export_multimodal_lab.py offline-экспорт MRI
 scripts/export_seeg_wavelet_data.py экспорт сырых sEEG и меток, без wavelet-карт
 scripts/export_edf_recruitment.py экспорт исходной recruitment z-матрицы
+scripts/export_electrodes.py    экспорт регистрации стволов электродов
+scripts/export_mri_volume.py    экспорт обезличенного уменьшенного MRI-объёма
 tests/site/                     Node и Playwright tests
 tests/test_multimodal_lab_export.py export/privacy tests
+tests/test_mri_volume_export.py MRI/electrode export и privacy tests
 ```
 
 ## Научные ограничения
 
-Post-implant MRI статична. Asymmetry и heterogeneity не объединяются в один score. Граф описывает 3D-близость, не время и не причинность. Нет CT, pre-implant baseline или независимой lesion mask. Маска импланта эвристическая; brain-shift и bias-field correction не выполнялись. Heterogeneity чувствительна к CSF boundary. Один случай не доказывает клиническую чувствительность или специфичность.
+Post-implant MRI статична. Asymmetry и heterogeneity не объединяются в один score. Граф описывает 3D-близость, не время и не причинность. Нет CT, pre-implant baseline или независимой lesion mask. Маска импланта эвристическая; brain-shift и bias-field correction не выполнялись. Heterogeneity чувствительна к CSF boundary. Один случай не доказывает клиническую чувствительность или специфичность. Просмотрщик MRI показывает уменьшенный в 2 раза обезличенный объём и не предназначен для диагностики. Регистрация электродов эвристическая.
 
 Совпадение native temporal и structural picks не перекрывает аннотированный приступ: согласие эвристик не доказывает правильность. Этот результат и кандидаты из uncropped tail отображаются намеренно, а не скрываются.
 

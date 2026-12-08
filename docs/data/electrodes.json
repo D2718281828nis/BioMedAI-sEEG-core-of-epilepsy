@@ -1,0 +1,381 @@
+{
+  "candidate_count": 91,
+  "format": "electrode-registration-v1",
+  "metrics": {
+    "contacts_outside_volume": [],
+    "coverage": 0.76,
+    "matched_shafts": 12,
+    "mean_length_error_mm": 9.94082889417222,
+    "median_length_relative_error": 0.20612638796290167,
+    "plausible_relative_error": 0.5,
+    "plausible_shafts": 9,
+    "precision": 0.75,
+    "recall": 0.75,
+    "total_shafts": 12
+  },
+  "note": "Image-derived shaft candidates matched to the montage by length; a heuristic, not surgical ground truth.",
+  "shafts": [
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          -11.385163822923428,
+          1.2840626111340872,
+          13.279611733507672
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          -7.49989817483443,
+          -25.630388697307012,
+          16.764363619997887
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          -16.573543354960535,
+          37.22559169381329,
+          8.626077844264746
+        ],
+        "length_mm": 64.02684595660816,
+        "voxel_count": 992
+      },
+      "candidate_id": "cand_0",
+      "contact_count": 10,
+      "hemisphere": "right",
+      "length_error_mm": 14.026845956608156,
+      "length_relative_error": 0.2805369191321631,
+      "matched": true,
+      "name": "R",
+      "plausible": true,
+      "reference_length_mm": 50.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          -15.88319190837964,
+          21.86682769867677,
+          -32.90873589295189
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          -11.306211596351348,
+          22.06560970978162,
+          -40.16942042457436
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          -19.16982694507159,
+          21.724086441817008,
+          -27.69498828095425
+        ],
+        "length_mm": 14.7500692134299,
+        "voxel_count": 172
+      },
+      "candidate_id": "cand_14",
+      "contact_count": 8,
+      "hemisphere": "right",
+      "length_error_mm": 23.2499307865701,
+      "length_relative_error": 0.6118402838571079,
+      "matched": true,
+      "name": "FP",
+      "plausible": false,
+      "reference_length_mm": 38.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          -13.616991931293859,
+          28.73708355608661,
+          -52.921324638567434
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          -18.655481091860853,
+          16.822579664567762,
+          -55.157743291609734
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          -9.89898657110759,
+          37.52904239948764,
+          -51.27102505973573
+        ],
+        "length_mm": 22.815353906932707,
+        "voxel_count": 260
+      },
+      "candidate_id": "cand_6",
+      "contact_count": 6,
+      "hemisphere": "right",
+      "length_error_mm": 2.1846460930672933,
+      "length_relative_error": 0.08738584372269173,
+      "matched": true,
+      "name": "FD",
+      "plausible": true,
+      "reference_length_mm": 25.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          -26.935538167536613,
+          42.79835589101668,
+          -13.897728401213218
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          -29.46435027261584,
+          33.2178967747801,
+          -11.592263475950023
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          -24.584950344684152,
+          51.703608476105856,
+          -16.040709988675744
+        ],
+        "length_mm": 19.629537873771092,
+        "voxel_count": 242
+      },
+      "candidate_id": "cand_7",
+      "contact_count": 8,
+      "hemisphere": "right",
+      "length_error_mm": 18.370462126228908,
+      "length_relative_error": 0.48343321384812915,
+      "matched": true,
+      "name": "PM",
+      "plausible": true,
+      "reference_length_mm": 38.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          -34.54318252441755,
+          7.501858745347619,
+          -21.818336663004885
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          -35.282828863122354,
+          27.99591542800315,
+          -16.76078837825792
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          -33.92346595968837,
+          -9.669194148634638,
+          -26.055830022958183
+        ],
+        "length_mm": 38.81888903742707,
+        "voxel_count": 422
+      },
+      "candidate_id": "cand_3",
+      "contact_count": 10,
+      "hemisphere": "right",
+      "length_error_mm": 10.18111096257293,
+      "length_relative_error": 0.20777777474638634,
+      "matched": true,
+      "name": "CC",
+      "plausible": true,
+      "reference_length_mm": 49.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          -24.605971129132282,
+          -6.189397695541026,
+          -44.37988089762112
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          -26.958942906155308,
+          -5.968961464626039,
+          -37.10177831094396
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          -22.509035869866693,
+          -6.385847355302808,
+          -50.86602326600283
+        ],
+        "length_mm": 14.471693254775676,
+        "voxel_count": 173
+      },
+      "candidate_id": "cand_13",
+      "contact_count": 6,
+      "hemisphere": "right",
+      "length_error_mm": 15.528306745224324,
+      "length_relative_error": 0.5176102248408108,
+      "matched": true,
+      "name": "SA",
+      "plausible": false,
+      "reference_length_mm": 30.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          -1.7943026701253662,
+          13.696094205178055,
+          9.765900894518882
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          0.7752805632831736,
+          5.678041362575151,
+          11.428466223518187
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          -4.7049601027077435,
+          22.778425066359347,
+          7.882654588624183
+        ],
+        "length_mm": 18.303795800980147,
+        "voxel_count": 155
+      },
+      "candidate_id": "cand_16",
+      "contact_count": 10,
+      "hemisphere": "right",
+      "length_error_mm": 25.696204199019853,
+      "length_relative_error": 0.5840046408868148,
+      "matched": true,
+      "name": "PA",
+      "plausible": false,
+      "reference_length_mm": 44.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          17.433518007524405,
+          16.747279912028166,
+          13.378452078639453
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          19.986752107057196,
+          35.82466642846701,
+          4.489555788021017
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          15.184261767500297,
+          -0.058829121727811184,
+          21.209071860922325
+        ],
+        "length_mm": 39.87770535116575,
+        "voxel_count": 420
+      },
+      "candidate_id": "cand_4",
+      "contact_count": 10,
+      "hemisphere": "left",
+      "length_error_mm": 6.122294648834249,
+      "length_relative_error": 0.13309336193117932,
+      "matched": true,
+      "name": "CR'",
+      "plausible": true,
+      "reference_length_mm": 46.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          6.557033876789277,
+          31.900024735107873,
+          -31.54708485723557
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          13.97804868606829,
+          16.505992046947988,
+          -37.17859276687993
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          -2.0654131784998198,
+          49.78628897690422,
+          -25.003858621972487
+        ],
+        "length_mm": 38.89980698981782,
+        "voxel_count": 747
+      },
+      "candidate_id": "cand_1",
+      "contact_count": 10,
+      "hemisphere": "left",
+      "length_error_mm": 10.100193010182181,
+      "length_relative_error": 0.20612638796290167,
+      "matched": true,
+      "name": "CC'",
+      "plausible": true,
+      "reference_length_mm": 49.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          33.00872304331525,
+          25.923832990442865,
+          -25.419474658074897
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          31.294081586039614,
+          39.64554334134509,
+          -22.314486440506627
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          34.317824449449304,
+          15.44752598252086,
+          -27.790083641311956
+        ],
+        "length_mm": 24.99338371864535,
+        "voxel_count": 280
+      },
+      "candidate_id": "cand_5",
+      "contact_count": 6,
+      "hemisphere": "left",
+      "length_error_mm": 2.006616281354649,
+      "length_relative_error": 0.07431912153165367,
+      "matched": true,
+      "name": "PM'",
+      "plausible": true,
+      "reference_length_mm": 27.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          23.81192365794701,
+          48.82301006490387,
+          -21.098215795286205
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          27.17692013165158,
+          35.4659513808329,
+          -17.54884766677354
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          19.990056358898784,
+          63.99357746223564,
+          -25.1294871765939
+        ],
+        "length_mm": 30.379969652820357,
+        "voxel_count": 618
+      },
+      "candidate_id": "cand_2",
+      "contact_count": 8,
+      "hemisphere": "left",
+      "length_error_mm": 7.620030347179643,
+      "length_relative_error": 0.2005271143994643,
+      "matched": true,
+      "name": "SA'",
+      "plausible": true,
+      "reference_length_mm": 38.0
+    },
+    {
+      "candidate": {
+        "centroid_patient_xyz_mm": [
+          16.74468700743516,
+          33.40610035436055,
+          -4.063822882721935
+        ],
+        "endpoint_a_patient_xyz_mm": [
+          23.025898861676463,
+          38.3119972570351,
+          -8.711913403018652
+        ],
+        "endpoint_b_patient_xyz_mm": [
+          9.99239165510204,
+          28.132266956656096,
+          0.932868957281948
+        ],
+        "length_mm": 19.144739378478036,
+        "voxel_count": 232
+      },
+      "candidate_id": "cand_8",
+      "contact_count": 8,
+      "hemisphere": "left",
+      "length_error_mm": 18.855260621521964,
+      "length_relative_error": 0.4961910689874201,
+      "matched": true,
+      "name": "PA'",
+      "plausible": true,
+      "reference_length_mm": 38.0
+    }
+  ],
+  "source": "electrode_registration_result/electrode_registration_result.json",
+  "source_sha256": "c8b596ce19640e705fff1b357eba81a83aa0bab57ab6f8c011db513924dafd82"
+}

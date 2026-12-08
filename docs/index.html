@@ -15,6 +15,7 @@
     <nav class="main-nav" aria-label="Sections">
       <a href="#hemispheres" data-i18n="navHemispheres">Полушария</a>
       <a href="#clusters" data-i18n="navClusters">Кластеры</a>
+      <a href="#mri-viewer" data-i18n="navMri">MRI / DICOM</a>
       <a href="#graph" data-i18n="navGraph">Граф</a>
       <a href="#implant" data-i18n="navImplant">Имплант</a>
       <a href="#temporal" data-i18n="navTemporal">Время</a>
@@ -60,6 +61,13 @@
         <div><span class="section-number">01</span><h2 data-i18n="hemisphereTitle">Лаборатория полушарий</h2></div>
         <p data-i18n="hemisphereLead">Средняя асимметрия выше слева, но групповой индекс не локализует эпилептогенную зону.</p>
       </div>
+      <div class="controls">
+        <div id="hemi-metrics"></div>
+        <label><span data-i18n="hemiScale">Шкала</span><select id="hemi-scale"><option value="relative" data-i18n="scaleRelative">Относительно максимума метрики</option><option value="log" data-i18n="scaleLog">Абсолютная, логарифмическая</option></select></label>
+      </div>
+      <figure class="chart-card"><figcaption><strong data-i18n="hemiChartTitle">Правое и левое полушарие</strong><span class="muted" data-i18n="hemiChartCaption"></span></figcaption><svg id="hemisphere-chart" class="chart" viewBox="0 0 780 290" role="img"></svg><span class="source">source: multimodal_result/hemisphere_summary.json</span>
+        <details class="table-details"><summary data-i18n="tableAlternative">Табличная альтернатива</summary><div class="table-wrap"><table id="hemisphere-chart-table"><thead><tr><th></th><th data-i18n="right">Правое</th><th data-i18n="left">Левое</th></tr></thead><tbody></tbody></table></div></details>
+      </figure>
       <div id="hemisphere-metrics" class="metric-list"></div>
       <div class="grid three">
         <article class="card emphasis" id="li-card"></article>
@@ -74,21 +82,76 @@
         <p data-i18n="clusterLead">Выбор строки синхронизирует характеристики, MRI-срезы, соседей и узел графа.</p>
       </div>
       <div class="controls" aria-label="Cluster filters">
-        <label><span data-i18n="channel">Канал</span><select id="channel-filter"><option value="all" data-i18n="all">Все</option><option value="asymmetry">Asymmetry</option><option value="heterogeneity">Heterogeneity</option></select></label>
-        <label><span data-i18n="hemisphere">Полушарие</span><select id="side-filter"><option value="all" data-i18n="all">Все</option><option value="right" data-i18n="right">Правое</option><option value="left" data-i18n="left">Левое</option></select></label>
-        <label><span data-i18n="minVoxels">Минимум вокселов</span><input id="min-voxels" type="number" min="0" step="1" value="0"></label>
+        <div id="channel-filter"></div>
+        <div id="side-filter"></div>
+        <div role="group" class="range-label"><span data-i18n="voxelRange">Диапазон вокселов</span><div id="voxel-range"></div></div>
+        <div role="group" class="range-label"><span data-i18n="peakRange">Диапазон пикового z</span><div id="peak-range"></div></div>
         <label><span data-i18n="sortBy">Сортировка</span><select id="sort-clusters"><option value="total_mass" data-i18n="totalMass">Общая масса</option><option value="voxel_count" data-i18n="voxelCount">Число вокселов</option><option value="peak_value" data-i18n="peakValue">Пиковое z</option></select></label>
         <label class="wide"><span data-i18n="searchNode">Поиск узла</span><input id="node-search" type="search" placeholder="asym_0 / het_2"></label>
+        <details class="column-picker"><summary data-i18n="columns">Столбцы таблицы</summary><div id="column-filter"></div></details>
       </div>
-      <div class="table-wrap"><table id="cluster-table"><caption data-i18n="clusterTableCaption">Найденные кластеры; нажмите строку для выбора</caption><thead><tr><th>ID</th><th data-i18n="channel">Канал</th><th data-i18n="hemisphere">Полушарие</th><th data-i18n="voxelCount">Вокселы</th><th data-i18n="totalMass">Масса</th><th data-i18n="meanZ">Среднее |z|</th><th data-i18n="peakValue">Пик z</th></tr></thead><tbody></tbody></table></div>
+      <div class="grid scatter-layout">
+        <figure class="chart-card"><figcaption><strong data-i18n="scatterTitle">Кластеры: вокселы и пиковое z</strong><span class="muted" data-i18n="scatterCaption"></span></figcaption><svg id="cluster-scatter" class="chart brushable" viewBox="0 0 660 296" role="img" aria-label="Cluster scatter plot"></svg><div class="brush-bar"><span id="brush-status" class="muted"></span><button id="clear-brush" type="button" class="button compact" data-i18n="clearBrush" hidden>Снять выделение</button></div><span class="source">source: docs/data/clusters.json</span>
+          <details class="table-details"><summary data-i18n="tableAlternative">Табличная альтернатива</summary><div class="table-wrap"><table id="cluster-scatter-table"><thead><tr><th>ID</th><th data-i18n="voxelCount">Вокселы</th><th data-i18n="peakValue">Пик z</th></tr></thead><tbody></tbody></table></div></details>
+        </figure>
+      </div>
+      <div class="table-wrap"><table id="cluster-table"><caption data-i18n="clusterTableCaption">Найденные кластеры; нажмите строку для выбора</caption><thead><tr><th>ID</th><th data-column="channel" data-i18n="channel">Канал</th><th data-column="hemisphere" data-i18n="hemisphere">Полушарие</th><th data-column="voxel_count" data-i18n="voxelCount">Вокселы</th><th data-column="total_mass" data-i18n="totalMass">Масса</th><th data-column="mean_abs_anomaly" data-i18n="meanZ">Среднее |z|</th><th data-column="peak_value" data-i18n="peakValue">Пик z</th></tr></thead><tbody></tbody></table></div>
       <div id="cluster-detail" class="selected-detail"></div>
       <div id="cluster-views" class="mri-grid"></div>
       <div id="neighbor-list" class="neighbor-panel"></div>
     </section>
 
+    <section id="mri-viewer" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">03</span><h2 data-mri-i18n="title">MRI / DICOM: ортогональный просмотр</h2></div>
+        <p data-mri-i18n="lead"></p>
+      </div>
+      <div class="notice warning" data-mri-i18n="notice"></div>
+      <div id="mri-placeholder" class="notice info" data-mri-i18n="placeholder" hidden></div>
+      <div class="controls mri-toolbar">
+        <label><span data-mri-i18n="modality">Модальность</span><select id="mri-modality"><option value="t1" data-mri-i18n="t1">T1</option><option value="t2" data-mri-i18n="t2">T2</option><option value="fused" data-mri-i18n="fused">T1/T2</option></select></label>
+        <label><span data-mri-i18n="colormap">Цветовая карта</span><select id="mri-cmap"><option value="gray">gray</option><option value="bone">bone</option><option value="inferno">inferno</option></select></label>
+        <label><span data-mri-i18n="window">Окно</span><input id="mri-window" type="range" min="1" max="255" step="1" value="200"><output id="mri-window-output" for="mri-window"></output></label>
+        <label><span data-mri-i18n="level">Уровень</span><input id="mri-level" type="range" min="0" max="255" step="1" value="110"><output id="mri-level-output" for="mri-level"></output></label>
+        <label class="checkbox"><input id="mri-invert" type="checkbox"><span data-mri-i18n="invert">Инверсия</span></label>
+        <label class="checkbox"><input id="mri-smooth" type="checkbox"><span data-mri-i18n="smooth">Сглаживание</span></label>
+        <label class="checkbox"><input id="mri-crosshair" type="checkbox" checked><span data-mri-i18n="crosshair">Перекрестие</span></label>
+        <label><span data-mri-i18n="jumpCluster">Перейти к кластеру</span><select id="mri-jump-cluster"></select></label>
+        <label><span data-mri-i18n="jumpShaft">Перейти к стволу</span><select id="mri-jump-shaft"></select></label>
+        <button id="mri-reset" class="button" type="button" data-mri-i18n="reset">Сброс вида</button>
+      </div>
+      <div class="controls mri-layers">
+        <fieldset class="checkbox-group"><legend data-mri-i18n="overlays">Наложения</legend><div class="overlay-list">
+          <div class="overlay-item"><label class="checkbox"><input id="mri-overlay-anomaly" type="checkbox"><span data-mri-i18n="anomaly"></span></label><label class="mini-range"><span data-mri-i18n="opacity"></span><input id="mri-opacity-anomaly" type="range" min="0" max="1" step="0.05"><output id="mri-opacity-anomaly-output"></output></label></div>
+          <div class="overlay-item"><label class="checkbox"><input id="mri-overlay-heterogeneity" type="checkbox"><span data-mri-i18n="heterogeneity"></span></label><label class="mini-range"><span data-mri-i18n="opacity"></span><input id="mri-opacity-heterogeneity" type="range" min="0" max="1" step="0.05"><output id="mri-opacity-heterogeneity-output"></output></label></div>
+          <div class="overlay-item"><label class="checkbox"><input id="mri-overlay-artifact" type="checkbox"><span data-mri-i18n="artifact"></span></label><label class="mini-range"><span data-mri-i18n="opacity"></span><input id="mri-opacity-artifact" type="range" min="0" max="1" step="0.05"><output id="mri-opacity-artifact-output"></output></label></div>
+          <div class="overlay-item"><label class="checkbox"><input id="mri-overlay-brain" type="checkbox"><span data-mri-i18n="brain"></span></label><label class="mini-range"><span data-mri-i18n="opacity"></span><input id="mri-opacity-brain" type="range" min="0" max="1" step="0.05"><output id="mri-opacity-brain-output"></output></label></div>
+          <div class="overlay-item"><label class="checkbox"><input id="mri-overlay-csf" type="checkbox"><span data-mri-i18n="csf"></span></label><label class="mini-range"><span data-mri-i18n="opacity"></span><input id="mri-opacity-csf" type="range" min="0" max="1" step="0.05"><output id="mri-opacity-csf-output"></output></label></div>
+        </div></fieldset>
+        <label><span data-mri-i18n="threshold">Порог |z|</span><input id="mri-threshold" type="range" min="0" max="8" step="0.5" value="2"><output id="mri-threshold-output" for="mri-threshold"></output></label>
+        <fieldset class="checkbox-group"><legend data-mri-i18n="markers">Метки</legend><div class="checkbox-options">
+          <label class="checkbox"><input id="mri-mark-clusters" type="checkbox" checked><span data-mri-i18n="clusters"></span></label>
+          <label class="checkbox"><input id="mri-mark-electrodes" type="checkbox" checked><span data-mri-i18n="electrodes"></span></label>
+          <label class="checkbox"><input id="mri-mark-labels" type="checkbox" checked><span data-mri-i18n="labels"></span></label>
+        </div></fieldset>
+      </div>
+      <div class="compute-status"><span id="mri-status"></span></div>
+      <div id="mri-viewer-grid" class="ortho-grid">
+        <figure class="ortho-view" data-view="axial"><figcaption id="mri-title-axial" data-mri-i18n="axial">Axial</figcaption><div class="ortho-canvas"><canvas id="mri-canvas-axial" tabindex="0" role="img"></canvas></div><div class="slice-controls"><button id="mri-prev-axial" class="button compact" type="button">◀</button><input id="mri-slider-axial" type="range" min="0" max="1" step="1" value="0"><button id="mri-next-axial" class="button compact" type="button">▶</button></div></figure>
+        <figure class="ortho-view" data-view="coronal"><figcaption id="mri-title-coronal" data-mri-i18n="coronal">Coronal</figcaption><div class="ortho-canvas"><canvas id="mri-canvas-coronal" tabindex="0" role="img"></canvas></div><div class="slice-controls"><button id="mri-prev-coronal" class="button compact" type="button">◀</button><input id="mri-slider-coronal" type="range" min="0" max="1" step="1" value="0"><button id="mri-next-coronal" class="button compact" type="button">▶</button></div></figure>
+        <figure class="ortho-view" data-view="sagittal"><figcaption id="mri-title-sagittal" data-mri-i18n="sagittal">Sagittal</figcaption><div class="ortho-canvas"><canvas id="mri-canvas-sagittal" tabindex="0" role="img"></canvas></div><div class="slice-controls"><button id="mri-prev-sagittal" class="button compact" type="button">◀</button><input id="mri-slider-sagittal" type="range" min="0" max="1" step="1" value="0"><button id="mri-next-sagittal" class="button compact" type="button">▶</button></div></figure>
+      </div>
+      <p class="plot-caption" data-mri-i18n="help"></p>
+      <div id="mri-readout" class="readout" aria-live="polite"></div>
+      <div class="grid two">
+        <article class="card"><h3 data-mri-i18n="electrodeTitle">Регистрация стволов</h3><p class="muted" data-mri-i18n="electrodeLead"></p><svg id="electrode-chart" class="chart" viewBox="0 0 640 340" role="img" aria-label="Electrode registration length errors"></svg><p id="electrode-legend" class="legend"></p><p id="electrode-metrics" class="muted"></p><p class="muted" data-mri-i18n="electrodeNote"></p></article>
+        <article class="card"><div class="table-wrap"><table id="electrode-table"><thead><tr><th data-mri-i18n="shaft">Ствол</th><th data-mri-i18n="hemisphere">Полушарие</th><th data-mri-i18n="matched">Сопоставлен</th><th data-mri-i18n="plausible">Правдоподобен</th><th data-mri-i18n="refLength"></th><th data-mri-i18n="candLength"></th><th data-mri-i18n="lengthError"></th><th data-mri-i18n="relError"></th></tr></thead><tbody></tbody></table></div></article>
+      </div>
+    </section>
+
     <section id="graph" class="section">
       <div class="section-heading">
-        <div><span class="section-number">03</span><h2 data-i18n="graphTitle">Граф пространственной близости</h2></div>
+        <div><span class="section-number">04</span><h2 data-i18n="graphTitle">Граф пространственной близости</h2></div>
         <p data-i18n="graphLead">Рёбра вычисляются заново по сохранённым patient xyz; MRI-карты и кластеры не изменяются.</p>
       </div>
       <div class="notice info" data-i18n="graphNotice">Изменение параметров перестраивает только граф по уже найденным кластерам. Кластеры, маски и anomaly maps заново не вычисляются.</div>
@@ -99,16 +162,30 @@
         <label class="checkbox"><input id="hide-isolated" type="checkbox"><span data-i18n="hideIsolated">Скрыть изолированные узлы</span></label>
         <button id="reset-graph" class="button" type="button" data-i18n="resetGraph">Сброс: 40 мм, k=3</button>
       </div>
+      <div class="controls graph-controls">
+        <label class="checkbox"><input id="graph-labels" type="checkbox"><span data-i18n="showLabels">Подписи узлов</span></label>
+        <label class="checkbox"><input id="graph-distances" type="checkbox"><span data-i18n="showDistances">Расстояния на рёбрах</span></label>
+        <label class="checkbox"><input id="graph-components" type="checkbox"><span data-i18n="colorComponents">Цвет по компонентам</span></label>
+        <label class="checkbox"><input id="graph-neighborhood" type="checkbox"><span data-i18n="highlightNeighborhood">Подсветить соседей</span></label>
+        <label><span data-i18n="layout">Раскладка</span><select id="graph-layout"><option value="groups" data-i18n="layoutGroups">По каналам</option><option value="axial" data-i18n="layoutAxial">Аксиальная</option><option value="coronal" data-i18n="layoutCoronal">Фронтальная</option><option value="sagittal" data-i18n="layoutSagittal">Сагиттальная</option></select></label>
+        <label><span data-i18n="edgeOpacity">Непрозрачность рёбер</span><input id="graph-edge-opacity" type="range" min="0.1" max="1" step="0.05" value="0.8"><output id="graph-edge-opacity-output" for="graph-edge-opacity"></output></label>
+        <label><span data-i18n="labelSize">Размер подписей</span><input id="graph-label-size" type="range" min="8" max="20" step="1" value="12"><output id="graph-label-size-output" for="graph-label-size"></output></label>
+        <div class="segmented" role="group" aria-label="Graph view"><button type="button" data-graph-view="nodes" data-i18n="viewNodes">Узлы и рёбра</button><button type="button" data-graph-view="matrix" data-i18n="viewMatrix">Матрица</button></div>
+      </div>
       <div class="graph-layout">
-        <div class="graph-card"><svg id="proximity-graph" viewBox="0 0 900 560" role="img" aria-label="Spatial proximity graph"></svg></div>
+        <div class="graph-card"><svg id="proximity-graph" viewBox="0 0 900 560" role="img" aria-label="Spatial proximity graph"></svg><svg id="adjacency-matrix" class="chart" viewBox="0 0 560 580" role="img" aria-label="Adjacency matrix" style="display:none"></svg></div>
         <aside><div id="graph-stats" class="stat-stack"></div><div class="legend"><h3 data-i18n="legend">Легенда</h3><p><span class="legend-shape circle"></span> Asymmetry · <span class="legend-shape square"></span> Heterogeneity</p><p><span class="ring right-ring"></span><span data-i18n="right">Правое</span> · <span class="ring left-ring"></span><span data-i18n="left">Левое</span></p><p data-i18n="edgeMeaning">Линия = 3D-близость, не время и не причинность</p></div></aside>
+      </div>
+      <div class="grid two">
+        <figure class="chart-card"><figcaption><strong data-i18n="sweepTitle">Перебор порога</strong><span class="muted" data-i18n="sweepCaption"></span></figcaption><svg id="threshold-sweep" class="chart" viewBox="0 0 450 232" role="img"></svg><span class="source">source: docs/js/graph-core.js#thresholdSweep · docs/data/graph.json</span></figure>
+        <figure class="chart-card"><figcaption><strong data-i18n="degreeTitle">Распределение степеней</strong><span class="muted" data-i18n="degreeCaption"></span></figcaption><svg id="degree-histogram" class="chart" viewBox="0 0 450 232" role="img" aria-label="Degree histogram"></svg><span class="source">source: docs/js/graph-core.js#degrees</span></figure>
       </div>
       <details class="table-details"><summary data-i18n="edgeTable">Табличная альтернатива рёбрам</summary><div class="table-wrap"><table id="graph-edge-table"><thead><tr><th data-i18n="sourceNode">Узел A</th><th data-i18n="targetNode">Узел B</th><th data-i18n="distanceMm">Расстояние, мм</th><th data-i18n="weight">Вес</th></tr></thead><tbody></tbody></table></div></details>
     </section>
 
     <section id="implant" class="section">
       <div class="section-heading">
-        <div><span class="section-number">04</span><h2 data-i18n="implantTitle">Гипотеза импланта: два уровня проверки</h2></div>
+        <div><span class="section-number">05</span><h2 data-i18n="implantTitle">Гипотеза импланта: два уровня проверки</h2></div>
         <p data-i18n="implantLead">Похожие межполушарные отношения и воксельная корреляция отвечают на разные вопросы.</p>
       </div>
       <div class="segmented" role="group" aria-label="Evidence level">
@@ -121,12 +198,14 @@
 
     <section id="temporal" class="section">
       <div class="section-heading">
-        <div><span class="section-number">05</span><h2 data-i18n="temporalTitle">Temporal / structural comparison и контроль качества</h2></div>
+        <div><span class="section-number">06</span><h2 data-i18n="temporalTitle">Temporal / structural comparison и контроль качества</h2></div>
         <p data-i18n="temporalLead">Сохранённый отчёт специально показывает и проблемный uncropped tail: согласие эвристик не означает правильной детекции.</p>
       </div>
       <div class="controls">
         <label><span data-i18n="montage">Монтаж</span><select id="montage-select"><option value="none">native / referential</option><option value="bipolar">bipolar</option></select></label>
-        <label><span data-i18n="timelineRange">Масштаб шкалы</span><select id="timeline-range"><option value="full" data-i18n="fullRecording">Вся запись</option><option value="event" data-i18n="eventNeighborhood">Окрестность события</option></select></label>
+        <div role="group" class="range-label wide"><span data-i18n="timelineWindow">Видимый интервал</span><div id="timeline-window"></div></div>
+        <div class="segmented" role="group" aria-label="Timeline presets"><button type="button" data-timeline-preset="full" data-i18n="fullRecording">Вся запись</button><button type="button" data-timeline-preset="event" data-i18n="eventNeighborhood">Окрестность события</button></div>
+        <div id="timeline-layers"></div>
       </div>
       <div id="montage-summary" class="grid three"></div>
       <div id="timeline" class="timeline"></div>
@@ -136,16 +215,20 @@
 
     <section id="edf-recruitment" class="section">
       <div class="section-heading">
-        <div><span class="section-number">06</span><h2 data-recruitment-i18n="title">Интерактивный EDF recruitment</h2></div>
+        <div><span class="section-number">07</span><h2 data-recruitment-i18n="title">Интерактивный EDF recruitment</h2></div>
         <p data-recruitment-i18n="lead">97 каналов в исходном data-derived порядке; 13–80 Hz energy, robust median/MAD z-score.</p>
       </div>
       <div class="notice info" data-recruitment-i18n="notice">Это предрассчитанная матрица панели A. Фильтры меняют только отображение, не пересчитывая recruitment и не выбирая новый top N.</div>
       <div class="seeg-controls recruitment-controls">
-        <label><span data-recruitment-i18n="role">Роль канала</span><select id="recruitment-role"><option value="all" data-recruitment-i18n="all">Все роли</option><option value="earliest">Earliest</option><option value="prior_early">Prior early</option><option value="later_recruited">Later recruited</option></select></label>
+        <div id="recruitment-roles"></div>
+        <div id="recruitment-hemis"></div>
+        <label class="checkbox"><input id="recruitment-prior-only" type="checkbox"><span data-recruitment-i18n="priorOnly">Только clinical prior</span></label>
         <label><span data-recruitment-i18n="search">Поиск канала</span><input id="recruitment-search" type="search" placeholder="EEG R1"></label>
-        <label><span data-recruitment-i18n="start">Начало, с</span><input id="recruitment-start" type="number" min="-30" max="7" step="1" value="-30"></label>
-        <label><span data-recruitment-i18n="end">Конец, с</span><input id="recruitment-end" type="number" min="-29" max="8" step="1" value="8"></label>
-        <label><span data-recruitment-i18n="zmax">Максимум шкалы z</span><input id="recruitment-zmax" type="range" min="6" max="50" step="1" value="50"><output id="recruitment-zmax-output">50</output></label>
+        <label><span data-recruitment-i18n="sort">Сортировка</span><select id="recruitment-sort"><option value="data" data-recruitment-i18n="sortData">Исходный порядок</option><option value="onset" data-recruitment-i18n="sortOnset">Latency</option><option value="peak" data-recruitment-i18n="sortPeak">Пиковый z</option><option value="name" data-recruitment-i18n="sortName">Имя</option><option value="shaft" data-recruitment-i18n="sortShaft">Ствол</option></select></label>
+        <label><span data-recruitment-i18n="colormap">Цветовая карта</span><select id="recruitment-cmap"><option value="inferno">inferno</option><option value="viridis">viridis</option><option value="diverging">diverging</option></select></label>
+        <div role="group" class="range-label"><span data-recruitment-i18n="timeRange">Интервал времени, с</span><div id="recruitment-time"></div></div>
+        <div role="group" class="range-label"><span data-recruitment-i18n="zRange">Шкала z</span><div id="recruitment-z"></div></div>
+        <div class="shaft-picker"><span class="picker-label" data-recruitment-i18n="shafts">Стволы</span><div id="recruitment-shafts"></div></div>
         <button id="recruitment-reset" class="button" type="button" data-recruitment-i18n="reset">Сбросить фильтры</button>
       </div>
       <div class="recruitment-summary"><strong data-recruitment-i18n="visible">Показано каналов</strong><span id="recruitment-visible">—</span><span id="recruitment-hover" data-recruitment-i18n="clickHint">Наведите или нажмите на ячейку для точного значения.</span></div>
@@ -154,52 +237,69 @@
         <div id="recruitment-detail" class="card"></div>
         <div id="recruitment-annotations" class="card"></div>
       </div>
+      <figure class="chart-card"><figcaption><strong data-recruitment-i18n="rasterTitle">Каскад recruitment</strong><span class="muted" data-recruitment-i18n="rasterLead"></span></figcaption><svg id="recruitment-raster" class="chart" viewBox="0 0 900 640" role="img"></svg><span class="source">source: seeg_agent_output/sEEG-HFOs-8/none/analysis.json</span></figure>
+      <div class="grid two">
+        <figure class="chart-card"><figcaption><strong data-recruitment-i18n="histTitle">Распределение latency</strong><span class="muted" data-recruitment-i18n="histLead"></span></figcaption><svg id="recruitment-histogram" class="chart" viewBox="0 0 450 244" role="img" aria-label="Onset latency histogram"></svg></figure>
+        <figure class="chart-card"><figcaption><strong data-recruitment-i18n="shaftTitle">Сводка по стволам</strong><span class="muted" data-recruitment-i18n="shaftLead"></span></figcaption><svg id="recruitment-shaft-chart" class="chart" viewBox="0 0 640 320" role="img" aria-label="Per-shaft summary"></svg>
+          <details class="table-details"><summary data-recruitment-i18n="channelTable">Таблица</summary><div class="table-wrap"><table id="recruitment-shaft-table"><thead><tr><th data-recruitment-i18n="sortShaft">Ствол</th><th data-recruitment-i18n="hemisphere">Полушарие</th><th data-recruitment-i18n="count">Каналов</th><th data-recruitment-i18n="earliestOnset">Onset</th><th data-recruitment-i18n="maxPeak">Пик z</th></tr></thead><tbody></tbody></table></div></details>
+        </figure>
+      </div>
       <details class="table-details" open><summary data-recruitment-i18n="channelTable">Таблица каналов и доступная альтернатива тепловой карте</summary><div class="table-wrap recruitment-table-wrap"><table id="recruitment-table"><thead><tr><th data-recruitment-i18n="channel">Канал</th><th data-recruitment-i18n="roleLabel">Роль</th><th data-recruitment-i18n="onset">Recruitment latency</th><th data-recruitment-i18n="peak">Пиковый z</th></tr></thead><tbody></tbody></table></div></details>
     </section>
 
     <section id="seeg-wavelet" class="section">
       <div class="section-heading">
-        <div><span class="section-number">07</span><h2 data-seeg-i18n="title">sEEG и интерактивное wavelet-преобразование</h2></div>
+        <div><span class="section-number">08</span><h2 data-seeg-i18n="title">sEEG и интерактивное wavelet-преобразование</h2></div>
         <p data-seeg-i18n="lead">Сырые трассы, CWT с метками панели D и CWT с метками панели A.</p>
       </div>
-      <div class="notice info" data-seeg-i18n="runtimeNotice">CWT вычисляется в вашем браузере в Web Worker. Заранее рассчитанных wavelet-карт нет: offline сохранены только сырые отсчёты и метки.</div>
-
-      <article class="seeg-subsection">
-        <h3><span class="subsection-index">1</span><span data-seeg-i18n="rawTitle">Временной график стерео-ЭЭГ</span></h3>
-        <p class="muted" data-seeg-i18n="rawLead">Выберите до шести каналов и интервал. Трассы строятся мгновенно по сырым отсчётам 256 Гц.</p>
-        <div class="seeg-controls">
-          <label class="channel-multiselect"><span data-seeg-i18n="channels">Каналы (до 6)</span><select id="seeg-channels" multiple size="6"></select></label>
-          <label><span data-seeg-i18n="windowStart">Начало от события, с</span><input id="seeg-start" type="number" min="-60" max="19" step="1" value="-60"></label>
-          <label><span data-seeg-i18n="windowEnd">Конец от события, с</span><input id="seeg-end" type="number" min="-59" max="20" step="1" value="20"></label>
-          <label><span data-seeg-i18n="displayMode">Масштаб трассы</span><select id="seeg-display"><option value="robust" data-seeg-i18n="robust">Robust z по окну</option><option value="uv" data-seeg-i18n="microvolts">Микровольты</option></select></label>
+      <div class="notice info" data-seeg-i18n="runtimeNotice"></div>
+      <div class="seeg-layout">
+        <aside class="seeg-sidebar card"><h3 data-seeg-i18n="channels">Каналы (до 12)</h3><div id="seeg-channel-list"></div></aside>
+        <div class="seeg-main">
+          <div class="seeg-controls cwt-shared-controls">
+            <label><span data-seeg-i18n="displayMode">Масштаб трассы</span><select id="seeg-display"><option value="robust" data-seeg-i18n="robust">Robust z</option><option value="uv" data-seeg-i18n="microvolts">µV</option></select></label>
+            <label><span data-seeg-i18n="gain">Усиление</span><input id="seeg-gain" type="range" min="0.25" max="8" step="0.25" value="1"><output id="seeg-gain-output" for="seeg-gain"></output></label>
+            <label class="checkbox"><input id="seeg-common" type="checkbox"><span data-seeg-i18n="commonScale">Общая шкала</span></label>
+            <label class="checkbox"><input id="seeg-bp" type="checkbox"><span data-seeg-i18n="bandpass">Полосовой фильтр</span></label>
+            <label><span data-seeg-i18n="bpLow">Нижняя, Гц</span><input id="seeg-bp-low" type="number" min="0.1" max="120" step="0.5" value="1"></label>
+            <label><span data-seeg-i18n="bpHigh">Верхняя, Гц</span><input id="seeg-bp-high" type="number" min="1" max="127" step="1" value="70"></label>
+            <label><span data-seeg-i18n="motherWavelet">Материнский вейвлет</span><select id="cwt-mother"><option value="cmor1.5-1.0">Morlet · B=1.5, C=1.0</option><option value="mexh">Mexican hat / Ricker</option><option value="gaus1">Gaussian derivative · m=1</option></select></label>
+            <label><span data-seeg-i18n="freqMin">Минимум, Гц</span><input id="cwt-freq-min" type="number" min="1" max="120" step="1" value="2"></label>
+            <label><span data-seeg-i18n="freqMax">Максимум, Гц</span><input id="cwt-freq-max" type="number" min="2" max="127" step="1" value="100"></label>
+            <label><span data-seeg-i18n="freqBins">Число частот</span><input id="cwt-freq-bins" type="number" min="16" max="64" step="1" value="40"></label>
+            <label><span data-seeg-i18n="clip">Обрезка цвета, %</span><input id="cwt-clip" type="range" min="0" max="20" step="1" value="2"><output id="cwt-clip-output" for="cwt-clip"></output></label>
+            <label class="checkbox"><input id="cwt-coi" type="checkbox" checked><span data-seeg-i18n="coi">COI</span></label>
+            <label class="checkbox"><input id="cwt-all" type="checkbox"><span data-seeg-i18n="allScalograms">Все скалограммы</span></label>
+            <label><span data-seeg-i18n="speed">Скорость</span><select id="seeg-speed"><option value="1">1×</option><option value="4">4×</option></select></label>
+            <button id="seeg-play" class="button" type="button">▶</button>
+            <button id="seeg-reset" class="button" type="button" data-seeg-i18n="reset">Сброс масштаба</button>
+          </div>
+          <div class="compute-status"><span id="cwt-status"></span><progress id="cwt-progress" max="1" value="0"></progress></div>
+          <div id="seeg-stack" class="sync-stack" tabindex="0" role="group">
+            <div class="sync-row" id="seeg-row-traces" data-row="traces"><canvas role="img"></canvas></div>
+            <div id="seeg-scalogram-rows"></div>
+            <div class="sync-row" id="seeg-row-bands" data-row="bands"><canvas role="img" aria-label="Band power"></canvas></div>
+            <div id="seeg-crosshair" class="sync-crosshair" hidden></div>
+            <div id="seeg-selection" class="sync-selection" hidden></div>
+          </div>
+          <div class="sync-row overview" id="seeg-row-overview"><canvas role="img" aria-label="Overview"></canvas></div>
+          <p class="plot-caption" data-seeg-i18n="overview"></p>
+          <div role="group" class="range-label window-label"><span data-seeg-i18n="window">Видимое окно</span><div id="seeg-window"></div></div>
+          <div id="seeg-readout" class="readout" aria-live="polite"></div>
+          <p id="seeg-caption" class="plot-caption"></p>
+          <div id="cwt-markers" class="marker-list"></div>
+          <figure class="chart-card"><figcaption><strong data-seeg-i18n="spectrumTitle">Глобальный wavelet-спектр</strong><span class="muted" data-seeg-i18n="spectrumLead"></span></figcaption>
+            <div class="seeg-controls"><div role="group" class="range-label"><span data-seeg-i18n="intervalA">Интервал A</span><div id="seeg-interval-a"></div></div><div role="group" class="range-label"><span data-seeg-i18n="intervalB">Интервал B</span><div id="seeg-interval-b"></div></div></div>
+            <svg id="seeg-spectrum" class="chart" viewBox="0 0 640 274" role="img"></svg>
+            <details class="table-details"><summary data-seeg-i18n="spectrumTable">Таблица спектра</summary><div class="table-wrap"><table id="seeg-spectrum-table"><thead><tr><th data-seeg-i18n="frequency">Частота</th><th>A, dB</th><th>B, dB</th><th data-seeg-i18n="difference">B − A</th></tr></thead><tbody></tbody></table></div></details>
+          </figure>
         </div>
-        <svg id="seeg-trace" viewBox="0 0 1000 420" role="img" aria-label="sEEG time series"></svg>
-        <div id="seeg-trace-caption" class="plot-caption"></div>
-      </article>
-
-      <div class="seeg-controls cwt-shared-controls">
-        <label><span data-seeg-i18n="freqMin">Минимум, Гц</span><input id="cwt-freq-min" type="number" min="1" max="120" step="1" value="2"></label>
-        <label><span data-seeg-i18n="freqMax">Максимум, Гц</span><input id="cwt-freq-max" type="number" min="2" max="127" step="1" value="100"></label>
-        <label><span data-seeg-i18n="freqBins">Число частот</span><input id="cwt-freq-bins" type="number" min="16" max="64" step="1" value="40"></label>
-        <label><span data-seeg-i18n="motherWavelet">Материнский вейвлет</span><select id="cwt-mother"><option value="cmor1.5-1.0">Morlet · B=1.5, C=1.0</option><option value="mexh">Mexican hat / Ricker</option><option value="gaus1">Gaussian derivative · m=1</option></select></label>
       </div>
-
-      <div class="cwt-grid">
-        <article class="seeg-subsection">
-          <h3><span class="subsection-index">2</span><span data-seeg-i18n="cwtATitle">CWT с метками рисунка A</span></h3>
-          <p class="muted" data-seeg-i18n="cwtALead">EDF+ annotations, глобальное τmin и recruitment latency выбранного канала.</p>
-          <div class="seeg-controls"><label><span data-seeg-i18n="channel">Канал</span><select id="cwt-a-channel"></select></label><button id="compute-cwt-a" class="button accent" type="button" data-seeg-i18n="compute">Вычислить CWT</button></div>
-          <div class="compute-status"><span id="cwt-a-status" data-seeg-i18n="statusIdle">Ожидание запуска</span><progress id="cwt-a-progress" max="1" value="0"></progress></div>
-          <canvas id="cwt-a-canvas" width="960" height="360" aria-label="CWT with panel A markers"></canvas>
-          <div id="cwt-a-markers" class="marker-list"></div>
-        </article>
-      </div>
-      <p class="source" id="cwt-method-note">CWT: выбранный материнский вейвлет; логарифмическая амплитуда, robust color limits 2–98%. Границы свёртки не интерпретируются как физиология.</p>
     </section>
 
     <section id="methods" class="section">
       <div class="section-heading">
-        <div><span class="section-number">08</span><h2 data-i18n="methodsTitle">Методика, ограничения и воспроизводимость</h2></div>
+        <div><span class="section-number">09</span><h2 data-i18n="methodsTitle">Методика, ограничения и воспроизводимость</h2></div>
         <p data-i18n="methodsLead">Каждая метрика сопровождается источником; ограничения являются частью результата.</p>
       </div>
       <div class="grid two">
@@ -207,7 +307,7 @@
         <article class="card"><h3 data-i18n="manifestTitle">Манифест экспорта</h3><dl id="manifest-details" class="definition-list"></dl></article>
       </div>
       <details class="source-gallery"><summary data-i18n="sourceFigures">Исходные составные рисунки</summary><figure><img src="assets/overview.png" loading="lazy" alt="Structural anomaly overview"></figure><figure><img src="assets/t1t2-fusion.png" loading="lazy" alt="T1/T2 fused structural view"></figure><figure><img src="assets/source-anatomical-graph.png" loading="lazy" alt="Source anatomical graph"></figure></details>
-      <div class="download-panel"><h3 data-i18n="downloads">Подготовленные данные</h3><div class="badge-row"><a class="button" href="data/summary.json" download>summary.json</a><a class="button" href="data/clusters.json" download>clusters.json</a><a class="button" href="data/graph.json" download>graph.json</a><a class="button" href="data/candidates.json" download>candidates.json</a><a class="button" href="data/seeg-wavelet.json" download>seeg-wavelet.json</a><a class="button" href="data/edf-recruitment.json" download>edf-recruitment.json</a><a class="button" href="data/manifest.json" download>manifest.json</a></div></div>
+      <div class="download-panel"><h3 data-i18n="downloads">Подготовленные данные</h3><div class="badge-row"><a class="button" href="data/summary.json" download>summary.json</a><a class="button" href="data/clusters.json" download>clusters.json</a><a class="button" href="data/graph.json" download>graph.json</a><a class="button" href="data/candidates.json" download>candidates.json</a><a class="button" href="data/seeg-wavelet.json" download>seeg-wavelet.json</a><a class="button" href="data/edf-recruitment.json" download>edf-recruitment.json</a><a class="button" href="data/electrodes.json" download>electrodes.json</a><a class="button" href="data/manifest.json" download>manifest.json</a></div></div>
     </section>
   </main>
 

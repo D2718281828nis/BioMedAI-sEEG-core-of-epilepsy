@@ -89,3 +89,44 @@ export function neighborsOf(nodes, nodeId, distances) {
     .map((node) => ({ id: node.id, distance: distances.get(edgeKey(nodeId, node.id)) }))
     .sort((left, right) => left.distance - right.distance || left.id.localeCompare(right.id));
 }
+
+export function degrees(nodes, edges) {
+  const result = new Map(nodes.map((node) => [node.id, 0]));
+  for (const edge of edges) {
+    result.set(edge.source, result.get(edge.source) + 1);
+    result.set(edge.target, result.get(edge.target) + 1);
+  }
+  return result;
+}
+
+export function componentLabels(nodes, edges) {
+  const adjacency = new Map(nodes.map((node) => [node.id, []]));
+  for (const edge of edges) {
+    adjacency.get(edge.source).push(edge.target);
+    adjacency.get(edge.target).push(edge.source);
+  }
+  const labels = new Map();
+  let next = 0;
+  for (const node of nodes) {
+    if (labels.has(node.id)) continue;
+    const queue = [node.id];
+    labels.set(node.id, next);
+    while (queue.length) {
+      for (const neighbor of adjacency.get(queue.shift())) {
+        if (!labels.has(neighbor)) {
+          labels.set(neighbor, next);
+          queue.push(neighbor);
+        }
+      }
+    }
+    next += 1;
+  }
+  return labels;
+}
+
+export function thresholdSweep(nodes, topK, thresholds) {
+  return thresholds.map((threshold) => {
+    const result = buildProximityGraph(nodes, threshold, topK);
+    return { threshold, edges: result.edges.length, components: result.components, isolated: result.isolated.length };
+  });
+}

@@ -6,9 +6,9 @@
   "description": "Development-only checks for the static sEEG + MRI laboratory",
   "scripts": {
     "test": "npm run test:graph && npm run test:browser",
-    "test:graph": "node --test tests/site/graph-core.test.mjs tests/site/wavelet-core.test.mjs",
+    "test:graph": "node --test tests/site/graph-core.test.mjs tests/site/wavelet-core.test.mjs tests/site/lab-cores.test.mjs",
     "test:browser": "node tests/site/browser.test.mjs",
-    "test:export": "python3 scripts/export_multimodal_lab.py --check"
+    "test:export": "python3 scripts/export_multimodal_lab.py --check && python3 scripts/export_electrodes.py --check && python3 scripts/export_mri_volume.py --check"
   },
   "devDependencies": {
     "playwright": "1.65.2"
