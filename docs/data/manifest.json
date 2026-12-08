@@ -8,22 +8,22 @@
     },
     "mri_volume": {
       "files": {
-        "data/mri/anomaly.u8.bin": "4718776f051ed1ea30b53f6d4ef14e6ed2a5185aafd9271c6793eabad6e690ae",
-        "data/mri/heterogeneity.u8.bin": "45a404c2dd90300ccad212040eb254f04acf7a5214bdced2ba3d2f168eef4f90",
-        "data/mri/masks.u8.bin": "f40122cbbdd3286e8cc51e038d6628a3f06ded1f85b9769ed3c18b0f8b0cae52",
-        "data/mri/t1.u8.bin": "3cbf5ffb57aaebc91973f58d0446e5f0c5f48f126df4b9b5d7bd0bb10c8d41eb",
-        "data/mri/t2.u8.bin": "d219e3aa2522bc171059a79469ca65542bda39973195c408910ca3a21871fb9c"
+        "data/mri/anomaly.u8.bin.gz": "2339ace2679e202eda97afa18a64fa03eca08e242835ac1054759d640fb3e2f0",
+        "data/mri/heterogeneity.u8.bin.gz": "f4d56224eab4d9ae369b983454426021088b5335b98734cc862141ae14684afc",
+        "data/mri/masks.u8.bin.gz": "47f6b9503688c9594b6b99e1544bf6da28f28a1268bc88696bc8ffa0f7207677",
+        "data/mri/t1.u16.bin.gz": "5edb53a07afae55f90adce2a8e26218a50d70367e743d0e22a3ff9aefc4fe9a7",
+        "data/mri/t2.u16.bin.gz": "265fa9a9775e0349f3397662491dc7f620dffff202393cbd9a1d506c4f8641e9"
       },
       "keep_margin_mm": 6.0,
       "npz_sha256": "e4565cf5d0009e71f19e5f72e4a5c9cd68290830a15f9990356a517d2336788a",
       "script": "scripts/export_mri_volume.py",
-      "volume_json_sha256": "db89eec2e7ef3a3b31b3c879a60088e53c25e02bf192d29a4ef05e4ca1acf350"
+      "volume_json_sha256": "ad7806924b43e6edc3c78f031a0ab19c7adc5ab5b567558d3b65ff10ede1c660"
     }
   },
   "derived_mri_spacing_mm": [
-    1.9999999999973932,
-    1.7968749999999898,
-    1.796875000000005
+    0.9999999999986966,
+    0.8984374999999949,
+    0.8984375000000026
   ],
   "derived_mri_volume_published": true,
   "dicom_source_published": false,

@@ -260,10 +260,18 @@
             <label><span data-seeg-i18n="displayMode">Масштаб трассы</span><select id="seeg-display"><option value="robust" data-seeg-i18n="robust">Robust z</option><option value="uv" data-seeg-i18n="microvolts">µV</option></select></label>
             <label><span data-seeg-i18n="gain">Усиление</span><input id="seeg-gain" type="range" min="0.25" max="8" step="0.25" value="1"><output id="seeg-gain-output" for="seeg-gain"></output></label>
             <label class="checkbox"><input id="seeg-common" type="checkbox"><span data-seeg-i18n="commonScale">Общая шкала</span></label>
+            <fieldset class="seeg-preprocess"><legend data-seeg-i18n="preprocessing">Предобработка</legend>
+              <label><span data-seeg-i18n="reference">Референс</span><select id="seeg-reref"><option value="none" data-seeg-i18n="rerefNone">Исходный</option><option value="car" data-seeg-i18n="rerefCar">CAR</option><option value="shaft" data-seeg-i18n="rerefShaft">Средний по стволу</option><option value="bipolar" data-seeg-i18n="rerefBipolar">Биполярный</option></select></label>
+              <label><span data-seeg-i18n="detrendLabel">Тренд</span><select id="seeg-detrend"><option value="none" data-seeg-i18n="detrendNone">Без удаления</option><option value="mean" data-seeg-i18n="detrendMean">DC</option><option value="linear" data-seeg-i18n="detrendLinear">Линейный</option></select></label>
+              <label><span data-seeg-i18n="notchLabel">Режекция сети</span><select id="seeg-notch"><option value="0" data-seeg-i18n="notchOff">Выкл.</option><option value="50">50 Гц</option><option value="60">60 Гц</option></select></label>
+              <label class="checkbox"><input id="seeg-harmonics" type="checkbox" checked><span data-seeg-i18n="harmonicsLabel">Гармоники</span></label>
+              <label class="checkbox"><input id="seeg-outliers" type="checkbox" checked><span data-seeg-i18n="outliersLabel">Устойчивая амплитуда</span></label>
+              <button id="seeg-preset" class="button compact" type="button" data-seeg-i18n="presetLabel">Клинический вид</button>
+            </fieldset>
             <label class="checkbox"><input id="seeg-bp" type="checkbox"><span data-seeg-i18n="bandpass">Полосовой фильтр</span></label>
             <label><span data-seeg-i18n="bpLow">Нижняя, Гц</span><input id="seeg-bp-low" type="number" min="0.1" max="120" step="0.5" value="1"></label>
             <label><span data-seeg-i18n="bpHigh">Верхняя, Гц</span><input id="seeg-bp-high" type="number" min="1" max="127" step="1" value="70"></label>
-            <label><span data-seeg-i18n="motherWavelet">Материнский вейвлет</span><select id="cwt-mother"><option value="cmor1.5-1.0">Morlet · B=1.5, C=1.0</option><option value="mexh">Mexican hat / Ricker</option><option value="gaus1">Gaussian derivative · m=1</option></select></label>
+            <label><span data-seeg-i18n="motherWavelet">Материнский вейвлет</span><select id="cwt-mother"><option value="cmor1.5-1.0">Morlet · B=1.5, C=1.0</option><option value="mexh">Mexican hat / Ricker</option><option value="gaus1">Gaussian derivative · m=1</option><option value="db4">Daubechies · db4</option></select></label>
             <label><span data-seeg-i18n="freqMin">Минимум, Гц</span><input id="cwt-freq-min" type="number" min="1" max="120" step="1" value="2"></label>
             <label><span data-seeg-i18n="freqMax">Максимум, Гц</span><input id="cwt-freq-max" type="number" min="2" max="127" step="1" value="100"></label>
             <label><span data-seeg-i18n="freqBins">Число частот</span><input id="cwt-freq-bins" type="number" min="16" max="64" step="1" value="40"></label>

@@ -10,7 +10,7 @@ import { params, setParams, listParam, numberListParam, numberParam, registerSta
 const TEXT = {
   ru: {
     title: "MRI / DICOM: ортогональный просмотр", lead: "Три связанные проекции, как в src/dicom_viewer/viewer.py: ◀/▶, ползунок, колесо и клавиши листают срезы, щелчок переносит общий перекрестие.",
-    notice: "Производный, обезличенный (лицо удалено), уменьшенный объём для исследования и обучения, не для диагностики. Срезы — по осям воксельной сетки T1, а не истинные анатомические плоскости (наклон этой серии — несколько градусов). Исходные DICOM не публикуются.",
+    notice: "Производный, обезличенный (лицо удалено) объём в исходном разрешении T1 (≈1,0×0,9×0,9 мм, 16 бит) для исследования и обучения, не для диагностики. Срезы — по осям воксельной сетки T1, а не истинные анатомические плоскости (наклон этой серии — несколько градусов). Исходные DICOM не публикуются.",
     placeholder: "Производный MRI-объём не экспортирован: публикацию производных медицинских изображений нужно подтвердить. Выполните локально: python3 scripts/export_mri_volume.py --confirm-derived-publication. Панель электродов ниже работает без объёма.",
     loading: "Загрузка MRI-объёма…", error: "Ошибка загрузки MRI", modality: "Модальность", t1: "T1 MPRAGE", t2: "T2 SPACE (на сетке T1)", fused: "T1/T2 слияние",
     colormap: "Цветовая карта", invert: "Инверсия", smooth: "Сглаживание", window: "Окно (W)", level: "Уровень (L)", crosshair: "Перекрестие",
@@ -28,7 +28,7 @@ const TEXT = {
   },
   en: {
     title: "MRI / DICOM: orthogonal viewer", lead: "Three linked views, as in src/dicom_viewer/viewer.py: ◀/▶, the slider, the wheel and keys step slices; a click moves the shared crosshair.",
-    notice: "Derived, de-identified (defaced), downsampled volume for research and education, not for diagnosis. Slices follow the T1 voxel grid, not true anatomical planes (this acquisition is tilted a few degrees). Source DICOM files are not published.",
+    notice: "Derived, de-identified (defaced) volume at the native T1 resolution (≈1.0×0.9×0.9 mm, 16-bit) for research and education, not for diagnosis. Slices follow the T1 voxel grid, not true anatomical planes (this acquisition is tilted a few degrees). Source DICOM files are not published.",
     placeholder: "The derived MRI volume is not exported: publishing derived medical images must be confirmed. Run locally: python3 scripts/export_mri_volume.py --confirm-derived-publication. The electrode panel below works without the volume.",
     loading: "Loading MRI volume…", error: "MRI loading error", modality: "Modality", t1: "T1 MPRAGE", t2: "T2 SPACE (on T1 grid)", fused: "T1/T2 fusion",
     colormap: "Colour map", invert: "Invert", smooth: "Smoothing", window: "Window (W)", level: "Level (L)", crosshair: "Crosshair",
@@ -87,7 +87,7 @@ function readState() {
     wl: search.has("mwl") ? numberListParam(search, "mwl", [200, 110]) : null,
     invert: search.get("minv") === "1",
     cmap: CMAPS.includes(search.get("mcm")) ? search.get("mcm") : "gray",
-    smooth: search.get("msm") === "1",
+    smooth: search.get("msm") !== "0", // smooth interpolation by default; msm=0 = nearest voxel
     overlays,
     threshold: numberParam(search, "mthr", 2, 0, 8),
     pos: search.has("mpos") ? numberListParam(search, "mpos", [0, 0, 0]) : null,
@@ -101,7 +101,7 @@ function updateUrl() {
   setParams({
     mmod: S.modality === "t1" ? null : S.modality,
     mwl: S.wl.map((value) => Math.round(value)),
-    minv: S.invert ? "1" : null, mcm: S.cmap === "gray" ? null : S.cmap, msm: S.smooth ? "1" : null,
+    minv: S.invert ? "1" : null, mcm: S.cmap === "gray" ? null : S.cmap, msm: S.smooth ? null : "0",
     mov: OVERLAYS.filter((name) => S.overlays[name][0]).map((name) => `${name}:${S.overlays[name][1]}`).join(",") || "",
     mthr: S.threshold, mpos: S.pos, mmk: S.marks.length === MARKS.length ? null : S.marks.join(",") || "", mxh: S.crosshair ? null : "0",
   });
@@ -148,7 +148,7 @@ function viewGeometry(view) {
 function sliceImage(view, sliceIndex, dims) {
   const shape = meta.grid.shape;
   const [window, level] = S.wl;
-  const lut = windowLevelLut(window, level, S.invert);
+  const lut = windowLevelLut(window, level, S.invert, intensityMax());
   const colors = colormapLut(S.cmap);
   const t1 = extractSlice(volumes.t1, shape, view, sliceIndex, flipK);
   const t2 = S.modality === "t1" ? null : extractSlice(volumes.t2, shape, view, sliceIndex, flipK);
@@ -211,6 +211,7 @@ function renderView(view) {
   context.translate(state.panX, state.panY);
   context.scale(state.zoom, state.zoom);
   context.imageSmoothingEnabled = S.smooth;
+  if (S.smooth) context.imageSmoothingQuality = "high";
   context.drawImage(offscreen, 0, 0, cssWidth, cssHeight);
   const toScreen = ({ row, col }) => ({ x: (col + 0.5) * sx, y: (row + 0.5) * sy });
   const lineWidth = 1 / state.zoom;
@@ -373,7 +374,9 @@ function bindView(view) {
       const voxel = eventVoxel(view, event);
       if (voxel) { S.pos = voxel; scheduleRender(); }
     } else if (drag.mode === "wl") {
-      S.wl = [Math.min(255, Math.max(1, drag.wl[0] + dx)), Math.min(255, Math.max(0, drag.wl[1] - dy))];
+      // Right-drag: one screen pixel = 1/255 of the stored intensity range.
+      const unit = intensityMax() / 255;
+      S.wl = [Math.min(intensityMax(), Math.max(1, drag.wl[0] + dx * unit)), Math.min(intensityMax(), Math.max(0, drag.wl[1] - dy * unit))];
       scheduleRender();
     } else {
       viewState[view].panX = drag.pan[0] + dx;
@@ -495,8 +498,34 @@ function bindToolbar() {
 }
 
 function defaultWindow() {
-  const [low, high] = meta.volumes[S.modality === "t2" ? "t2" : "t1"].default_window_u8;
+  const volume = meta.volumes[S.modality === "t2" ? "t2" : "t1"];
+  const [low, high] = volume.default_window ?? volume.default_window_u8;
   return [Math.max(1, high - low), (high + low) / 2];
+}
+
+// Largest stored intensity of T1/T2 (255 for 8-bit exports, the real maximum for uint16).
+function intensityMax() {
+  if (!meta) return 255;
+  return Math.max(meta.volumes.t1.max_value ?? 255, meta.volumes.t2.max_value ?? 255);
+}
+
+function setWindowSliderRange() {
+  for (const id of ["mri-window", "mri-level"]) byId(id).max = String(intensityMax());
+  if (S.wl) S.wl = [Math.min(intensityMax(), Math.max(1, S.wl[0])), Math.min(intensityMax(), Math.max(0, S.wl[1]))];
+}
+
+// Volumes may be gzip files (served without Content-Encoding, e.g. by GitHub Pages);
+// a server that already decoded them returns plain bytes, so check the gzip magic.
+async function readVolume(response, volume, size) {
+  let buffer = await response.arrayBuffer();
+  const head = new Uint8Array(buffer, 0, Math.min(2, buffer.byteLength));
+  if (head[0] === 0x1f && head[1] === 0x8b) {
+    if (typeof DecompressionStream === "undefined") throw new Error("This browser cannot decompress the MRI volume (DecompressionStream)");
+    buffer = await new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  }
+  const array = volume.dtype === "uint16" ? new Uint16Array(buffer) : new Uint8Array(buffer);
+  if (array.length !== size) throw new Error(`${volume.file}: ${array.length} voxels, expected ${size}`);
+  return array;
 }
 
 function populateJumpLists() {
@@ -558,14 +587,13 @@ export function ensureMriLoaded() {
     const entries = await Promise.all(["t1", "t2", "anomaly", "heterogeneity", "masks"].map(async (name) => {
       const response = await fetch(`data/mri/${meta.volumes[name].file}`);
       if (!response.ok) throw new Error(`${response.status}: ${meta.volumes[name].file}`);
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      if (bytes.length !== size) throw new Error(`${meta.volumes[name].file}: ${bytes.length} bytes, expected ${size}`);
-      return [name, bytes];
+      return [name, await readVolume(response, meta.volumes[name], size)];
     }));
     volumes = Object.fromEntries(entries);
     affine = makeAffine(meta.grid);
     flipK = meta.grid.d_slice_mm[2] > 0;
     S.wl ??= defaultWindow();
+    setWindowSliderRange();
     if (!S.pos || S.pos.some((value, axis) => !(value >= 0 && value < meta.grid.shape[axis]))) S.pos = meta.grid.shape.map((value) => Math.floor(value / 2));
     S.pos = S.pos.map(Math.round);
     populateJumpLists();

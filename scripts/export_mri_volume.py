@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Export a derived, defaced, downsampled MRI volume for the browser DICOM viewer.
+"""Export a derived, defaced MRI volume for the browser DICOM viewer.
 
 Only pixel data and geometry leave this script. No DICOM header value
 (names, dates, UIDs, institution, device, ...) is written anywhere: the
 output is ``docs/data/mri/volume.json`` (shape, spacing, affine, quantization)
-plus raw ``uint8`` volumes on the downsampled T1 grid:
+plus gzip-compressed little-endian volumes on the native T1 grid (``--factor 1``,
+default; an integer factor > 1 block-averages for a lighter page):
 
-* ``t1.u8.bin`` / ``t2.u8.bin``: intensity, percentile-windowed to 0..255;
-  T2 is resampled onto the T1 grid with the real DICOM affine.
-* ``anomaly.u8.bin`` / ``heterogeneity.u8.bin``: ``combined_anomaly`` and
+* ``t1.u16.bin.gz`` / ``t2.u16.bin.gz``: intensity as ``uint16``. T1 keeps the
+  original integer DICOM values (lossless); T2 is resampled onto the T1 grid with
+  the real DICOM affines (Gaussian anti-alias pre-filter + trilinear).
+* ``anomaly.u8.bin.gz`` / ``heterogeneity.u8.bin.gz``: ``combined_anomaly`` and
   ``combined_heterogeneity`` z-maps from ``structural_anomaly.npz``,
   quantized as ``z = q * scale + offset``.
-* ``masks.u8.bin``: a bit field (1 = brain, 2 = CSF, 4 = artifact/implant).
+* ``masks.u8.bin.gz``: a bit field (1 = brain, 2 = CSF, 4 = artifact/implant).
 
 Voxels farther than ``--keep-margin-mm`` from the brain or implant-artifact
 mask are set to zero in the intensity volumes ("defacing"), so the face cannot
@@ -25,6 +27,7 @@ without the (git-ignored) DICOM dataset.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import sys
@@ -37,8 +40,8 @@ DICOM_DIR = ROOT / "dataset/MRI-with-electrodes/DCM"
 NPZ = ROOT / "multimodal_result/structural_anomaly.npz"
 OUT = ROOT / "docs/data/mri"
 MANIFEST = ROOT / "docs/data/manifest.json"
-FORMAT = "derived-mri-volume-u8-v1"
-FILES = ("t1.u8.bin", "t2.u8.bin", "anomaly.u8.bin", "heterogeneity.u8.bin", "masks.u8.bin")
+FORMAT = "derived-mri-volume-v2"
+FILES = {"t1.u16.bin.gz": 2, "t2.u16.bin.gz": 2, "anomaly.u8.bin.gz": 1, "heterogeneity.u8.bin.gz": 1, "masks.u8.bin.gz": 1}
 ALLOWED_KEYS = {"format", "grid", "source_grid", "deface", "volumes", "sha256", "sources", "notes"}
 MASK_BITS = {"brain": 1, "csf": 2, "artifact": 4}
 
@@ -70,15 +73,18 @@ def block_reduce(volume: np.ndarray, factor: int, mode: str = "mean") -> np.ndar
     raise ValueError(mode)
 
 
-def quantize_intensity(volume: np.ndarray, region: np.ndarray):
-    values = volume[region]
-    low, high = (float(v) for v in np.percentile(values, [0.5, 99.5]))
-    high = high if high > low else low + 1.0
-    quantized = np.clip(np.round((volume - low) / (high - low) * 255.0), 0, 255).astype(np.uint8)
-    quantized[~region] = 0
-    window = [int(v) for v in np.percentile(quantized[region], [1, 99])]
-    return quantized, {"kind": "intensity", "default_window_u8": window,
-                       "quantization": "percentile 0.5..99.5 inside the kept region -> 0..255"}
+def encode_intensity(volume: np.ndarray, region: np.ndarray):
+    """uint16 intensity, lossless for integer DICOM values up to 65535; outside ``region`` = 0."""
+    values = np.clip(np.round(volume), 0, None)
+    lossless = bool(np.allclose(volume, np.round(volume)) and values.max() <= 65535)
+    scale = 1.0 if values.max() <= 65535 else 65535.0 / float(values.max())
+    encoded = np.round(values * scale).astype("<u2")
+    encoded[~region] = 0
+    kept = encoded[region]
+    window = [int(v) for v in np.percentile(kept, [1, 99.5])]
+    return encoded, {"kind": "intensity", "dtype": "uint16", "max_value": int(encoded.max()),
+                     "default_window": window, "scale_from_source": scale, "lossless": lossless,
+                     "quantization": "source intensity (rounded) x scale_from_source, defaced region = 0"}
 
 
 def quantize_zmap(volume: np.ndarray):
@@ -102,9 +108,17 @@ def load_geometries(dicom_dir: Path):
 
 
 def resample_t2_on_t1(geom_t1, geom_t2) -> np.ndarray:
-    """Trilinear T2 -> T1 grid through both DICOM affines, slab by slab to bound memory."""
+    """T2 -> T1 grid through both DICOM affines, slab by slab to bound memory.
+
+    T2 is finer in-plane than T1, so it is Gaussian pre-filtered (sigma = half the
+    spacing ratio, in T2 voxels) before trilinear sampling to avoid aliasing.
+    """
     from scipy import ndimage
     nk, ni, nj = geom_t1.volume.shape
+    spacing_t1 = np.array([np.linalg.norm(v) for v in (geom_t1.d_slice, geom_t1.d_row, geom_t1.d_col)])
+    spacing_t2 = np.array([np.linalg.norm(v) for v in (geom_t2.d_slice, geom_t2.d_row, geom_t2.d_col)])
+    sigma = np.clip((spacing_t1.min() / spacing_t2 - 1.0) / 2.0, 0.0, None)
+    source = ndimage.gaussian_filter(geom_t2.volume.astype(np.float32), sigma) if sigma.any() else geom_t2.volume
     out = np.zeros((nk, ni, nj), dtype=np.float32)
     ii, jj = np.meshgrid(np.arange(ni, dtype=np.float64), np.arange(nj, dtype=np.float64), indexing="ij")
     for k0 in range(0, nk, 16):
@@ -112,7 +126,7 @@ def resample_t2_on_t1(geom_t1, geom_t2) -> np.ndarray:
         kk = np.broadcast_to(ks[:, None, None], (len(ks), ni, nj))
         xyz = geom_t1.voxel_to_patient(kk, np.broadcast_to(ii, kk.shape), np.broadcast_to(jj, kk.shape))
         voxels = np.moveaxis(geom_t2.patient_to_voxel(xyz), -1, 0)
-        out[k0:k0 + len(ks)] = ndimage.map_coordinates(geom_t2.volume, voxels, order=1, mode="constant", cval=0.0)
+        out[k0:k0 + len(ks)] = ndimage.map_coordinates(source, voxels, order=1, mode="constant", cval=0.0)
     return out
 
 
@@ -155,8 +169,8 @@ def build(dicom_dir: Path, factor: int, keep_margin_mm: float):
     for name, bit in MASK_BITS.items():
         masks |= np.where(block_reduce(npz[f"{name}_mask"], factor) >= 0.5, bit, 0).astype(np.uint8)
 
-    t1_q, t1_meta = quantize_intensity(t1, keep)
-    t2_q, t2_meta = quantize_intensity(t2, keep)
+    t1_q, t1_meta = encode_intensity(t1, keep)
+    t2_q, t2_meta = encode_intensity(t2, keep)
     anomaly_q, anomaly_meta = quantize_zmap(anomaly)
     heterogeneity_q, heterogeneity_meta = quantize_zmap(heterogeneity)
 
@@ -164,15 +178,17 @@ def build(dicom_dir: Path, factor: int, keep_margin_mm: float):
     centre = (factor - 1) / 2.0
     origin = geom_t1.voxel_to_patient(centre, centre, centre)
     arrays = {
-        "t1.u8.bin": t1_q, "t2.u8.bin": t2_q, "anomaly.u8.bin": anomaly_q,
-        "heterogeneity.u8.bin": heterogeneity_q, "masks.u8.bin": masks,
+        "t1.u16.bin.gz": t1_q, "t2.u16.bin.gz": t2_q, "anomaly.u8.bin.gz": anomaly_q,
+        "heterogeneity.u8.bin.gz": heterogeneity_q, "masks.u8.bin.gz": masks,
     }
-    blobs = {name: np.ascontiguousarray(array).tobytes(order="C") for name, array in arrays.items()}
+    # mtime=0 keeps the gzip bytes (and their hashes) deterministic.
+    blobs = {name: gzip.compress(np.ascontiguousarray(array).tobytes(order="C"), compresslevel=9, mtime=0)
+             for name, array in arrays.items()}
     meta = {
         "format": FORMAT,
         "grid": {
             "shape": [int(v) for v in t1_q.shape],
-            "index_order": "(k, i, j) = (slice, row, column), C order, uint8",
+            "index_order": "(k, i, j) = (slice, row, column), C order, little-endian; files are gzip",
             "downsample_factor": factor,
             "spacing_mm": [float(v * factor) for v in spacing_full],
             "origin_mm": [float(v) for v in origin],
@@ -186,16 +202,16 @@ def build(dicom_dir: Path, factor: int, keep_margin_mm: float):
         "deface": {"method": "intensity set to 0 farther than keep_margin_mm from brain_mask | artifact_mask",
                    "keep_margin_mm": keep_margin_mm},
         "volumes": {
-            "t1": {"file": "t1.u8.bin", **t1_meta},
-            "t2": {"file": "t2.u8.bin", **t2_meta},
-            "anomaly": {"file": "anomaly.u8.bin", "source": "combined_anomaly", **anomaly_meta},
-            "heterogeneity": {"file": "heterogeneity.u8.bin", "source": "combined_heterogeneity", **heterogeneity_meta},
-            "masks": {"file": "masks.u8.bin", "kind": "bitmask", "bits": MASK_BITS},
+            "t1": {"file": "t1.u16.bin.gz", "encoding": "gzip", **t1_meta},
+            "t2": {"file": "t2.u16.bin.gz", "encoding": "gzip", **t2_meta},
+            "anomaly": {"file": "anomaly.u8.bin.gz", "encoding": "gzip", "dtype": "uint8", "source": "combined_anomaly", **anomaly_meta},
+            "heterogeneity": {"file": "heterogeneity.u8.bin.gz", "encoding": "gzip", "dtype": "uint8", "source": "combined_heterogeneity", **heterogeneity_meta},
+            "masks": {"file": "masks.u8.bin.gz", "encoding": "gzip", "dtype": "uint8", "kind": "bitmask", "bits": MASK_BITS},
         },
         "sha256": {name: sha256_bytes(blob) for name, blob in blobs.items()},
         "sources": {"npz": "multimodal_result/structural_anomaly.npz", "npz_sha256": sha256_file(NPZ),
                     "dicom_published": False},
-        "notes": "Derived, defaced, downsampled research/education view. Not for diagnosis. "
+        "notes": "Derived, defaced research/education view on the T1 voxel grid. Not for diagnosis. "
                  "Axis-aligned voxel-grid reslices, not true anatomical planes.",
     }
     return meta, blobs, header_strings(series_map)
@@ -232,10 +248,14 @@ def check(dicom_dir: Path) -> None:
     if meta["format"] != FORMAT:
         raise ValueError("Unexpected volume.json format")
     voxels = int(np.prod(meta["grid"]["shape"]))
-    for name in FILES:
+    stale = sorted(path.name for path in OUT.iterdir() if path.name != "volume.json" and path.name not in FILES)
+    if stale:
+        raise ValueError(f"Stale files in {OUT}: {stale}")
+    for name, item_size in FILES.items():
         path = OUT / name
-        if path.stat().st_size != voxels:
-            raise ValueError(f"{name}: {path.stat().st_size} bytes, expected {voxels}")
+        size = len(gzip.decompress(path.read_bytes()))
+        if size != voxels * item_size:
+            raise ValueError(f"{name}: {size} decompressed bytes, expected {voxels * item_size}")
         if sha256_file(path) != meta["sha256"][name]:
             raise ValueError(f"{name}: hash differs from volume.json")
     if sha256_file(NPZ) != meta["sources"]["npz_sha256"]:
@@ -262,7 +282,7 @@ def check(dicom_dir: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dicom-dir", type=Path, default=DICOM_DIR)
-    parser.add_argument("--factor", type=int, default=2, help="Integer block-mean downsampling of the T1 grid (default 2)")
+    parser.add_argument("--factor", type=int, default=1, help="Integer block-mean downsampling of the T1 grid (default 1 = native resolution)")
     parser.add_argument("--keep-margin-mm", type=float, default=6.0, help="Defacing margin around brain/implant masks")
     parser.add_argument("--confirm-derived-publication", action="store_true",
                         help="Confirm that publishing derived, defaced MRI slices is permitted")
@@ -279,6 +299,9 @@ def main() -> int:
         parser.error("--factor must be >= 1")
     meta, blobs, identifiers = build(args.dicom_dir, args.factor, args.keep_margin_mm)
     OUT.mkdir(parents=True, exist_ok=True)
+    for path in OUT.iterdir():
+        if path.is_file() and path.name not in blobs and path.name != "volume.json":
+            path.unlink()  # outputs of an earlier format
     for name, blob in blobs.items():
         (OUT / name).write_bytes(blob)
     write_json(OUT / "volume.json", meta)

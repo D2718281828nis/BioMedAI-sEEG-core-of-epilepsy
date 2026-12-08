@@ -236,6 +236,29 @@ try {
   check((await scalogramPixels()) !== beforeFilter.pixels, "Band-pass filter changes the scalogram");
   await page.locator("#seeg-bp").uncheck();
   await waitCwtIdle(page);
+  const beforeReref = { pixels: await scalogramPixels(), computations: (await stackDomain(page)).computations };
+  await page.locator("#seeg-reref").selectOption("bipolar");
+  await waitCwtIdle(page);
+  await nextFrame();
+  check((await stackDomain(page)).computations > beforeReref.computations, "Bipolar re-reference recomputes the CWT");
+  check((await scalogramPixels()) !== beforeReref.pixels, "Bipolar re-reference changes the scalogram");
+  check((await page.locator("#seeg-caption").textContent()).toLowerCase().includes("bipolar") || (await page.locator("#seeg-caption").textContent()).includes("биполяр"), "Caption lists the preprocessing chain");
+  check(new URL(page.url()).searchParams.get("srr") === "bipolar", "Re-reference is in the permalink");
+  await page.locator("#seeg-notch").selectOption("0");
+  await waitCwtIdle(page);
+  await page.locator("#seeg-notch").selectOption("50");
+  await page.locator("#seeg-reref").selectOption("none");
+  await waitCwtIdle(page);
+  await page.locator("#cwt-mother").selectOption("db4");
+  await waitCwtIdle(page);
+  check((await page.locator("#seeg-caption").textContent()).includes("db4"), "db4 mother wavelet is computed and explained");
+  await page.locator("#seeg-preset").click();
+  await waitCwtIdle(page);
+  check((await page.locator("#seeg-reref").inputValue()) === "bipolar" && (await page.locator("#seeg-bp").isChecked()), "Clinical-view preset applies preprocessing");
+  await page.locator("#seeg-reref").selectOption("none");
+  await page.locator("#seeg-bp").uncheck();
+  await page.locator("#cwt-mother").selectOption("mexh");
+  await waitCwtIdle(page);
 
   // --- Recruitment → sEEG link -------------------------------------------------------
   await page.locator("#edf-recruitment").scrollIntoViewIfNeeded();
@@ -300,6 +323,14 @@ try {
   const state = await plain.locator("#mri-viewer-grid").getAttribute("data-ready");
   const published = (await (await fetch(`${BASE}/data/mri/volume.json`)).status) === 200;
   if (published) check(state === "true", "Published MRI volume loads in the viewer");
+  if (published) {
+    const info = await plain.evaluate(async () => {
+      const meta = await (await fetch("data/mri/volume.json")).json();
+      return { shape: meta.grid.shape, dtype: meta.volumes.t1.dtype, slider: document.querySelector("#mri-window").max };
+    });
+    check(info.shape.join("x") === "192x256x256" && info.dtype === "uint16", `Published MRI is native-resolution uint16 (${info.shape} ${info.dtype})`);
+    check(Number(info.slider) > 255, "Window slider spans the 16-bit intensity range");
+  }
   else check(await plain.locator("#mri-placeholder").isVisible(), "Missing MRI volume shows the placeholder");
   check(plainErrors.length === 0, `No page errors with the real data: ${plainErrors.join(" | ")}`);
   console.log(`Browser checks passed: ${checks}`);

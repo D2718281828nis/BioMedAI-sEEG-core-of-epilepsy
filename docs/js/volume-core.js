@@ -29,7 +29,7 @@ export function voxelIndex(shape, k, i, j) {
 export function extractSlice(volume, shape, view, sliceIndex, flipK = false) {
   const layout = viewLayout(view, flipK);
   const { rows, cols } = sliceDims(shape, view);
-  const out = new Uint8Array(rows * cols);
+  const out = new volume.constructor(rows * cols);
   const kij = [0, 0, 0];
   kij[layout.slice] = sliceIndex;
   for (let row = 0; row < rows; row += 1) {
@@ -92,10 +92,11 @@ export function clampVoxel(kij, shape) {
   return kij.map((value, axis) => Math.min(shape[axis] - 1, Math.max(0, Math.round(value))));
 }
 
-export function windowLevelLut(window, level, invert = false) {
-  const lut = new Uint8Array(256);
+// Lookup table from stored intensity (0..maxValue, e.g. 4095 for 12-bit) to display 0..255.
+export function windowLevelLut(window, level, invert = false, maxValue = 255) {
+  const lut = new Uint8Array(maxValue + 1);
   const width = Math.max(1, window);
-  for (let value = 0; value < 256; value += 1) {
+  for (let value = 0; value <= maxValue; value += 1) {
     const scaled = Math.round(Math.min(1, Math.max(0, (value - (level - width / 2)) / width)) * 255);
     lut[value] = invert ? 255 - scaled : scaled;
   }

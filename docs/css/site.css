@@ -389,3 +389,7 @@ tbody tr[tabindex]:hover, tbody tr.selected { background: var(--accent-soft); }
 
 /* Stagger timeline marker labels: annotation on top, crop boundary at the bottom. */
 .timeline-marker-label.crop-label { top: auto; bottom: 0; }
+
+/* sEEG preprocessing group */
+.seeg-preprocess { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; flex-basis: 100%; margin: 0; padding: .5rem .8rem .7rem; border: 1px solid var(--border); border-radius: .6rem; }
+.seeg-preprocess legend { padding: 0 .3rem; font-size: .8rem; font-weight: 600; color: var(--muted); }

@@ -1,7 +1,9 @@
 // Synthetic stand-in for docs/data/mri/* (no patient data): an ellipsoid "head" on the
-// real T1 grid geometry downsampled 2×, with a few overlay blobs. Used by browser tests
+// real T1 grid geometry downsampled 2× (for speed), in the v2 format: uint16 T1/T2 and
+// gzip files, as written by scripts/export_mri_volume.py. A few overlay blobs. Used by browser tests
 // so the viewer can be exercised before (or without) publishing a derived volume.
 import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 
 const T1 = {
   origin: [-115.53731746, -130.34764868, -66.77105476],
@@ -16,8 +18,8 @@ export function buildMriFixture(factor = 2) {
   const origin = [0, 1, 2].map((axis) => T1.origin[axis] + centre * (T1.dk[axis] + T1.di[axis] + T1.dj[axis]));
   const scaled = (vector) => vector.map((value) => value * factor);
   const size = shape[0] * shape[1] * shape[2];
-  const t1 = new Uint8Array(size);
-  const t2 = new Uint8Array(size);
+  const t1 = new Uint16Array(size);
+  const t2 = new Uint16Array(size);
   const anomaly = new Uint8Array(size);
   const heterogeneity = new Uint8Array(size);
   const masks = new Uint8Array(size);
@@ -29,8 +31,8 @@ export function buildMriFixture(factor = 2) {
         const r = ((k - 50) / 42) ** 2 + ((i - 64) / 52) ** 2 + ((j - 64) / 46) ** 2;
         anomaly[index] = Math.round(zero.anomaly);
         if (r < 1) {
-          t1[index] = Math.round(90 + 90 * (1 - r) + ((i * 7 + j * 3 + k) % 11));
-          t2[index] = Math.round(200 - 120 * (1 - r));
+          t1[index] = Math.round(4 * (90 + 90 * (1 - r) + ((i * 7 + j * 3 + k) % 11)));
+          t2[index] = Math.round(4 * (200 - 120 * (1 - r)));
           masks[index] |= r < 0.8 ? 1 : 0;
           if (r < 0.15) masks[index] |= 2;
         }
@@ -41,10 +43,14 @@ export function buildMriFixture(factor = 2) {
       }
     }
   }
-  const blobs = { "t1.u8.bin": t1, "t2.u8.bin": t2, "anomaly.u8.bin": anomaly, "heterogeneity.u8.bin": heterogeneity, "masks.u8.bin": masks };
+  const gz = (array) => gzipSync(Buffer.from(array.buffer, array.byteOffset, array.byteLength));
+  const blobs = {
+    "t1.u16.bin.gz": gz(t1), "t2.u16.bin.gz": gz(t2), "anomaly.u8.bin.gz": gz(anomaly),
+    "heterogeneity.u8.bin.gz": gz(heterogeneity), "masks.u8.bin.gz": gz(masks),
+  };
   const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
   const meta = {
-    format: "derived-mri-volume-u8-v1",
+    format: "derived-mri-volume-v2",
     grid: {
       shape, downsample_factor: factor, index_order: "(k, i, j)",
       spacing_mm: [T1.dk, T1.di, T1.dj].map((vector) => Math.hypot(...vector) * factor),
@@ -54,11 +60,11 @@ export function buildMriFixture(factor = 2) {
     source_grid: { shape: [192, 256, 256] },
     deface: { method: "synthetic fixture", keep_margin_mm: 0 },
     volumes: {
-      t1: { file: "t1.u8.bin", kind: "intensity", default_window_u8: [20, 200] },
-      t2: { file: "t2.u8.bin", kind: "intensity", default_window_u8: [20, 220] },
-      anomaly: { file: "anomaly.u8.bin", kind: "zmap", scale: 16 / 255, offset: -4 },
-      heterogeneity: { file: "heterogeneity.u8.bin", kind: "zmap", scale: 8 / 255, offset: 0 },
-      masks: { file: "masks.u8.bin", kind: "bitmask", bits: { brain: 1, csf: 2, artifact: 4 } },
+      t1: { file: "t1.u16.bin.gz", encoding: "gzip", dtype: "uint16", kind: "intensity", max_value: 800, default_window: [80, 800] },
+      t2: { file: "t2.u16.bin.gz", encoding: "gzip", dtype: "uint16", kind: "intensity", max_value: 800, default_window: [80, 880] },
+      anomaly: { file: "anomaly.u8.bin.gz", encoding: "gzip", dtype: "uint8", kind: "zmap", scale: 16 / 255, offset: -4 },
+      heterogeneity: { file: "heterogeneity.u8.bin.gz", encoding: "gzip", dtype: "uint8", kind: "zmap", scale: 8 / 255, offset: 0 },
+      masks: { file: "masks.u8.bin.gz", encoding: "gzip", dtype: "uint8", kind: "bitmask", bits: { brain: 1, csf: 2, artifact: 4 } },
     },
     sha256: Object.fromEntries(Object.entries(blobs).map(([name, bytes]) => [name, sha(bytes)])),
     sources: { npz: "synthetic", npz_sha256: "synthetic", dicom_published: false },

@@ -67,13 +67,68 @@ export const MOTHER_WAVELETS = {
   "cmor1.5-1.0": { label: "Morlet B=1.5, C=1.0", center: 1.0 },
   mexh: { label: "Mexican hat / Ricker", center: 0.25 },
   gaus1: { label: "Gaussian derivative m=1", center: 0.2 },
+  db4: { label: "Daubechies db4", center: 0.7142857142857143 },
 };
+
+// Daubechies-4 reconstruction low-pass filter (8 taps, sum = sqrt 2), as in PyWavelets.
+export const DB4_LOWPASS = [
+  0.23037781330885523, 0.7148465705525415, 0.6308807679295904, -0.02798376941698385,
+  -0.18703481171888114, 0.030841381835986965, 0.032883011666982945, -0.010597401784997278,
+];
+
+let db4Table = null;
+// psi(t) of db4 on its support [0, 7] by the cascade algorithm (as pywt.Wavelet("db4").wavefun):
+// phi(n / 2^L) ~ 2^(L/2) (h * h↑2 * ... * h↑2^(L-1))[n], psi(t) = sqrt2 * sum_k g_k phi(2t - k).
+export function db4WaveletFunction(level = 10) {
+  if (db4Table && db4Table.level === level) return db4Table;
+  const h = DB4_LOWPASS;
+  let phi = Float64Array.of(1);
+  for (let j = 0; j < level; j += 1) {
+    const step = 2 ** j;
+    const next = new Float64Array(phi.length + (h.length - 1) * step);
+    for (let n = 0; n < phi.length; n += 1) {
+      if (!phi[n]) continue;
+      for (let k = 0; k < h.length; k += 1) next[n + k * step] += phi[n] * h[k];
+    }
+    phi = next;
+  }
+  const norm = 2 ** (level / 2);
+  for (let n = 0; n < phi.length; n += 1) phi[n] *= norm;
+  const resolution = 2 ** level;
+  const g = h.map((_, k) => (k % 2 ? -1 : 1) * h[h.length - 1 - k]);
+  const support = h.length - 1;
+  const psi = new Float64Array(support * resolution + 1);
+  for (let n = 0; n < psi.length; n += 1) {
+    let value = 0;
+    for (let k = 0; k < g.length; k += 1) {
+      const index = 2 * n - k * resolution;
+      if (index >= 0 && index < phi.length) value += g[k] * phi[index];
+    }
+    psi[n] = Math.SQRT2 * value;
+  }
+  db4Table = { level, resolution, support, psi };
+  return db4Table;
+}
+
+function db4At(time) {
+  // Centre the support [0, 7] on t = 0 and interpolate linearly.
+  const { resolution, support, psi } = db4WaveletFunction();
+  const position = (time + support / 2) * resolution;
+  if (position < 0 || position > psi.length - 1) return 0;
+  const left = Math.floor(position);
+  const fraction = position - left;
+  return left + 1 < psi.length ? psi[left] * (1 - fraction) + psi[left + 1] * fraction : psi[left];
+}
 
 function evaluateMotherWavelet(mother, time, scale, bandwidth, center) {
   if (mother === "mexh") {
     const value = 2 / (Math.sqrt(3) * Math.pow(Math.PI, 0.25)) * (1 - time * time)
       * Math.exp(-time * time / 2) / Math.sqrt(scale);
     return [value, 0];
+  }
+  if (mother === "db4") {
+    // Kernel for convolution = time-reversed wavelet, so the result is the CWT correlation.
+    return [db4At(-time) / Math.sqrt(scale), 0];
   }
   if (mother === "gaus1") {
     const value = -Math.sqrt(2) * time * Math.exp(-time * time / 2) / Math.sqrt(scale);
@@ -122,9 +177,10 @@ export function cwtMorlet(input, sfreq, frequencies, { bandwidth = 1.5, center =
       signalImaginary[index] = imaginary;
     }
     fft(signalReal, signalImaginary, true);
+    // The kernel is centred on index 0 (negative offsets wrap around), so output sample `time`
+    // is aligned with input sample `time`; the zero padding absorbs the circular wrap.
     for (let time = 0; time < values.length; time += 1) {
-      const index = time + radius;
-      const amplitude = Math.hypot(signalReal[index], signalImaginary[index]);
+      const amplitude = Math.hypot(signalReal[time], signalImaginary[time]);
       logPower[band * values.length + time] = Math.log10(amplitude + 1e-12);
     }
     onProgress?.((band + 1) / frequencies.length);

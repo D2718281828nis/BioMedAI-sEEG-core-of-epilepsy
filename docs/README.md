@@ -60,7 +60,10 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 - щелчок по трассе делает канал активным; ←/→ сдвиг, +/− масштаб, кнопка воспроизведения прокручивает окно;
 - CWT считается один раз на канал (LRU-кэш 12 записей) в одном переиспользуемом Web Worker; масштаб и сдвиг не запускают пересчёт;
 - опционально рисуется cone of influence (√2·center/f), трассы прореживаются min/max;
-- фильтр полосы (Butterworth, filtfilt) применяется только к отображению.
+- предобработка (по порядку): референс — исходный, общий средний (CAR), средний по стволу или биполярный (контакт − соседний контакт ствола); удаление DC или линейного тренда (по умолчанию); режекция сети 50/60 Гц с гармониками (по умолчанию 50 Гц — в записи пики 50 и 100 Гц); полосовой Butterworth (filtfilt, нулевая фаза); кнопка «Клинический вид» = биполярный + тренд + 50 Гц + 0,5–120 Гц;
+- та же предобработка используется для трасс, обзора, readout, CWT, band power и спектра; экспортированные данные не меняются;
+- «Устойчивая амплитуда» масштабирует дорожку по 99,5-му перцентилю, чтобы одиночный артефакт не сжимал трассу;
+- материнские вейвлеты: Morlet, Mexican hat, Gaussian derivative и db4 (ψ(t) Добеши-4 из каскадного алгоритма как в PyWavelets, центральная частота 0,714; грубое частотное разрешение).
 
 Данные sEEG и MRI загружаются лениво, при приближении к секции.
 
@@ -103,10 +106,10 @@ python3 scripts/export_mri_volume.py --confirm-derived-publication
 
 Без флага `--confirm-derived-publication` скрипт отказывается работать (код 2): решение о публикации производных медицинских изображений принимает владелец данных. Скрипт:
 
-- читает DICOM локально через `multimodal_approach.dicom_geometry`, уменьшает сетку T1 в 2 раза блочным средним (96×128×128, ~2,0×1,8×1,8 мм);
-- переносит T2 на сетку T1, квантует T1/T2 в uint8, z-карты anomaly/heterogeneity — в uint8 с `scale/offset`, маски brain/CSF/artifact — в битовую маску;
+- читает DICOM локально через `multimodal_approach.dicom_geometry` и сохраняет исходную сетку T1 (192×256×256, ≈1,0×0,9×0,9 мм); `--factor N` уменьшает её блочным средним для более лёгкой страницы;
+- хранит T1 в uint16 без потерь (исходные целые значения DICOM); T2 переносит на сетку T1 через аффинные матрицы DICOM (гауссов антиалиасинг + трилинейная интерполяция) и тоже хранит в uint16; z-карты anomaly/heterogeneity — uint8 с `scale/offset`, маски brain/CSF/artifact — битовая маска;
 - обнуляет воксели дальше 6 мм от маски мозга и артефакта (defacing);
-- пишет только `docs/data/mri/volume.json` и `.bin`, без DICOM-тегов, и проверяет отсутствие идентифицирующих строк;
+- пишет только `docs/data/mri/volume.json` и сжатые gzip файлы `*.bin.gz` (≈5,8 МБ всего; браузер распаковывает их встроенным `DecompressionStream`), без DICOM-тегов, и проверяет отсутствие идентифицирующих строк;
 - записывает SHA-256 в `manifest.additional_exports.mri_volume`; `dicom_source_published` остаётся `false`.
 
 Если `dataset/MRI-with-electrodes/DCM` доступен, скрипт использует существующий `multimodal_approach.dicom_geometry` и создаёт 30 срезов. Иначе он переходит на существующие composite PNG и явно записывает `image_mode=composite`.
@@ -187,7 +190,7 @@ scripts/export_multimodal_lab.py offline-экспорт MRI
 scripts/export_seeg_wavelet_data.py экспорт сырых sEEG и меток, без wavelet-карт
 scripts/export_edf_recruitment.py экспорт исходной recruitment z-матрицы
 scripts/export_electrodes.py    экспорт регистрации стволов электродов
-scripts/export_mri_volume.py    экспорт обезличенного уменьшенного MRI-объёма
+scripts/export_mri_volume.py    экспорт обезличенного MRI-объёма в исходном разрешении
 tests/site/                     Node и Playwright tests
 tests/test_multimodal_lab_export.py export/privacy tests
 tests/test_mri_volume_export.py MRI/electrode export и privacy tests
@@ -195,7 +198,7 @@ tests/test_mri_volume_export.py MRI/electrode export и privacy tests
 
 ## Научные ограничения
 
-Post-implant MRI статична. Asymmetry и heterogeneity не объединяются в один score. Граф описывает 3D-близость, не время и не причинность. Нет CT, pre-implant baseline или независимой lesion mask. Маска импланта эвристическая; brain-shift и bias-field correction не выполнялись. Heterogeneity чувствительна к CSF boundary. Один случай не доказывает клиническую чувствительность или специфичность. Просмотрщик MRI показывает уменьшенный в 2 раза обезличенный объём и не предназначен для диагностики. Регистрация электродов эвристическая.
+Post-implant MRI статична. Asymmetry и heterogeneity не объединяются в один score. Граф описывает 3D-близость, не время и не причинность. Нет CT, pre-implant baseline или независимой lesion mask. Маска импланта эвристическая; brain-shift и bias-field correction не выполнялись. Heterogeneity чувствительна к CSF boundary. Один случай не доказывает клиническую чувствительность или специфичность. Просмотрщик MRI показывает обезличенный объём (T2 — пересэмплированный на сетку T1) и не предназначен для диагностики. Регистрация электродов эвристическая.
 
 Совпадение native temporal и structural picks не перекрывает аннотированный приступ: согласие эвристик не доказывает правильность. Этот результат и кандидаты из uncropped tail отображаются намеренно, а не скрываются.
 

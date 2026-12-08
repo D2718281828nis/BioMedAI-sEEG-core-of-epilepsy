@@ -1,7 +1,7 @@
 // Section: raw sEEG traces, CWT scalograms and band power as one synchronized subplot stack.
 import { logarithmicFrequencies, coneOfInfluenceSeconds, bandPowerSeries, globalSpectrum, percentileLimits } from "./wavelet-core.js";
 import { createTimeAxis } from "./time-axis.js";
-import { bandpassZeroPhase } from "./filter-core.js";
+import { createPreprocessor, referenceLabel, robustAmplitude, REFERENCES, DETRENDS } from "./eeg-preprocess.js";
 import { searchableListbox, dualRange } from "./controls.js";
 import { colormap, cssVar, esc, prepareCanvas, linearScale, bindTooltips, niceTicks } from "./chart-utils.js";
 import { params, setParams, listParam, numberListParam, numberParam, registerState } from "./url-state.js";
@@ -12,7 +12,15 @@ const TEXT = {
     runtimeNotice: "CWT вычисляется в вашем браузере в Web Worker один раз на всё окно −60…+20 с и кэшируется; масштабирование только перерисовывает. Заранее рассчитанных wavelet-карт нет.",
     channels: "Каналы (до 12)", searchChannels: "Поиск канала", selectGroup: "выбрать ствол", selectedCount: "Выбрано",
     displayMode: "Масштаб трассы", robust: "Robust z по окну", microvolts: "Микровольты", gain: "Усиление", commonScale: "Общая шкала амплитуды",
-    bandpass: "Полосовой фильтр (только отображение)", bpLow: "Нижняя, Гц", bpHigh: "Верхняя, Гц",
+    bandpass: "Полосовой фильтр", bpLow: "Нижняя, Гц", bpHigh: "Верхняя, Гц",
+    preprocessing: "Предобработка", reference: "Референс", rerefNone: "Исходный (referential)", rerefCar: "Общий средний (CAR)", rerefShaft: "Средний по стволу", rerefBipolar: "Биполярный (соседний контакт)",
+    detrendLabel: "Тренд", detrendNone: "Без удаления", detrendMean: "Удалить среднее (DC)", detrendLinear: "Удалить линейный тренд",
+    notchLabel: "Режекция сети", notchOff: "Выкл.", harmonicsLabel: "Гармоники", outliersLabel: "Устойчивая амплитуда (99,5 %)", presetLabel: "Клинический вид",
+    reref_car: "вычтен общий средний (CAR)", reref_shaft: "вычтен средний по стволу", reref_bipolar: "биполярный монтаж: контакт − соседний контакт того же ствола",
+    detrend_mean: "удалено среднее", detrend_linear: "удалён линейный тренд", notchCaption: "режекторный фильтр {f} Гц{h} (Q = 30, нулевая фаза)", withHarmonics: " и гармоники",
+    rawSignal: "исходный сигнал", preprocessShared: "Та же предобработка используется для CWT, band power, спектра и readout; экспортированные данные не меняются.",
+    outlierCaption: "Высота дорожки — по 99,5-му перцентилю |z|, поэтому одиночный артефакт не сжимает трассу; пики обрезаются границей дорожки.",
+    db4Caption: "db4 — ортогональный вейвлет Добеши (8 коэффициентов); здесь его ψ(t), полученная каскадным алгоритмом, используется как материнский вейвлет непрерывного преобразования (центральная частота 0,714). Он вещественный и несимметричный: мощность осциллирует, пики немного сдвинуты относительно событий, а частотное разрешение грубое (для синуса 20 Гц максимум размыт примерно на 13–25 Гц). Для оценки частоты предпочтителен Morlet.",
     freqMin: "Минимум, Гц", freqMax: "Максимум, Гц", freqBins: "Число частот", motherWavelet: "Материнский вейвлет",
     clip: "Обрезка цветовой шкалы, %", coi: "Конус влияния (COI)", allScalograms: "Скалограмма для каждого выбранного канала",
     reset: "Сброс масштаба", play: "▶ Проигрывать", pause: "❚❚ Пауза", speed: "Скорость", window: "Видимое окно, с от события",
@@ -23,7 +31,7 @@ const TEXT = {
     traces: "Трассы", cwt: "CWT", bands: "Мощность по диапазонам, дБ отн. медианы", overview: "Обзор −60…+20 с: тяните окно; нижняя дорожка — интервалы A и B",
     frequency: "Частота, Гц", time: "Время от события, с", power: "log10 амплитуды CWT",
     caption: "Время относительно аннотированного события 10396.445 с (0 с). Линии: бирюзовые — EDF+ аннотации, жёлтая — глобальное τmin, оранжевая — recruitment latency канала. Штриховка — конус влияния: края окна свёртки не интерпретируются как физиология. Отображение не является новой детекцией.",
-    filterCaption: "Трассы отфильтрованы для отображения: Butterworth 2-го порядка HP {lo} Гц + LP {hi} Гц, прямой и обратный проход (нулевая фаза). CWT и band power считаются по тому же отфильтрованному сигналу.",
+    filterCaption: "полосовой Butterworth 2-го порядка HP {lo} Гц + LP {hi} Гц (нулевая фаза)",
     markerEvent: "EDF+ annotation", markerRecruitment: "Recruitment latency канала", markerEarliest: "Глобальное τmin",
     active: "Активный канал", collapse: "Свернуть", expand: "Развернуть",
     spectrumTitle: "Глобальный wavelet-спектр активного канала", spectrumLead: "Средняя мощность по времени для двух интервалов. Интервалы перетаскиваются на нижней дорожке обзора или задаются ползунками.",
@@ -37,7 +45,15 @@ const TEXT = {
     runtimeNotice: "CWT is computed in your browser in a Web Worker once for the whole −60…+20 s window and cached; zooming only redraws. No wavelet maps are precomputed.",
     channels: "Channels (up to 12)", searchChannels: "Search channel", selectGroup: "select shaft", selectedCount: "Selected",
     displayMode: "Trace scale", robust: "Window robust z", microvolts: "Microvolts", gain: "Gain", commonScale: "Common amplitude scale",
-    bandpass: "Band-pass filter (display only)", bpLow: "Low, Hz", bpHigh: "High, Hz",
+    bandpass: "Band-pass filter", bpLow: "Low, Hz", bpHigh: "High, Hz",
+    preprocessing: "Preprocessing", reference: "Reference", rerefNone: "Native (referential)", rerefCar: "Common average (CAR)", rerefShaft: "Shaft average", rerefBipolar: "Bipolar (neighbour contact)",
+    detrendLabel: "Trend", detrendNone: "Keep", detrendMean: "Remove mean (DC)", detrendLinear: "Remove linear trend",
+    notchLabel: "Mains notch", notchOff: "Off", harmonicsLabel: "Harmonics", outliersLabel: "Robust amplitude (99.5 %)", presetLabel: "Clinical view",
+    reref_car: "common average subtracted (CAR)", reref_shaft: "shaft average subtracted", reref_bipolar: "bipolar montage: contact − neighbouring contact on the same shaft",
+    detrend_mean: "mean removed", detrend_linear: "linear trend removed", notchCaption: "{f} Hz notch{h} (Q = 30, zero phase)", withHarmonics: " and harmonics",
+    rawSignal: "raw signal", preprocessShared: "The same preprocessing feeds the CWT, band power, spectrum and readout; exported data are unchanged.",
+    outlierCaption: "Lane height uses the 99.5th percentile of |z|, so a single artifact does not flatten the trace; peaks are clipped at the lane edge.",
+    db4Caption: "db4 is the orthogonal Daubechies wavelet (8 taps); its ψ(t) from the cascade algorithm is used here as the mother wavelet of a continuous transform (centre frequency 0.714). It is real and asymmetric: power oscillates, peaks are slightly offset from events, and frequency resolution is coarse (a 20 Hz sine spreads over roughly 13–25 Hz). Prefer Morlet for frequency estimates.",
     freqMin: "Minimum, Hz", freqMax: "Maximum, Hz", freqBins: "Frequency bins", motherWavelet: "Mother wavelet",
     clip: "Colour clip, %", coi: "Cone of influence (COI)", allScalograms: "Scalogram for every selected channel",
     reset: "Reset zoom", play: "▶ Play", pause: "❚❚ Pause", speed: "Speed", window: "Visible window, s from event",
@@ -48,7 +64,7 @@ const TEXT = {
     traces: "Traces", cwt: "CWT", bands: "Band power, dB re median", overview: "Overview −60…+20 s: drag the window; bottom lane holds intervals A and B",
     frequency: "Frequency, Hz", time: "Time from event, s", power: "CWT log10 amplitude",
     caption: "Time relative to the annotated event at 10396.445 s (0 s). Lines: teal = EDF+ annotations, yellow = global τmin, orange = channel recruitment latency. Hatching = cone of influence: convolution edges are not physiology. This display is not a new detection.",
-    filterCaption: "Traces are filtered for display: 2nd-order Butterworth HP {lo} Hz + LP {hi} Hz, forward and backward (zero phase). The CWT and band power use the same filtered signal.",
+    filterCaption: "2nd-order Butterworth band-pass HP {lo} Hz + LP {hi} Hz (zero phase)",
     markerEvent: "EDF+ annotation", markerRecruitment: "Channel recruitment latency", markerEarliest: "Global τmin",
     active: "Active channel", collapse: "Collapse", expand: "Expand",
     spectrumTitle: "Global wavelet spectrum of the active channel", spectrumLead: "Time-averaged power for two intervals. Drag the intervals on the overview's bottom lane or set them with the sliders.",
@@ -64,7 +80,7 @@ const GUTTER_LEFT = 116;
 const GUTTER_RIGHT = 64;
 const MAX_CHANNELS = 12;
 const CACHE_SIZE = 12;
-const MOTHERS = ["cmor1.5-1.0", "mexh", "gaus1"];
+const MOTHERS = ["cmor1.5-1.0", "mexh", "gaus1", "db4"];
 const BAND_LABELS = { delta: "δ", theta: "θ", alpha: "α", beta: "β", gamma: "γ", hfo: "HFO" };
 
 let data;
@@ -75,7 +91,7 @@ let running = null;
 const queue = [];
 let computations = 0;
 const cache = new Map();
-const filterCache = new Map();
+let preprocessor = null;
 const collapsed = new Set();
 let channelList;
 let windowControl;
@@ -89,6 +105,7 @@ const pending = [];
 const DEFAULTS = {
   channels: ["EEG R1", "EEG FD1", "EEG PA9", "EEG PM3"], active: "EEG R1", t: [-60, 20], mother: "cmor1.5-1.0",
   fmin: 2, fmax: 100, bins: 40, display: "robust", gain: 1, common: false, bp: false, bpLow: 1, bpHigh: 70,
+  reref: "none", detrend: "linear", notch: 50, harmonics: true, outliers: true,
   clip: 2, coi: true, all: false, intervalA: [-60, -30], intervalB: [0, 7], speed: 1,
 };
 const S = readState();
@@ -114,6 +131,11 @@ function readState() {
     const [low, high] = numberListParam(search, "sbp", [state.bpLow, state.bpHigh]);
     Object.assign(state, { bp: true, bpLow: low, bpHigh: high });
   }
+  if (REFERENCES.includes(search.get("srr"))) state.reref = search.get("srr");
+  if (DETRENDS.includes(search.get("sdt"))) state.detrend = search.get("sdt");
+  if (search.has("snt")) state.notch = [0, 50, 60].includes(Number(search.get("snt"))) ? Number(search.get("snt")) : state.notch;
+  state.harmonics = search.get("snh") !== "0";
+  state.outliers = search.get("sou") !== "0";
   state.clip = numberParam(search, "scl", state.clip, 0, 20);
   state.coi = search.get("scoi") !== "0";
   state.all = search.get("sall") === "1";
@@ -128,6 +150,8 @@ function updateUrl() {
     sf: [S.fmin, S.fmax, S.bins], sdi: S.display, sga: S.gain, sco: S.common ? "1" : null,
     sbp: S.bp ? [S.bpLow, S.bpHigh] : null, scl: S.clip, scoi: S.coi ? null : "0", sall: S.all ? "1" : null,
     sia: S.intervalA, sib: S.intervalB,
+    srr: S.reref === "none" ? null : S.reref, sdt: S.detrend === "linear" ? null : S.detrend,
+    snt: S.notch === 50 ? null : String(S.notch), snh: S.harmonics ? null : "0", sou: S.outliers ? null : "0",
   });
 }
 
@@ -145,7 +169,8 @@ function frequencySettings() {
 }
 
 // The filter is part of the key: the CWT is computed on the same (optionally band-passed) signal as the traces.
-const cacheKey = (id) => `${id}|${S.mother}|${S.fmin}|${S.fmax}|${Math.round(S.bins)}|${S.bp ? `${S.bpLow}-${S.bpHigh}` : "raw"}`;
+const pipelineKey = () => `${S.reref}|${S.detrend}|${S.notch ? `${S.notch}${S.harmonics ? "h" : ""}` : "0"}|${S.bp ? `${S.bpLow}-${S.bpHigh}` : "raw"}`;
+const cacheKey = (id) => `${id}|${S.mother}|${S.fmin}|${S.fmax}|${Math.round(S.bins)}|${pipelineKey()}`;
 
 function cacheGet(id) {
   const key = cacheKey(id);
@@ -234,14 +259,10 @@ function updateStatus() {
   }
 }
 
+// Preprocessed signal shared by traces, overview, readout, CWT and band power.
 function displaySignal(channel) {
-  if (!S.bp) return channel.values_uv;
-  const key = `${channel.id}|${S.bpLow}|${S.bpHigh}`;
-  if (!filterCache.has(key)) {
-    filterCache.set(key, bandpassZeroPhase(channel.values_uv, data.window.sfreq, S.bpLow, S.bpHigh));
-    while (filterCache.size > 24) filterCache.delete(filterCache.keys().next().value);
-  }
-  return filterCache.get(key);
+  preprocessor ??= createPreprocessor(data.channels, data.window.sfreq);
+  return preprocessor.process(channel, S);
 }
 
 function robustStats(values, first, last) {
@@ -340,8 +361,12 @@ function renderTraces(ax) {
     const values = displaySignal(channel);
     const stats = S.display === "robust" ? robustStats(values, first, last) : { median: 0, scale: 1 };
     let maximum = 1e-9;
-    const stride = Math.max(1, Math.floor((last - first) / 3000));
-    for (let index = first; index <= last; index += stride) maximum = Math.max(maximum, Math.abs((values[index] - stats.median) / stats.scale));
+    if (S.outliers) {
+      maximum = robustAmplitude(values, first, last, stats.median, stats.scale);
+    } else {
+      const stride = Math.max(1, Math.floor((last - first) / 3000));
+      for (let index = first; index <= last; index += stride) maximum = Math.max(maximum, Math.abs((values[index] - stats.median) / stats.scale));
+    }
     return { channel, values, stats, maximum };
   });
   const commonMax = Math.max(...lanes.map((lane) => lane.maximum), 1e-9);
@@ -410,7 +435,7 @@ function renderTraces(ax) {
     context.fillStyle = isActive ? cssVar("--accent") : cssVar("--text");
     context.font = `${isActive ? "600 " : ""}12px system-ui`;
     context.textAlign = "left";
-    context.fillText(`${isActive ? "▶ " : ""}${lane.channel.id}`, 8, centerY + 2);
+    context.fillText(`${isActive ? "▶ " : ""}${referenceLabel(lane.channel, data.channels, S.reref)}`, 8, centerY + 2);
     context.fillStyle = cssVar("--muted");
     context.font = "9px system-ui";
     context.fillText(S.display === "robust" ? "robust z" : `µV ±${fmt(norm / S.gain, 0)}`, 8, centerY + 14);
@@ -670,18 +695,19 @@ function renderOverview(ax) {
   const [left, right] = full.range;
   const traceBottom = 44;
   const channel = channelById(S.active) ?? data.channels[0];
-  const stats = robustStats(channel.values_uv, 0, channel.values_uv.length - 1);
-  const perPixel = channel.values_uv.length / (right - left);
+  const signal = displaySignal(channel);
+  const stats = robustStats(signal, 0, signal.length - 1);
+  const perPixel = signal.length / (right - left);
   context.strokeStyle = cssVar("--muted");
   context.lineWidth = 1;
   context.beginPath();
   for (let px = Math.floor(left); px < right; px += 1) {
     const a = Math.floor((px - left) * perPixel);
-    const b = Math.min(channel.values_uv.length - 1, Math.floor((px + 1 - left) * perPixel));
+    const b = Math.min(signal.length - 1, Math.floor((px + 1 - left) * perPixel));
     let low = Infinity;
     let high = -Infinity;
     for (let index = a; index <= b; index += 1) {
-      const value = (channel.values_uv[index] - stats.median) / stats.scale;
+      const value = (signal[index] - stats.median) / stats.scale;
       low = Math.min(low, value);
       high = Math.max(high, value);
     }
@@ -752,7 +778,13 @@ function renderMarkers() {
 }
 
 function renderCaption() {
-  const filter = S.bp ? `<br>${esc(t("filterCaption").replace("{lo}", fmt(S.bpLow, 1)).replace("{hi}", fmt(S.bpHigh, 1)))}` : "";
+  const steps = [
+    S.reref !== "none" ? t(`reref_${S.reref}`) : null,
+    S.detrend !== "none" ? t(`detrend_${S.detrend}`) : null,
+    S.notch ? t("notchCaption").replace("{f}", S.notch).replace("{h}", S.harmonics ? t("withHarmonics") : "") : null,
+    S.bp ? t("filterCaption").replace("{lo}", fmt(S.bpLow, 1)).replace("{hi}", fmt(S.bpHigh, 1)) : null,
+  ].filter(Boolean);
+  const filter = `<br><strong>${esc(t("preprocessing"))}:</strong> ${steps.length ? esc(steps.join(" → ")) : esc(t("rawSignal"))}. ${esc(t("preprocessShared"))}${S.outliers ? ` ${esc(t("outlierCaption"))}` : ""}${S.mother === "db4" ? `<br>${esc(t("db4Caption"))}` : ""}`;
   byId("seeg-caption").innerHTML = `${esc(t("caption"))}${filter}<br><span class="source">${esc(t("rawSource"))}</span>`;
 }
 
@@ -1000,6 +1032,11 @@ function syncControls() {
   byId("seeg-gain-output").value = `${S.gain}×`;
   byId("seeg-common").checked = S.common;
   byId("seeg-bp").checked = S.bp;
+  byId("seeg-reref").value = S.reref;
+  byId("seeg-detrend").value = S.detrend;
+  byId("seeg-notch").value = String(S.notch);
+  byId("seeg-harmonics").checked = S.harmonics;
+  byId("seeg-outliers").checked = S.outliers;
   byId("seeg-bp-low").value = S.bpLow;
   byId("seeg-bp-high").value = S.bpHigh;
   byId("cwt-freq-min").value = S.fmin;
@@ -1029,6 +1066,22 @@ function bindControls() {
     scheduleRender();
   };
   for (const id of ["seeg-bp", "seeg-bp-low", "seeg-bp-high"]) byId(id).addEventListener("change", filterInput);
+  const preprocessInput = () => {
+    Object.assign(S, {
+      reref: byId("seeg-reref").value, detrend: byId("seeg-detrend").value,
+      notch: Number(byId("seeg-notch").value), harmonics: byId("seeg-harmonics").checked,
+    });
+    requestCwt();
+    scheduleRender();
+  };
+  for (const id of ["seeg-reref", "seeg-detrend", "seeg-notch", "seeg-harmonics"]) byId(id).addEventListener("change", preprocessInput);
+  byId("seeg-outliers").addEventListener("change", (event) => { S.outliers = event.target.checked; scheduleRender(); });
+  byId("seeg-preset").addEventListener("click", () => {
+    Object.assign(S, { reref: "bipolar", detrend: "linear", notch: 50, harmonics: true, bp: true, bpLow: 0.5, bpHigh: 120, outliers: true });
+    syncControls();
+    requestCwt();
+    scheduleRender();
+  });
   const cwtInput = () => {
     S.fmin = Number(byId("cwt-freq-min").value);
     S.fmax = Number(byId("cwt-freq-max").value);

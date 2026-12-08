@@ -1,4 +1,4 @@
-// Display-only zero-phase Butterworth band-pass: second-order high-pass then low-pass
+// Zero-phase IIR filters for the sEEG view: Butterworth band-pass and mains notch;: second-order high-pass then low-pass
 // biquads (RBJ cookbook, Q = 1/sqrt(2)), applied forward and backward.
 
 const Q = Math.SQRT1_2;
@@ -38,13 +38,32 @@ function reverse(values) {
   return out;
 }
 
-export function bandpassZeroPhase(values, sfreq, low, high) {
-  if (!(low > 0 && high > low && high < sfreq / 2)) throw new RangeError("Invalid band: 0 < low < high < Nyquist");
-  const stages = [biquadCoefficients("highpass", low, sfreq), biquadCoefficients("lowpass", high, sfreq)];
+// RBJ notch biquad (unity gain away from f0), quality factor q = f0 / bandwidth.
+export function notchCoefficients(frequency, sfreq, q = 30) {
+  if (!(frequency > 0 && frequency < sfreq / 2)) throw new RangeError("Notch frequency must be between 0 and Nyquist");
+  const w0 = 2 * Math.PI * frequency / sfreq;
+  const cos = Math.cos(w0);
+  const alpha = Math.sin(w0) / (2 * q);
+  const a0 = 1 + alpha;
+  return { b: [1 / a0, -2 * cos / a0, 1 / a0], a: [1, -2 * cos / a0, (1 - alpha) / a0] };
+}
+
+// Apply biquad stages forward and backward (zero phase, squared magnitude response).
+export function filtfilt(values, stages) {
   let signal = Float64Array.from(values);
   for (let pass = 0; pass < 2; pass += 1) {
     for (const stage of stages) signal = runBiquad(signal, stage);
     signal = reverse(signal);
   }
   return signal;
+}
+
+export function notchZeroPhase(values, sfreq, frequencies, q = 30) {
+  const stages = frequencies.filter((frequency) => frequency < sfreq / 2).map((frequency) => notchCoefficients(frequency, sfreq, q));
+  return stages.length ? filtfilt(values, stages) : Float64Array.from(values);
+}
+
+export function bandpassZeroPhase(values, sfreq, low, high) {
+  if (!(low > 0 && high > low && high < sfreq / 2)) throw new RangeError("Invalid band: 0 < low < high < Nyquist");
+  return filtfilt(values, [biquadCoefficients("highpass", low, sfreq), biquadCoefficients("lowpass", high, sfreq)]);
 }
