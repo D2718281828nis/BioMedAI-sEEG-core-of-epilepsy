@@ -30,10 +30,10 @@ def metadata():
     analysis = read_json(EDF_ANALYSIS)
     process = analysis["brain_process"]
     d_evaluation = model["per_channel_evaluation"]
-    d_names = list(d_evaluation["onset_seconds"])
-    names = list(dict.fromkeys(
-        list(process["earliest_contacts"]) + list(process["prior_matched"]) + d_names
-    ))
+    names = list(analysis["detection"]["channel_names"])
+    required = set(process["earliest_contacts"]) | set(process["prior_matched"]) | set(d_evaluation["onset_seconds"])
+    if not required.issubset(names):
+        raise ValueError("EDF channel list does not contain every panel A/D channel")
     baseline = float(model["window"]["baseline_seconds"])
     washout = int(model["reservoir_config"]["washout"])
     sfreq = float(model["window"]["sfreq"])

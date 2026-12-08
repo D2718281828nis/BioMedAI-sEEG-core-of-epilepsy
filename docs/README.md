@@ -30,7 +30,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 - интерактивная EDF recruitment тепловая карта: 97 каналов, фильтры роли/времени/z, поиск и таблица;
 - отдельная sEEG/CWT-секция: сырые трассы и CWT только с метками панели A.
 
-CWT вычисляется на лету в браузере через FFT в Web Worker. Доступны Morlet, Mexican hat/Ricker и Gaussian derivative m=1; смена материнского вейвлета запускает пересчёт. Файл `docs/data/seeg-wavelet.json` содержит только 21 канал сырых отсчётов 256 Гц и метки; `wavelet_precomputed=false`. Частотный диапазон, mother wavelet и каналы можно менять без повторного экспорта.
+CWT вычисляется на лету в браузере через FFT в Web Worker. Доступны Morlet, Mexican hat/Ricker и Gaussian derivative m=1; смена материнского вейвлета запускает пересчёт. Файл `docs/data/seeg-wavelet.json` содержит все 100 не-MKR каналов сырых отсчётов 256 Гц и метки; `wavelet_precomputed=false`. Частотный диапазон, mother wavelet и каналы можно менять без повторного экспорта.
 
 `docs/data/edf-recruitment.json` содержит 97 × 756 z-score из исходной `_beta_gamma_z_scores`; фильтры меняют только отображение и не выбирают новый top N.
 

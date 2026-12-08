@@ -41,7 +41,7 @@ def test_seeg_export_contains_raw_samples_but_no_wavelet_maps():
     payload = json.loads((DOCS / "data/seeg-wavelet.json").read_text(encoding="utf-8"))
     assert payload["wavelet_precomputed"] is False
     assert payload["format"] == "raw-seeg-samples-for-browser-cwt-v1"
-    assert len(payload["channels"]) == 21
+    assert len(payload["channels"]) == 100
     assert payload["window"]["sfreq"] == 256.0
     assert all(channel["values_uv"] for channel in payload["channels"])
 

@@ -114,7 +114,7 @@ try {
   check(download.suggestedFilename() === "seeg-mri-lab-state.json", "State export downloads JSON");
 
   await page.waitForFunction(() => document.querySelector("#cwt-a-canvas")?.dataset.computed === "true");
-  check((await page.locator("#seeg-channels option").count()) === 21, "Raw sEEG export provides 21 channels");
+  check((await page.locator("#seeg-channels option").count()) === 100, "Raw sEEG export provides all 100 non-MKR channels");
   check((await page.locator("#seeg-trace path").count()) === 4, "Four raw sEEG traces are rendered");
   check((await page.locator("#cwt-a-markers .marker-card").count()) === 5, "CWT-A shows three annotations, global tau, and channel recruitment");
   check((await page.locator("#compute-cwt-d").count()) === 0, "CWT-D is removed from the page");
@@ -124,6 +124,9 @@ try {
     check((await page.locator("#cwt-mother").inputValue()) === mother, `CWT-A recomputes with ${mother}`);
   }
   check((await page.locator("#cwt-a-canvas").evaluate((canvas) => canvas.width)) === 960, "CWT-A scalogram canvas is rendered");
+  await page.locator("#cwt-a-channel").selectOption("EEG R10");
+  await page.waitForFunction(() => document.querySelector("#cwt-a-canvas")?.dataset.computed === "true");
+  check((await page.locator("#cwt-a-status").textContent()).includes("EEG R10"), "CWT-A computes a channel outside the original A/D subset");
   await page.waitForFunction(() => document.querySelector("#recruitment-canvas")?.dataset.ready === "true");
   check((await page.locator("#recruitment-canvas").getAttribute("data-rows")) === "97", "Recruitment starts with all 97 channels");
   await page.locator("#recruitment-role").selectOption("earliest");
