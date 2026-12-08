@@ -1,10 +1,11 @@
 import { buildProximityGraph, jaccard, neighborsOf, edgeKey } from "./graph-core.js";
 import { clamp, downloadJson, formatInteger, formatNumber, sourceTag } from "./data-utils.js";
+import { initSeegWavelet } from "./seeg-wavelet.js";
 
 const I18N = {
   ru: {
     skip: "К содержимому", navHemispheres: "Полушария", navClusters: "Кластеры", navGraph: "Граф",
-    navImplant: "Имплант", navTemporal: "Время", navMethods: "Методика", themeDark: "Тёмная тема",
+    navImplant: "Имплант", navTemporal: "Время", navSeeg: "sEEG / CWT", navMethods: "Методика", themeDark: "Тёмная тема",
     themeLight: "Светлая тема", exportState: "Экспорт состояния", pageTitle: "sEEG + MRI · Мультимодальная лаборатория",
     eyebrow: "Интерактивный исследовательский отчёт · один замороженный эксперимент",
     heroTitle: "sEEG + MRI: интерактивная лаборатория структурной асимметрии",
@@ -75,7 +76,7 @@ const I18N = {
   },
   en: {
     skip: "Skip to content", navHemispheres: "Hemispheres", navClusters: "Clusters", navGraph: "Graph",
-    navImplant: "Implant", navTemporal: "Timeline", navMethods: "Methods", themeDark: "Dark theme",
+    navImplant: "Implant", navTemporal: "Timeline", navSeeg: "sEEG / CWT", navMethods: "Methods", themeDark: "Dark theme",
     themeLight: "Light theme", exportState: "Export state", pageTitle: "sEEG + MRI · Multimodal laboratory",
     eyebrow: "Interactive research report · one frozen experiment",
     heroTitle: "sEEG + MRI: interactive structural-asymmetry laboratory",
@@ -211,6 +212,7 @@ function applyLanguage() {
   byId("language-toggle").textContent = state.lang === "ru" ? "EN" : "RU";
   byId("language-toggle").setAttribute("aria-label", state.lang === "ru" ? "Switch to English" : "Переключить на русский");
   byId("theme-toggle").textContent = t(state.theme === "light" ? "themeDark" : "themeLight");
+  document.dispatchEvent(new CustomEvent("lab-language", { detail: state.lang }));
 }
 
 function renderAll() {
@@ -492,6 +494,7 @@ async function load() {
     );
     if (!clusterData.clusters.some((cluster) => cluster.id === state.cluster)) state.cluster = "asym_0";
     bindControls();
+    initSeegWavelet();
     renderAll();
     byId("status").textContent = "";
   } catch (error) {

@@ -18,6 +18,7 @@
       <a href="#graph" data-i18n="navGraph">Граф</a>
       <a href="#implant" data-i18n="navImplant">Имплант</a>
       <a href="#temporal" data-i18n="navTemporal">Время</a>
+      <a href="#seeg-wavelet" data-i18n="navSeeg">sEEG / CWT</a>
       <a href="#methods" data-i18n="navMethods">Методика</a>
     </nav>
     <div class="header-actions">
@@ -132,9 +133,56 @@
       <div id="annotation-check"></div>
     </section>
 
+    <section id="seeg-wavelet" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">06</span><h2 data-seeg-i18n="title">sEEG и интерактивное wavelet-преобразование</h2></div>
+        <p data-seeg-i18n="lead">Сырые трассы, CWT с метками панели D и CWT с метками панели A.</p>
+      </div>
+      <div class="notice info" data-seeg-i18n="runtimeNotice">CWT вычисляется в вашем браузере в Web Worker. Заранее рассчитанных wavelet-карт нет: offline сохранены только сырые отсчёты и метки.</div>
+
+      <article class="seeg-subsection">
+        <h3><span class="subsection-index">1</span><span data-seeg-i18n="rawTitle">Временной график стерео-ЭЭГ</span></h3>
+        <p class="muted" data-seeg-i18n="rawLead">Выберите до шести каналов и интервал. Трассы строятся мгновенно по сырым отсчётам 256 Гц.</p>
+        <div class="seeg-controls">
+          <label class="channel-multiselect"><span data-seeg-i18n="channels">Каналы (до 6)</span><select id="seeg-channels" multiple size="6"></select></label>
+          <label><span data-seeg-i18n="windowStart">Начало от события, с</span><input id="seeg-start" type="number" min="-60" max="19" step="1" value="-60"></label>
+          <label><span data-seeg-i18n="windowEnd">Конец от события, с</span><input id="seeg-end" type="number" min="-59" max="20" step="1" value="20"></label>
+          <label><span data-seeg-i18n="displayMode">Масштаб трассы</span><select id="seeg-display"><option value="robust" data-seeg-i18n="robust">Robust z по окну</option><option value="uv" data-seeg-i18n="microvolts">Микровольты</option></select></label>
+        </div>
+        <svg id="seeg-trace" viewBox="0 0 1000 420" role="img" aria-label="sEEG time series"></svg>
+        <div id="seeg-trace-caption" class="plot-caption"></div>
+      </article>
+
+      <div class="seeg-controls cwt-shared-controls">
+        <label><span data-seeg-i18n="freqMin">Минимум, Гц</span><input id="cwt-freq-min" type="number" min="1" max="120" step="1" value="2"></label>
+        <label><span data-seeg-i18n="freqMax">Максимум, Гц</span><input id="cwt-freq-max" type="number" min="2" max="127" step="1" value="100"></label>
+        <label><span data-seeg-i18n="freqBins">Число частот</span><input id="cwt-freq-bins" type="number" min="16" max="64" step="1" value="40"></label>
+      </div>
+
+      <div class="cwt-grid">
+        <article class="seeg-subsection">
+          <h3><span class="subsection-index">2</span><span data-seeg-i18n="cwtDTitle">CWT с метками рисунка D</span></h3>
+          <p class="muted" data-seeg-i18n="cwtDLead">Метки reservoir onset/peak и washout накладываются после вычисления скалограммы.</p>
+          <div class="seeg-controls"><label><span data-seeg-i18n="channel">Канал</span><select id="cwt-d-channel"></select></label><button id="compute-cwt-d" class="button accent" type="button" data-seeg-i18n="compute">Вычислить CWT</button></div>
+          <div class="compute-status"><span id="cwt-d-status" data-seeg-i18n="statusIdle">Ожидание запуска</span><progress id="cwt-d-progress" max="1" value="0"></progress></div>
+          <canvas id="cwt-d-canvas" width="960" height="360" aria-label="CWT with panel D markers"></canvas>
+          <div id="cwt-d-markers" class="marker-list"></div>
+        </article>
+        <article class="seeg-subsection">
+          <h3><span class="subsection-index">3</span><span data-seeg-i18n="cwtATitle">CWT с метками рисунка A</span></h3>
+          <p class="muted" data-seeg-i18n="cwtALead">EDF+ annotations, глобальное τmin и recruitment latency выбранного канала.</p>
+          <div class="seeg-controls"><label><span data-seeg-i18n="channel">Канал</span><select id="cwt-a-channel"></select></label><button id="compute-cwt-a" class="button accent" type="button" data-seeg-i18n="compute">Вычислить CWT</button></div>
+          <div class="compute-status"><span id="cwt-a-status" data-seeg-i18n="statusIdle">Ожидание запуска</span><progress id="cwt-a-progress" max="1" value="0"></progress></div>
+          <canvas id="cwt-a-canvas" width="960" height="360" aria-label="CWT with panel A markers"></canvas>
+          <div id="cwt-a-markers" class="marker-list"></div>
+        </article>
+      </div>
+      <p class="source" data-seeg-i18n="cwtMethod">CWT: комплексный Morlet B=1.5, C=1.0; логарифмическая амплитуда, robust color limits 2–98%. Границы свёртки не интерпретируются как физиология.</p>
+    </section>
+
     <section id="methods" class="section">
       <div class="section-heading">
-        <div><span class="section-number">06</span><h2 data-i18n="methodsTitle">Методика, ограничения и воспроизводимость</h2></div>
+        <div><span class="section-number">07</span><h2 data-i18n="methodsTitle">Методика, ограничения и воспроизводимость</h2></div>
         <p data-i18n="methodsLead">Каждая метрика сопровождается источником; ограничения являются частью результата.</p>
       </div>
       <div class="grid two">

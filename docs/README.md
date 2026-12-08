@@ -26,7 +26,10 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 - перестроение графа по distance threshold и top-k, components, isolated nodes и Jaccard с исходным GraphML;
 - coarse и voxel-wise проверки гипотезы импланта;
 - native/bipolar temporal и structural picks, аннотация 10396.445 s и crop boundary 10550 s;
-- RU/EN, светлая/тёмная тема, permalink и экспорт состояния JSON.
+- RU/EN, светлая/тёмная тема, permalink и экспорт состояния JSON;
+- отдельная sEEG/CWT-секция: сырые трассы, CWT с метками панели D и CWT с метками панели A.
+
+CWT Morlet вычисляется на лету в браузере через FFT в Web Worker. Файл `docs/data/seeg-wavelet.json` содержит только 21 канал сырых отсчётов 256 Гц и метки; `wavelet_precomputed=false`. Частотный диапазон и каналы можно менять без повторного экспорта или ожидания генерации изображений.
 
 `score`, `confidence` и `structural_alignment_score` являются эвристическими величинами, не калиброванными вероятностями.
 
@@ -50,6 +53,7 @@ python3 scripts/export_multimodal_lab.py --skip-dicom
 
 ```bash
 python3 scripts/export_multimodal_lab.py --check
+python3 scripts/export_seeg_wavelet_data.py --check
 ```
 
 После пересчёта `multimodal_result` необходимо заново выполнить экспорт, тесты и только затем опубликовать изменения. `docs/data/manifest.json` содержит Git commit, timestamp, SHA-256 источников, версии, единицы, graph config, masking method и список файлов.
@@ -90,12 +94,16 @@ docs/ru/index.html              русская точка входа
 docs/css/site.css               темы и адаптивная раскладка
 docs/js/app.js                  состояние, рендеринг и i18n
 docs/js/graph-core.js           чистые численные функции графа
+docs/js/wavelet-core.js         FFT и CWT Morlet в браузере и Node
+docs/js/wavelet-worker.js       фоновое вычисление CWT
+docs/js/seeg-wavelet.js         сырые трассы, панели A/D и метки
 docs/js/data-utils.js           форматирование и JSON download
 docs/data/                      browser-friendly результаты и manifest
 docs/assets/                    производные PNG, без исходных DICOM/NPZ
-scripts/export_multimodal_lab.py offline-экспорт
- tests/site/                    Node и Playwright tests
- tests/test_multimodal_lab_export.py export/privacy tests
+scripts/export_multimodal_lab.py offline-экспорт MRI
+scripts/export_seeg_wavelet_data.py экспорт сырых sEEG и меток, без wavelet-карт
+tests/site/                     Node и Playwright tests
+tests/test_multimodal_lab_export.py export/privacy tests
 ```
 
 ## Научные ограничения

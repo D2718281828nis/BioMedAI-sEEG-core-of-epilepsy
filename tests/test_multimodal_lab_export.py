@@ -29,6 +29,23 @@ def test_manifest_contains_actual_source_hashes():
         assert actual == expected
 
 
+def test_seeg_export_contains_raw_samples_but_no_wavelet_maps():
+    completed = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/export_seeg_wavelet_data.py"), "--check"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    payload = json.loads((DOCS / "data/seeg-wavelet.json").read_text(encoding="utf-8"))
+    assert payload["wavelet_precomputed"] is False
+    assert payload["format"] == "raw-seeg-samples-for-browser-cwt-v1"
+    assert len(payload["channels"]) == 21
+    assert payload["window"]["sfreq"] == 256.0
+    assert all(channel["values_uv"] for channel in payload["channels"])
+
+
 def test_public_site_contains_no_raw_medical_recordings():
     forbidden_suffixes = {".edf", ".bdf", ".dcm", ".npz"}
     forbidden = [path for path in DOCS.rglob("*") if path.is_file() and path.suffix.lower() in forbidden_suffixes]

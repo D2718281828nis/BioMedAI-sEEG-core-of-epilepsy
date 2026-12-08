@@ -218,3 +218,31 @@ tbody tr[tabindex]:hover, tbody tr.selected { background: var(--accent-soft); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+.seeg-subsection { margin: 1.2rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: .75rem; background: var(--surface); box-shadow: var(--shadow); }
+.seeg-subsection h3 { display: flex; align-items: center; gap: .55rem; }
+.subsection-index { display: inline-grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; color: white; background: var(--accent-strong); font-size: .8rem; }
+.seeg-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: .8rem 0; padding: .7rem; border-radius: .55rem; background: var(--surface-alt); }
+.seeg-controls label { display: grid; gap: .3rem; color: var(--muted); font-size: .72rem; font-weight: 650; }
+.seeg-controls input, .seeg-controls select { min-height: 2.3rem; padding: .35rem .5rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: .45rem; }
+.seeg-controls .channel-multiselect { width: 100%; }
+.seeg-controls .channel-multiselect select { width: 100%; min-height: 7rem; }
+#seeg-trace { display: block; width: 100%; min-height: 300px; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface); }
+.plot-caption { margin: .55rem 0; color: var(--muted); font-size: .75rem; }
+.cwt-shared-controls { position: sticky; top: 4rem; z-index: 5; border: 1px solid var(--border); }
+.cwt-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.compute-status { display: flex; align-items: center; gap: .7rem; min-height: 1.8rem; color: var(--muted); font-size: .75rem; }
+.compute-status progress { width: min(300px, 45%); accent-color: var(--accent); }
+#cwt-a-canvas, #cwt-d-canvas { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface); }
+.marker-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .45rem; margin-top: .65rem; }
+.marker-card { padding: .5rem; border-radius: .4rem; background: var(--surface-alt); }
+.marker-card span, .marker-card strong, .marker-card small { display: block; }
+.marker-card span { color: var(--muted); font-size: .67rem; }
+.marker-card strong { color: var(--accent-strong); }
+.marker-card small { color: var(--muted); font-size: .58rem; overflow-wrap: anywhere; }
+.button:disabled { cursor: wait; opacity: .55; }
+@media (max-width: 760px) {
+  .cwt-shared-controls { position: static; }
+  #seeg-trace { min-height: 240px; }
+  .seeg-subsection { padding: .65rem; }
+}
