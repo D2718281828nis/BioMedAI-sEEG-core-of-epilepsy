@@ -259,6 +259,31 @@ try {
   await page.locator("#seeg-bp").uncheck();
   await page.locator("#cwt-mother").selectOption("mexh");
   await waitCwtIdle(page);
+  // Frequency / scale range: both inputs are linked and both recompute the scalogram.
+  const beforeRange = { pixels: await scalogramPixels(), computations: (await stackDomain(page)).computations };
+  await page.locator("#cwt-freq-min").fill("30");
+  await page.locator("#cwt-freq-max").fill("40");
+  await page.locator("#cwt-freq-max").dispatchEvent("change");
+  await waitCwtIdle(page);
+  await nextFrame();
+  check((await stackDomain(page)).computations > beforeRange.computations, "Changing the frequency range recomputes the CWT");
+  check((await scalogramPixels()) !== beforeRange.pixels, "Changing the frequency range changes the scalogram");
+  const scaleMin = Number(await page.locator("#cwt-scale-min").inputValue());
+  check(Math.abs(scaleMin - 0.25 * 256 / 40) < 0.01, `Scale min follows a = C·fs/f_max (${scaleMin})`);
+  const beforeScale = { pixels: await scalogramPixels(), computations: (await stackDomain(page)).computations };
+  await page.locator("#cwt-scale-min").fill("1");
+  await page.locator("#cwt-scale-max").fill("16");
+  await page.locator("#cwt-scale-max").dispatchEvent("change");
+  await waitCwtIdle(page);
+  await nextFrame();
+  check((await page.locator("#cwt-freq-max").inputValue()) === "64" && (await page.locator("#cwt-freq-min").inputValue()) === "4", "Scale range 1–16 converts to 4–64 Hz for mexh");
+  check((await stackDomain(page)).computations > beforeScale.computations, "Changing the scale range recomputes the CWT");
+  check((await scalogramPixels()) !== beforeScale.pixels, "Changing the scale range changes the scalogram");
+  check(new URL(page.url()).searchParams.get("sf")?.startsWith("4,64"), "Range is in the permalink");
+  await page.locator("#cwt-freq-min").fill("2");
+  await page.locator("#cwt-freq-max").fill("100");
+  await page.locator("#cwt-freq-max").dispatchEvent("change");
+  await waitCwtIdle(page);
 
   // --- Recruitment → sEEG link -------------------------------------------------------
   await page.locator("#edf-recruitment").scrollIntoViewIfNeeded();

@@ -70,6 +70,37 @@ export const MOTHER_WAVELETS = {
   db4: { label: "Daubechies db4", center: 0.7142857142857143 },
 };
 
+// scale2freq / freq2scale (as pywt.scale2frequency): f = C * fs / a, with a in samples and
+// C the mother wavelet's centre frequency in cycles per unit time of psi.
+export function scaleToFrequency(scale, mother, sfreq) {
+  const center = MOTHER_WAVELETS[mother]?.center;
+  if (center === undefined) throw new RangeError(`Unknown mother wavelet: ${mother}`);
+  return center * sfreq / scale;
+}
+
+export function frequencyToScale(frequency, mother, sfreq) {
+  const center = MOTHER_WAVELETS[mother]?.center;
+  if (center === undefined) throw new RangeError(`Unknown mother wavelet: ${mother}`);
+  return center * sfreq / frequency;
+}
+
+// 1-2-5 ticks inside [low, high] on a log axis; falls back to the end points for narrow ranges.
+export function logTicks(low, high, maxTicks = 7) {
+  const ticks = [];
+  for (let decade = Math.floor(Math.log10(low)); decade <= Math.ceil(Math.log10(high)); decade += 1) {
+    for (const mantissa of [1, 2, 5]) {
+      const value = mantissa * 10 ** decade;
+      if (value >= low * (1 - 1e-9) && value <= high * (1 + 1e-9)) ticks.push(value);
+    }
+  }
+  if (ticks.length < 2) {
+    const mid = Math.sqrt(low * high);
+    return [low, mid, high].map((value) => Number(value.toPrecision(3)));
+  }
+  while (ticks.length > maxTicks) ticks.splice(1, 1);
+  return ticks;
+}
+
 // Daubechies-4 reconstruction low-pass filter (8 taps, sum = sqrt 2), as in PyWavelets.
 export const DB4_LOWPASS = [
   0.23037781330885523, 0.7148465705525415, 0.6308807679295904, -0.02798376941698385,

@@ -274,6 +274,8 @@
             <label><span data-seeg-i18n="motherWavelet">Материнский вейвлет</span><select id="cwt-mother"><option value="cmor1.5-1.0">Morlet · B=1.5, C=1.0</option><option value="mexh">Mexican hat / Ricker</option><option value="gaus1">Gaussian derivative · m=1</option><option value="db4">Daubechies · db4</option></select></label>
             <label><span data-seeg-i18n="freqMin">Минимум, Гц</span><input id="cwt-freq-min" type="number" min="1" max="120" step="1" value="2"></label>
             <label><span data-seeg-i18n="freqMax">Максимум, Гц</span><input id="cwt-freq-max" type="number" min="2" max="127" step="1" value="100"></label>
+            <label><span data-seeg-i18n="scaleMin">Масштаб a, мин</span><input id="cwt-scale-min" type="number" min="0.1" step="any"></label>
+            <label><span data-seeg-i18n="scaleMax">Масштаб a, макс</span><input id="cwt-scale-max" type="number" min="0.2" step="any"></label>
             <label><span data-seeg-i18n="freqBins">Число частот</span><input id="cwt-freq-bins" type="number" min="16" max="64" step="1" value="40"></label>
             <label><span data-seeg-i18n="clip">Обрезка цвета, %</span><input id="cwt-clip" type="range" min="0" max="20" step="1" value="2"><output id="cwt-clip-output" for="cwt-clip"></output></label>
             <label class="checkbox"><input id="cwt-coi" type="checkbox" checked><span data-seeg-i18n="coi">COI</span></label>
@@ -295,7 +297,7 @@
           <div role="group" class="range-label window-label"><span data-seeg-i18n="window">Видимое окно</span><div id="seeg-window"></div></div>
           <div id="seeg-readout" class="readout" aria-live="polite"></div>
           <p id="seeg-caption" class="plot-caption"></p>
-          <div id="cwt-markers" class="marker-list"></div>
+          <p id="cwt-scale-note" class="plot-caption"></p><div id="cwt-markers" class="marker-list"></div>
           <figure class="chart-card"><figcaption><strong data-seeg-i18n="spectrumTitle">Глобальный wavelet-спектр</strong><span class="muted" data-seeg-i18n="spectrumLead"></span></figcaption>
             <div class="seeg-controls"><div role="group" class="range-label"><span data-seeg-i18n="intervalA">Интервал A</span><div id="seeg-interval-a"></div></div><div role="group" class="range-label"><span data-seeg-i18n="intervalB">Интервал B</span><div id="seeg-interval-b"></div></div></div>
             <svg id="seeg-spectrum" class="chart" viewBox="0 0 640 274" role="img"></svg>

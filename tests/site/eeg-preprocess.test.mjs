@@ -93,3 +93,14 @@ test("CWT output is time-aligned with the input", () => {
     }
   }
 });
+
+test("scale2freq and freq2scale are inverse and follow f = C fs / a", async () => {
+  const { scaleToFrequency, frequencyToScale, logTicks } = await import("../../docs/js/wavelet-core.js");
+  for (const mother of Object.keys(MOTHER_WAVELETS)) {
+    const scale = frequencyToScale(20, mother, SF);
+    assert.ok(Math.abs(scale - MOTHER_WAVELETS[mother].center * SF / 20) < 1e-12);
+    assert.ok(Math.abs(scaleToFrequency(scale, mother, SF) - 20) < 1e-12);
+  }
+  assert.deepEqual(logTicks(2, 100), [2, 5, 10, 20, 50, 100]);
+  assert.ok(logTicks(30, 40).length >= 2, "narrow ranges still get ticks");
+});

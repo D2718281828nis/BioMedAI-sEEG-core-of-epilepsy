@@ -1,5 +1,5 @@
 // Section: raw sEEG traces, CWT scalograms and band power as one synchronized subplot stack.
-import { logarithmicFrequencies, coneOfInfluenceSeconds, bandPowerSeries, globalSpectrum, percentileLimits } from "./wavelet-core.js";
+import { logarithmicFrequencies, coneOfInfluenceSeconds, bandPowerSeries, globalSpectrum, percentileLimits, scaleToFrequency, frequencyToScale, logTicks, MOTHER_WAVELETS } from "./wavelet-core.js";
 import { createTimeAxis } from "./time-axis.js";
 import { createPreprocessor, referenceLabel, robustAmplitude, REFERENCES, DETRENDS } from "./eeg-preprocess.js";
 import { searchableListbox, dualRange } from "./controls.js";
@@ -21,7 +21,7 @@ const TEXT = {
     rawSignal: "исходный сигнал", preprocessShared: "Та же предобработка используется для CWT, band power, спектра и readout; экспортированные данные не меняются.",
     outlierCaption: "Высота дорожки — по 99,5-му перцентилю |z|, поэтому одиночный артефакт не сжимает трассу; пики обрезаются границей дорожки.",
     db4Caption: "db4 — ортогональный вейвлет Добеши (8 коэффициентов); здесь его ψ(t), полученная каскадным алгоритмом, используется как материнский вейвлет непрерывного преобразования (центральная частота 0,714). Он вещественный и несимметричный: мощность осциллирует, пики немного сдвинуты относительно событий, а частотное разрешение грубое (для синуса 20 Гц максимум размыт примерно на 13–25 Гц). Для оценки частоты предпочтителен Morlet.",
-    freqMin: "Минимум, Гц", freqMax: "Максимум, Гц", freqBins: "Число частот", motherWavelet: "Материнский вейвлет",
+    freqMin: "Минимум, Гц", freqMax: "Максимум, Гц", scaleMin: "Масштаб a, мин", scaleMax: "Масштаб a, макс", scaleAxis: "Масштаб a, отсчёты", invalidScale: "Масштаб: 0 < a_min < a_max", scaleNote: "Строки — частоты; масштаб a = C·fs/f (C = {c}, fs = {fs} Гц), как pywt.scale2frequency. Ось слева — частота, справа — масштаб.", freqBins: "Число частот", motherWavelet: "Материнский вейвлет",
     clip: "Обрезка цветовой шкалы, %", coi: "Конус влияния (COI)", allScalograms: "Скалограмма для каждого выбранного канала",
     reset: "Сброс масштаба", play: "▶ Проигрывать", pause: "❚❚ Пауза", speed: "Скорость", window: "Видимое окно, с от события",
     statusIdle: "Ожидание: секция загрузится при прокрутке", loading: "Загрузка сырых sEEG…", computing: "CWT вычисляется", queued: "в очереди",
@@ -54,7 +54,7 @@ const TEXT = {
     rawSignal: "raw signal", preprocessShared: "The same preprocessing feeds the CWT, band power, spectrum and readout; exported data are unchanged.",
     outlierCaption: "Lane height uses the 99.5th percentile of |z|, so a single artifact does not flatten the trace; peaks are clipped at the lane edge.",
     db4Caption: "db4 is the orthogonal Daubechies wavelet (8 taps); its ψ(t) from the cascade algorithm is used here as the mother wavelet of a continuous transform (centre frequency 0.714). It is real and asymmetric: power oscillates, peaks are slightly offset from events, and frequency resolution is coarse (a 20 Hz sine spreads over roughly 13–25 Hz). Prefer Morlet for frequency estimates.",
-    freqMin: "Minimum, Hz", freqMax: "Maximum, Hz", freqBins: "Frequency bins", motherWavelet: "Mother wavelet",
+    freqMin: "Minimum, Hz", freqMax: "Maximum, Hz", scaleMin: "Scale a, min", scaleMax: "Scale a, max", scaleAxis: "Scale a, samples", invalidScale: "Scale: 0 < a_min < a_max", scaleNote: "Rows are frequencies; scale a = C·fs/f (C = {c}, fs = {fs} Hz), as pywt.scale2frequency. Left axis = frequency, right axis = scale.", freqBins: "Frequency bins", motherWavelet: "Mother wavelet",
     clip: "Colour clip, %", coi: "Cone of influence (COI)", allScalograms: "Scalogram for every selected channel",
     reset: "Reset zoom", play: "▶ Play", pause: "❚❚ Pause", speed: "Speed", window: "Visible window, s from event",
     statusIdle: "Waiting: the section loads when scrolled into view", loading: "Loading raw sEEG…", computing: "Computing CWT", queued: "queued",
@@ -77,7 +77,7 @@ const TEXT = {
 
 const LANE_COLORS = ["#dc267f", "#315dce", "#008a5b", "#d96b00", "#7451a6", "#168c96", "#a0700b", "#c2185b", "#2e7d32", "#795548", "#1565c0", "#6a1b9a"];
 const GUTTER_LEFT = 116;
-const GUTTER_RIGHT = 64;
+const GUTTER_RIGHT = 104; // room for the scale axis and the colour bar
 const MAX_CHANNELS = 12;
 const CACHE_SIZE = 12;
 const MOTHERS = ["cmor1.5-1.0", "mexh", "gaus1", "db4"];
@@ -472,10 +472,14 @@ function hatch(context) {
 
 const SCALOGRAM_HEIGHT = 210;
 
+// Rows are log-spaced frequencies; row `band` fills [band, band + 1) of the image height,
+// so a frequency maps to the centre of its (fractional) row.
 function frequencyY(frequency, frequencies, top, height) {
+  const n = frequencies.length;
   const low = Math.log(frequencies[0]);
-  const high = Math.log(frequencies[frequencies.length - 1]);
-  return top + (1 - (Math.log(frequency) - low) / (high - low)) * height;
+  const high = Math.log(frequencies[n - 1]);
+  const index = n > 1 ? (Math.log(frequency) - low) / (high - low) * (n - 1) : 0;
+  return top + (1 - (index + 0.5) / n) * height;
 }
 
 function renderScalograms(ax) {
@@ -578,17 +582,38 @@ function drawScalogram(canvas, ax, id) {
   context.fillStyle = cssVar("--text");
   context.font = "11px system-ui";
   context.textAlign = "right";
-  for (const frequency of [2, 5, 10, 20, 50, 100]) {
-    if (frequency < entry.frequencies[0] || frequency > entry.frequencies[entry.frequencies.length - 1]) continue;
-    context.fillText(String(frequency), left - 6, frequencyY(frequency, entry.frequencies, top, plotHeight) + 4);
+  const fLow = entry.frequencies[0];
+  const fHigh = entry.frequencies[entry.frequencies.length - 1];
+  context.strokeStyle = cssVar("--text");
+  context.lineWidth = 1;
+  for (const frequency of logTicks(fLow, fHigh)) {
+    const y = frequencyY(frequency, entry.frequencies, top, plotHeight);
+    // Keep the top label below the row title in the left gutter.
+    context.fillText(fmt(frequency, frequency < 10 ? 1 : 0), left - 7, Math.max(y + 4, top + 26));
+    context.beginPath(); context.moveTo(left - 4, y); context.lineTo(left, y); context.stroke();
   }
+  // Second y axis: wavelet scale a = C * fs / f (samples) for the same rows.
+  const sfreq = data.window.sfreq;
+  context.textAlign = "left";
+  for (const scale of logTicks(frequencyToScale(fHigh, entry.mother, sfreq), frequencyToScale(fLow, entry.mother, sfreq))) {
+    const y = frequencyY(scaleToFrequency(scale, entry.mother, sfreq), entry.frequencies, top, plotHeight);
+    context.fillText(fmt(scale, scale < 10 ? 1 : 0), right + 7, y + 4);
+    context.beginPath(); context.moveTo(right, y); context.lineTo(right + 4, y); context.stroke();
+  }
+  context.save();
+  context.translate(right + 46, top + plotHeight / 2);
+  context.rotate(Math.PI / 2);
+  context.textAlign = "center";
+  context.fillText(t("scaleAxis"), 0, 0);
+  context.restore();
+  context.textAlign = "right";
   context.save();
   context.translate(left - 34, top + plotHeight / 2);
   context.rotate(-Math.PI / 2);
   context.textAlign = "center";
   context.fillText(t("frequency"), 0, 0);
   context.restore();
-  const barLeft = right + 14;
+  const barLeft = right + 58;
   const gradient = context.createLinearGradient(0, top + plotHeight, 0, top);
   for (let step = 0; step <= 8; step += 1) gradient.addColorStop(step / 8, `rgb(${lookup(step / 8).join(",")})`);
   context.fillStyle = gradient;
@@ -858,8 +883,9 @@ function updateCrosshair() {
       const plotHeight = SCALOGRAM_HEIGHT - 30;
       const fraction = 1 - (hover.rowY - top) / plotHeight;
       if (fraction >= 0 && fraction <= 1) {
-        const band = Math.min(entry.height - 1, Math.max(0, Math.round(fraction * (entry.height - 1))));
-        parts.push(`${t("cwt")} ${esc(hover.row.dataset.channel)}: f = ${fmt(entry.frequencies[band], 1)} Hz, ${t("power")} = ${fmt(entry.power[band * entry.width + sample], 3)}`);
+        const band = Math.min(entry.height - 1, Math.max(0, Math.floor(fraction * entry.height)));
+        const frequency = entry.frequencies[band];
+        parts.push(`${t("cwt")} ${esc(hover.row.dataset.channel)}: f = ${fmt(frequency, 1)} Hz, a = ${fmt(frequencyToScale(frequency, entry.mother, data.window.sfreq), 1)}, ${t("power")} = ${fmt(entry.power[band * entry.width + sample], 3)}`);
       }
     }
   }
@@ -1026,6 +1052,14 @@ function togglePlay() {
   button.textContent = t("pause");
 }
 
+// Scale range shown next to the frequency range: a_min belongs to f_max, a_max to f_min.
+function syncScaleInputs() {
+  const sfreq = data?.window.sfreq ?? 256;
+  byId("cwt-scale-min").value = String(Number(frequencyToScale(S.fmax, S.mother, sfreq).toFixed(2)));
+  byId("cwt-scale-max").value = String(Number(frequencyToScale(S.fmin, S.mother, sfreq).toFixed(2)));
+  byId("cwt-scale-note").textContent = t("scaleNote").replace("{c}", fmt(MOTHER_WAVELETS[S.mother].center, 3)).replace("{fs}", fmt(sfreq, 0));
+}
+
 function syncControls() {
   byId("seeg-display").value = S.display;
   byId("seeg-gain").value = S.gain;
@@ -1041,6 +1075,7 @@ function syncControls() {
   byId("seeg-bp-high").value = S.bpHigh;
   byId("cwt-freq-min").value = S.fmin;
   byId("cwt-freq-max").value = S.fmax;
+  syncScaleInputs();
   byId("cwt-freq-bins").value = S.bins;
   byId("cwt-mother").value = S.mother;
   byId("cwt-clip").value = S.clip;
@@ -1087,9 +1122,28 @@ function bindControls() {
     S.fmax = Number(byId("cwt-freq-max").value);
     S.bins = Math.round(Number(byId("cwt-freq-bins").value));
     S.mother = byId("cwt-mother").value;
+    syncScaleInputs();
     requestCwt();
     scheduleRender();
   };
+  // Editing the scale range converts it to frequencies (f = C fs / a) and recomputes.
+  const scaleInput = () => {
+    const sfreq = data?.window.sfreq ?? 256;
+    const aMin = Number(byId("cwt-scale-min").value);
+    const aMax = Number(byId("cwt-scale-max").value);
+    if (!(aMin > 0 && aMax > aMin)) {
+      byId("cwt-status").textContent = t("invalidScale");
+      return;
+    }
+    const round = (value) => Math.round(value * 100) / 100;
+    S.fmax = round(scaleToFrequency(aMin, S.mother, sfreq));
+    S.fmin = round(scaleToFrequency(aMax, S.mother, sfreq));
+    byId("cwt-freq-min").value = S.fmin;
+    byId("cwt-freq-max").value = S.fmax;
+    requestCwt();
+    scheduleRender();
+  };
+  for (const id of ["cwt-scale-min", "cwt-scale-max"]) byId(id).addEventListener("change", scaleInput);
   for (const id of ["cwt-freq-min", "cwt-freq-max", "cwt-freq-bins", "cwt-mother"]) byId(id).addEventListener("change", cwtInput);
   byId("cwt-clip").addEventListener("input", (event) => { S.clip = Number(event.target.value); byId("cwt-clip-output").value = `${S.clip}–${100 - S.clip}%`; scheduleRender(); });
   byId("cwt-coi").addEventListener("change", (event) => { S.coi = event.target.checked; scheduleRender(); });
@@ -1120,6 +1174,7 @@ function buildDataControls() {
 
 function applyLanguage() {
   document.querySelectorAll("[data-seeg-i18n]").forEach((element) => { element.textContent = t(element.dataset.seegI18n); });
+  syncScaleInputs();
   byId("seeg-stack").setAttribute("aria-label", t("stackLabel"));
   byId("seeg-play").textContent = t(playing ? "pause" : "play");
   if (!data) {
