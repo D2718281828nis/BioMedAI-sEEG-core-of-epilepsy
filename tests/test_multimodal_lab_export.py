@@ -1,0 +1,35 @@
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+RESULTS = ROOT / "multimodal_result"
+
+
+def test_offline_export_matches_frozen_sources():
+    completed = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/export_multimodal_lab.py"), "--check"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+
+
+def test_manifest_contains_actual_source_hashes():
+    manifest = json.loads((DOCS / "data/manifest.json").read_text(encoding="utf-8"))
+    assert manifest["dicom_source_published"] is False
+    assert manifest["npz_source_published"] is False
+    for name, expected in manifest["source_sha256"].items():
+        actual = hashlib.sha256((RESULTS / name).read_bytes()).hexdigest()
+        assert actual == expected
+
+
+def test_public_site_contains_no_raw_medical_recordings():
+    forbidden_suffixes = {".edf", ".bdf", ".dcm", ".npz"}
+    forbidden = [path for path in DOCS.rglob("*") if path.is_file() and path.suffix.lower() in forbidden_suffixes]
+    assert forbidden == []

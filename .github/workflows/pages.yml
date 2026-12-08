@@ -1,0 +1,71 @@
+name: Deploy multimodal laboratory to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "scripts/export_multimodal_lab.py"
+      - "tests/site/**"
+      - "tests/test_multimodal_lab_export.py"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/pages.yml"
+      - ".github/workflows/site-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: python -m pip install numpy networkx matplotlib pytest
+      - run: npm ci
+      - run: python scripts/export_multimodal_lab.py --check
+      - run: python -m pytest -q tests/test_multimodal_lab_export.py
+      - run: npm run test:graph
+      - run: npx playwright install chromium --with-deps
+      - run: npm run test:browser
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record published version
+        run: |
+          printf '{"branch": "%s", "commit": "%s", "built": "%s"}\n' "${{ github.ref_name }}" "${{ github.sha }}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > version.json
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r docs/. _site/
+          mv version.json _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          name: github-pages-${{ github.run_attempt }}
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

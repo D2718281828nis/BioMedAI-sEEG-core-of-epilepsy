@@ -1,0 +1,214 @@
+{
+  "config": {
+    "distance_threshold_mm": 40.0,
+    "top_k_per_node": 3
+  },
+  "edges": [
+    {
+      "distance_mm": 22.55487692594814,
+      "kind": "proximity",
+      "source": "asym_0",
+      "target": "asym_3",
+      "weight": 0.04245405327923392
+    },
+    {
+      "distance_mm": 9.732534562191118,
+      "kind": "proximity",
+      "source": "asym_2",
+      "target": "asym_4",
+      "weight": 0.09317463588916161
+    },
+    {
+      "distance_mm": 32.290608706716284,
+      "kind": "proximity",
+      "source": "asym_3",
+      "target": "het_4",
+      "weight": 0.03003850151283815
+    },
+    {
+      "distance_mm": 15.11805754922701,
+      "kind": "proximity",
+      "source": "het_0",
+      "target": "het_3",
+      "weight": 0.062042215505550044
+    },
+    {
+      "distance_mm": 17.45835761137264,
+      "kind": "proximity",
+      "source": "het_0",
+      "target": "het_2",
+      "weight": 0.054176000977675054
+    },
+    {
+      "distance_mm": 37.1286043927318,
+      "kind": "proximity",
+      "source": "het_0",
+      "target": "het_1",
+      "weight": 0.02622702865543705
+    },
+    {
+      "distance_mm": 23.683718417148306,
+      "kind": "proximity",
+      "source": "het_1",
+      "target": "het_3",
+      "weight": 0.040512534744573926
+    },
+    {
+      "distance_mm": 21.994062142516082,
+      "kind": "proximity",
+      "source": "het_1",
+      "target": "het_2",
+      "weight": 0.043489488451498845
+    },
+    {
+      "distance_mm": 3.610533161035333,
+      "kind": "proximity",
+      "source": "het_2",
+      "target": "het_3",
+      "weight": 0.2168946551455758
+    }
+  ],
+  "nodes": [
+    {
+      "channel": "asymmetry",
+      "hemisphere": "left",
+      "id": "asym_0",
+      "peak_value": 9.529500007629395,
+      "strength": 7.243597984313965,
+      "total_mass": 14755.208984375,
+      "voxel_count": 2037,
+      "xyz_mm": [
+        51.509236846530655,
+        7.930776942267403,
+        -38.974739574967266
+      ]
+    },
+    {
+      "channel": "asymmetry",
+      "hemisphere": "right",
+      "id": "asym_1",
+      "peak_value": 9.370814323425293,
+      "strength": 7.751734256744385,
+      "total_mass": 3216.9697265625,
+      "voxel_count": 415,
+      "xyz_mm": [
+        -36.838743639553314,
+        22.59854896822763,
+        -52.35558488517
+      ]
+    },
+    {
+      "channel": "asymmetry",
+      "hemisphere": "right",
+      "id": "asym_2",
+      "peak_value": 8.326812744140625,
+      "strength": 6.1982550621032715,
+      "total_mass": 2621.86181640625,
+      "voxel_count": 423,
+      "xyz_mm": [
+        -62.39854740009023,
+        -4.7060160156845185,
+        -15.352476384026962
+      ]
+    },
+    {
+      "channel": "asymmetry",
+      "hemisphere": "left",
+      "id": "asym_3",
+      "peak_value": 8.982243537902832,
+      "strength": 5.7268195152282715,
+      "total_mass": 1345.8026123046875,
+      "voxel_count": 235,
+      "xyz_mm": [
+        28.96726862905929,
+        8.517452809601366,
+        -38.48693484572959
+      ]
+    },
+    {
+      "channel": "asymmetry",
+      "hemisphere": "right",
+      "id": "asym_4",
+      "peak_value": 6.900514125823975,
+      "strength": 5.025748252868652,
+      "total_mass": 758.8880004882812,
+      "voxel_count": 151,
+      "xyz_mm": [
+        -60.65019995661573,
+        -6.143716739736632,
+        -5.886826546366537
+      ]
+    },
+    {
+      "channel": "heterogeneity",
+      "hemisphere": "left",
+      "id": "het_0",
+      "peak_value": 6.238553047180176,
+      "strength": 4.8484625816345215,
+      "total_mass": 72.72693634033203,
+      "voxel_count": 15,
+      "xyz_mm": [
+        13.490840240148728,
+        -23.160937789088635,
+        9.07904925812343
+      ]
+    },
+    {
+      "channel": "heterogeneity",
+      "hemisphere": "right",
+      "id": "het_1",
+      "peak_value": 5.1142497062683105,
+      "strength": 4.5001678466796875,
+      "total_mass": 67.50251770019531,
+      "voxel_count": 15,
+      "xyz_mm": [
+        -5.998616888918846,
+        7.187044934862925,
+        17.893484552171376
+      ]
+    },
+    {
+      "channel": "heterogeneity",
+      "hemisphere": "left",
+      "id": "het_2",
+      "peak_value": 5.333593368530273,
+      "strength": 4.611094951629639,
+      "total_mass": 59.94423294067383,
+      "voxel_count": 13,
+      "xyz_mm": [
+        10.277903361469896,
+        -6.181156764665396,
+        11.56064621630077
+      ]
+    },
+    {
+      "channel": "heterogeneity",
+      "hemisphere": "left",
+      "id": "het_3",
+      "peak_value": 5.312996864318848,
+      "strength": 4.594088077545166,
+      "total_mass": 55.12905502319336,
+      "voxel_count": 12,
+      "xyz_mm": [
+        9.275894987440253,
+        -8.642380526210147,
+        9.116406759758556
+      ]
+    },
+    {
+      "channel": "heterogeneity",
+      "hemisphere": "left",
+      "id": "het_4",
+      "peak_value": 5.1054511070251465,
+      "strength": 4.645604133605957,
+      "total_mass": 51.101646423339844,
+      "voxel_count": 11,
+      "xyz_mm": [
+        6.995540522384829,
+        24.43659745932181,
+        -55.9942878232048
+      ]
+    }
+  ],
+  "source": "multimodal_result/structural_anomaly_graph.graphml"
+}

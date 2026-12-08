@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive bilingual sEEG and MRI structural-asymmetry laboratory">
+  <title>sEEG + MRI · Мультимодальная лаборатория</title>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">К содержимому</a>
+  <header class="site-header">
+    <a class="brand" href="#overview"><span class="brand-mark">Σ</span><span>sEEG + MRI</span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="#hemispheres" data-i18n="navHemispheres">Полушария</a>
+      <a href="#clusters" data-i18n="navClusters">Кластеры</a>
+      <a href="#graph" data-i18n="navGraph">Граф</a>
+      <a href="#implant" data-i18n="navImplant">Имплант</a>
+      <a href="#temporal" data-i18n="navTemporal">Время</a>
+      <a href="#methods" data-i18n="navMethods">Методика</a>
+    </nav>
+    <div class="header-actions">
+      <button id="language-toggle" class="button compact" type="button" aria-label="Switch language">EN</button>
+      <button id="theme-toggle" class="button compact" type="button" data-i18n="themeDark" aria-label="Toggle theme">Тёмная тема</button>
+      <button id="export-state" class="button compact accent" type="button" data-i18n="exportState">Экспорт состояния</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="overview" class="hero section">
+      <div class="eyebrow" data-i18n="eyebrow">Интерактивный исследовательский отчёт · один замороженный эксперимент</div>
+      <h1 data-i18n="heroTitle">sEEG + MRI: интерактивная лаборатория структурной асимметрии</h1>
+      <p class="hero-lead" data-i18n="heroLead">Исследуйте реальные предрассчитанные результаты: сравнение полушарий, кластеры MRI, граф пространственной близости и проверку согласованности с sEEG-кандидатами.</p>
+      <div class="badge-row">
+        <span class="badge" data-i18n="badgeOffline">Без backend</span>
+        <span class="badge" data-i18n="badgeFrozen">Замороженные артефакты</span>
+        <span class="badge" data-i18n="badgeRepro">Воспроизводимый граф</span>
+      </div>
+      <div class="notice warning" data-i18n="medicalNotice">Исследовательский и образовательный инструмент. Структурная аномалия не равна поражению, а результат не предназначен для диагностики.</div>
+      <div class="flow" aria-label="Analysis flow">
+        <div class="flow-card"><strong>DICOM</strong><span data-i18n="flowMasks">маски и две модальности</span></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-card"><strong>Asymmetry ≠ heterogeneity</strong><span data-i18n="flowChannels">независимые каналы</span></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-card"><strong>Clusters → graph</strong><span data-i18n="flowGraph">близость, не причинность</span></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-card"><strong>sEEG candidates</strong><span data-i18n="flowCompare">сравнение и расхождения</span></div>
+      </div>
+      <div class="method-strip">
+        <span data-i18n="maskingLabel">Метод маскирования</span>
+        <code id="masking-method">Загрузка…</code>
+      </div>
+    </section>
+
+    <section id="hemispheres" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">01</span><h2 data-i18n="hemisphereTitle">Лаборатория полушарий</h2></div>
+        <p data-i18n="hemisphereLead">Средняя асимметрия выше слева, но групповой индекс не локализует эпилептогенную зону.</p>
+      </div>
+      <div id="hemisphere-metrics" class="metric-list"></div>
+      <div class="grid three">
+        <article class="card emphasis" id="li-card"></article>
+        <article class="card" id="midline-card"></article>
+        <article class="card" id="heterogeneity-card"></article>
+      </div>
+    </section>
+
+    <section id="clusters" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">02</span><h2 data-i18n="clusterTitle">Обозреватель кластеров</h2></div>
+        <p data-i18n="clusterLead">Выбор строки синхронизирует характеристики, MRI-срезы, соседей и узел графа.</p>
+      </div>
+      <div class="controls" aria-label="Cluster filters">
+        <label><span data-i18n="channel">Канал</span><select id="channel-filter"><option value="all" data-i18n="all">Все</option><option value="asymmetry">Asymmetry</option><option value="heterogeneity">Heterogeneity</option></select></label>
+        <label><span data-i18n="hemisphere">Полушарие</span><select id="side-filter"><option value="all" data-i18n="all">Все</option><option value="right" data-i18n="right">Правое</option><option value="left" data-i18n="left">Левое</option></select></label>
+        <label><span data-i18n="minVoxels">Минимум вокселов</span><input id="min-voxels" type="number" min="0" step="1" value="0"></label>
+        <label><span data-i18n="sortBy">Сортировка</span><select id="sort-clusters"><option value="total_mass" data-i18n="totalMass">Общая масса</option><option value="voxel_count" data-i18n="voxelCount">Число вокселов</option><option value="peak_value" data-i18n="peakValue">Пиковое z</option></select></label>
+        <label class="wide"><span data-i18n="searchNode">Поиск узла</span><input id="node-search" type="search" placeholder="asym_0 / het_2"></label>
+      </div>
+      <div class="table-wrap"><table id="cluster-table"><caption data-i18n="clusterTableCaption">Найденные кластеры; нажмите строку для выбора</caption><thead><tr><th>ID</th><th data-i18n="channel">Канал</th><th data-i18n="hemisphere">Полушарие</th><th data-i18n="voxelCount">Вокселы</th><th data-i18n="totalMass">Масса</th><th data-i18n="meanZ">Среднее |z|</th><th data-i18n="peakValue">Пик z</th></tr></thead><tbody></tbody></table></div>
+      <div id="cluster-detail" class="selected-detail"></div>
+      <div id="cluster-views" class="mri-grid"></div>
+      <div id="neighbor-list" class="neighbor-panel"></div>
+    </section>
+
+    <section id="graph" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">03</span><h2 data-i18n="graphTitle">Граф пространственной близости</h2></div>
+        <p data-i18n="graphLead">Рёбра вычисляются заново по сохранённым patient xyz; MRI-карты и кластеры не изменяются.</p>
+      </div>
+      <div class="notice info" data-i18n="graphNotice">Изменение параметров перестраивает только граф по уже найденным кластерам. Кластеры, маски и anomaly maps заново не вычисляются.</div>
+      <div class="controls graph-controls">
+        <label><span data-i18n="distanceThreshold">Порог расстояния, мм</span><input id="distance-threshold" type="range" min="0" max="80" step="1" value="40"><output id="distance-output">40</output></label>
+        <label><span>top-k</span><input id="top-k" type="range" min="1" max="5" step="1" value="3"><output id="topk-output">3</output></label>
+        <label><span data-i18n="nodeSize">Размер узла</span><select id="node-size"><option value="voxel_count" data-i18n="voxelCount">Вокселы</option><option value="total_mass" data-i18n="totalMass">Общая масса</option></select></label>
+        <label class="checkbox"><input id="hide-isolated" type="checkbox"><span data-i18n="hideIsolated">Скрыть изолированные узлы</span></label>
+        <button id="reset-graph" class="button" type="button" data-i18n="resetGraph">Сброс: 40 мм, k=3</button>
+      </div>
+      <div class="graph-layout">
+        <div class="graph-card"><svg id="proximity-graph" viewBox="0 0 900 560" role="img" aria-label="Spatial proximity graph"></svg></div>
+        <aside><div id="graph-stats" class="stat-stack"></div><div class="legend"><h3 data-i18n="legend">Легенда</h3><p><span class="legend-shape circle"></span> Asymmetry · <span class="legend-shape square"></span> Heterogeneity</p><p><span class="ring right-ring"></span><span data-i18n="right">Правое</span> · <span class="ring left-ring"></span><span data-i18n="left">Левое</span></p><p data-i18n="edgeMeaning">Линия = 3D-близость, не время и не причинность</p></div></aside>
+      </div>
+      <details class="table-details"><summary data-i18n="edgeTable">Табличная альтернатива рёбрам</summary><div class="table-wrap"><table id="graph-edge-table"><thead><tr><th data-i18n="sourceNode">Узел A</th><th data-i18n="targetNode">Узел B</th><th data-i18n="distanceMm">Расстояние, мм</th><th data-i18n="weight">Вес</th></tr></thead><tbody></tbody></table></div></details>
+    </section>
+
+    <section id="implant" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">04</span><h2 data-i18n="implantTitle">Гипотеза импланта: два уровня проверки</h2></div>
+        <p data-i18n="implantLead">Похожие межполушарные отношения и воксельная корреляция отвечают на разные вопросы.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="Evidence level">
+        <button type="button" data-evidence="coarse" data-i18n="coarseLevel">Уровень 1 · отношения</button>
+        <button type="button" data-evidence="voxel" data-i18n="voxelLevel">Уровень 2 · воксели</button>
+      </div>
+      <div id="implant-evidence"></div>
+      <div class="notice neutral" data-i18n="implantConclusion">Грубые отношения похожи, но воксельная корреляция близка к нулю. Проверка не поддерживает утверждение, что anomaly map в основном определяется близостью к импланту. Это не доказывает отсутствие влияния импланта.</div>
+    </section>
+
+    <section id="temporal" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">05</span><h2 data-i18n="temporalTitle">Temporal / structural comparison и контроль качества</h2></div>
+        <p data-i18n="temporalLead">Сохранённый отчёт специально показывает и проблемный uncropped tail: согласие эвристик не означает правильной детекции.</p>
+      </div>
+      <div class="controls">
+        <label><span data-i18n="montage">Монтаж</span><select id="montage-select"><option value="none">native / referential</option><option value="bipolar">bipolar</option></select></label>
+        <label><span data-i18n="timelineRange">Масштаб шкалы</span><select id="timeline-range"><option value="full" data-i18n="fullRecording">Вся запись</option><option value="event" data-i18n="eventNeighborhood">Окрестность события</option></select></label>
+      </div>
+      <div id="montage-summary" class="grid three"></div>
+      <div id="timeline" class="timeline"></div>
+      <div class="table-wrap"><table id="candidate-table"><thead><tr><th data-i18n="pick">Выбор</th><th data-i18n="interval">Начало–конец, с</th><th data-i18n="peakSeconds">Пик, с</th><th>Score</th><th data-i18n="channelsCount">Каналы</th><th>R / L</th><th data-i18n="alignment">Structural alignment</th></tr></thead><tbody></tbody></table></div>
+      <div id="annotation-check"></div>
+    </section>
+
+    <section id="methods" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">06</span><h2 data-i18n="methodsTitle">Методика, ограничения и воспроизводимость</h2></div>
+        <p data-i18n="methodsLead">Каждая метрика сопровождается источником; ограничения являются частью результата.</p>
+      </div>
+      <div class="grid two">
+        <article class="card"><h3 data-i18n="limitsTitle">Что можно и нельзя заключить</h3><ul id="limitations-list" class="limits"></ul></article>
+        <article class="card"><h3 data-i18n="manifestTitle">Манифест экспорта</h3><dl id="manifest-details" class="definition-list"></dl></article>
+      </div>
+      <details class="source-gallery"><summary data-i18n="sourceFigures">Исходные составные рисунки</summary><figure><img src="assets/overview.png" loading="lazy" alt="Structural anomaly overview"></figure><figure><img src="assets/t1t2-fusion.png" loading="lazy" alt="T1/T2 fused structural view"></figure><figure><img src="assets/source-anatomical-graph.png" loading="lazy" alt="Source anatomical graph"></figure></details>
+      <div class="download-panel"><h3 data-i18n="downloads">Подготовленные данные</h3><div class="badge-row"><a class="button" href="data/summary.json" download>summary.json</a><a class="button" href="data/clusters.json" download>clusters.json</a><a class="button" href="data/graph.json" download>graph.json</a><a class="button" href="data/candidates.json" download>candidates.json</a><a class="button" href="data/manifest.json" download>manifest.json</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span data-i18n="footer">Исследовательский прототип · не медицинское изделие · исходные DICOM/EDF не публикуются</span><a href="#overview" data-i18n="toTop">Наверх ↑</a></footer>
+  <div id="status" class="status" role="status" aria-live="polite">Загрузка данных…</div>
+</body>
+</html>

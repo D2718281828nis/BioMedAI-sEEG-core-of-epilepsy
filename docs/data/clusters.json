@@ -1,0 +1,2645 @@
+{
+  "clusters": [
+    {
+      "centroid_voxel_kij": [
+        68.91850760922925,
+        133.00392734413353,
+        184.71821305841925
+      ],
+      "channel": "asymmetry",
+      "hemisphere": "left",
+      "id": "asym_0",
+      "mean_abs_anomaly": 7.243597984313965,
+      "peak_patient_xyz_mm": [
+        51.509236846530655,
+        7.930776942267403,
+        -38.974739574967266
+      ],
+      "peak_value": 9.529500007629395,
+      "peak_voxel_kij": [
+        70,
+        132,
+        189
+      ],
+      "source": "multimodal_result/top_anomaly_clusters.json",
+      "total_mass": 14755.208984375,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 0.0,
+              "id": "asym_0",
+              "on_slice": true,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 15.999999999979153,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 11.99999999998436,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 0.9999999999986966,
+              "id": "asym_3",
+              "on_slice": true,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 20.99999999997263,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 36.999999999951775,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 50.99999999993353,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 42.99999999994395,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 39.99999999994786,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 15.999999999979146,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_0-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 2.5535129566378455e-14,
+              "id": "asym_0",
+              "on_slice": true,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 22.460937499999847,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 10.781249999999952,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 1.7968749999999898,
+              "id": "asym_3",
+              "on_slice": true,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 14.374999999999918,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 38.63281249999978,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 9.882812499999943,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 22.460937499999872,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 24.25781249999985,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 22.460937499999872,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_0-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 0.0,
+              "id": "asym_0",
+              "on_slice": true,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 86.25000000000024,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 115.89843750000033,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 22.460937500000064,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 115.00000000000033,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 43.12500000000012,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 61.99218750000019,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 45.82031250000013,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 46.718750000000156,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 42.22656250000012,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_0-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        }
+      },
+      "voxel_count": 2037
+    },
+    {
+      "centroid_voxel_kij": [
+        50.83132530120482,
+        159.99036144578312,
+        88.13253012048193
+      ],
+      "channel": "asymmetry",
+      "hemisphere": "right",
+      "id": "asym_1",
+      "mean_abs_anomaly": 7.751734256744385,
+      "peak_patient_xyz_mm": [
+        -36.838743639553314,
+        22.59854896822763,
+        -52.35558488517
+      ],
+      "peak_value": 9.370814323425293,
+      "peak_voxel_kij": [
+        54,
+        157,
+        93
+      ],
+      "source": "multimodal_result/top_anomaly_clusters.json",
+      "total_mass": 3216.9697265625,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 15.999999999979146,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 7.105427357591741e-15,
+              "id": "asym_1",
+              "on_slice": true,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 27.999999999963507,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 14.99999999998045,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 36.999999999951775,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 52.99999999993092,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 66.99999999991267,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 58.9999999999231,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 55.99999999992701,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_4",
+              "on_slice": true,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_1-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 22.460937499999847,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 2.5535129566378455e-14,
+              "id": "asym_1",
+              "on_slice": true,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 33.24218749999982,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 20.664062499999883,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 36.835937499999794,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 61.09374999999965,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 32.343749999999815,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 44.921874999999744,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 46.71874999999972,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_4",
+              "on_slice": true,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_1-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 86.25000000000024,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "asym_1",
+              "on_slice": true,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 29.648437500000085,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 63.789062500000185,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 28.75000000000009,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 43.12500000000012,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 24.257812500000057,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 40.429687500000114,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 39.531250000000085,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 44.02343750000013,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_1-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        }
+      },
+      "voxel_count": 415
+    },
+    {
+      "centroid_voxel_kij": [
+        79.81323877068557,
+        122.14657210401892,
+        60.520094562647756
+      ],
+      "channel": "asymmetry",
+      "hemisphere": "right",
+      "id": "asym_2",
+      "mean_abs_anomaly": 6.1982550621032715,
+      "peak_patient_xyz_mm": [
+        -62.39854740009023,
+        -4.7060160156845185,
+        -15.352476384026962
+      ],
+      "peak_value": 8.326812744140625,
+      "peak_voxel_kij": [
+        82,
+        120,
+        60
+      ],
+      "source": "multimodal_result/top_anomaly_clusters.json",
+      "total_mass": 2621.86181640625,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 11.99999999998436,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 27.99999999996351,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "asym_2",
+              "on_slice": true,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 12.999999999983055,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 8.999999999988269,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 24.999999999967415,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 38.99999999994917,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 30.999999999959595,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 27.999999999963507,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 27.999999999963507,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_2-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 10.781249999999964,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 33.24218749999979,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 1.2767564783189228e-14,
+              "id": "asym_2",
+              "on_slice": true,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 12.578124999999929,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 3.5937499999999796,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 27.85156249999984,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 0.8984374999999949,
+              "id": "het_1",
+              "on_slice": true,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 11.679687499999934,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 13.476562499999911,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 33.24218749999981,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_2-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 115.89843750000033,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 29.648437500000085,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "asym_2",
+              "on_slice": true,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 93.43750000000027,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 0.8984374999999961,
+              "id": "asym_4",
+              "on_slice": true,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 72.77343750000021,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 53.90625000000014,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 70.0781250000002,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 69.17968750000017,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 73.67187500000021,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_2-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        }
+      },
+      "voxel_count": 423
+    },
+    {
+      "centroid_voxel_kij": [
+        69.68936170212766,
+        134.0,
+        165.5191489361702
+      ],
+      "channel": "asymmetry",
+      "hemisphere": "left",
+      "id": "asym_3",
+      "mean_abs_anomaly": 5.7268195152282715,
+      "peak_patient_xyz_mm": [
+        28.96726862905929,
+        8.517452809601366,
+        -38.48693484572959
+      ],
+      "peak_value": 8.982243537902832,
+      "peak_voxel_kij": [
+        69,
+        134,
+        164
+      ],
+      "source": "multimodal_result/top_anomaly_clusters.json",
+      "total_mass": 1345.8026123046875,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 0.9999999999986966,
+              "id": "asym_0",
+              "on_slice": true,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 14.999999999980457,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 12.999999999983055,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "asym_3",
+              "on_slice": true,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 21.999999999971326,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 37.99999999995047,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 51.99999999993222,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 43.99999999994265,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 40.99999999994656,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 14.99999999998045,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_3-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 1.7968749999999643,
+              "id": "asym_0",
+              "on_slice": true,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 20.664062499999858,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 12.578124999999941,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "asym_3",
+              "on_slice": true,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 16.171874999999908,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 40.42968749999977,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 11.679687499999934,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 24.25781249999986,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 26.05468749999984,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 20.664062499999883,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_3-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 22.460937500000064,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 63.789062500000185,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 93.43750000000027,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "asym_3",
+              "on_slice": true,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 92.53906250000027,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 20.66406250000006,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 39.53125000000013,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 23.359375000000068,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 24.257812500000096,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 19.765625000000057,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_3-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        }
+      },
+      "voxel_count": 235
+    },
+    {
+      "centroid_voxel_kij": [
+        88.63576158940397,
+        111.09271523178808,
+        63.70198675496689
+      ],
+      "channel": "asymmetry",
+      "hemisphere": "right",
+      "id": "asym_4",
+      "mean_abs_anomaly": 5.025748252868652,
+      "peak_patient_xyz_mm": [
+        -60.65019995661573,
+        -6.143716739736632,
+        -5.886826546366537
+      ],
+      "peak_value": 6.900514125823975,
+      "peak_voxel_kij": [
+        91,
+        116,
+        61
+      ],
+      "source": "multimodal_result/top_anomaly_clusters.json",
+      "total_mass": 758.8880004882812,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 20.99999999997263,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 36.99999999995178,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 8.999999999988269,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 21.999999999971326,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "asym_4",
+              "on_slice": true,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 15.999999999979146,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 29.9999999999609,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 21.999999999971326,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 18.999999999975234,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 36.999999999951775,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_4-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 14.374999999999943,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 36.835937499999766,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 3.5937499999999667,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 16.171874999999908,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "asym_4",
+              "on_slice": true,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 24.25781249999986,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 4.492187499999974,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 8.085937499999954,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 9.88281249999993,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 36.835937499999794,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_4-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 115.00000000000033,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 28.75000000000008,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 0.8984375000000026,
+              "id": "asym_2",
+              "on_slice": true,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 92.53906250000027,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 6.383782391594668e-15,
+              "id": "asym_4",
+              "on_slice": true,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 71.8750000000002,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 53.007812500000135,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 69.1796875000002,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 68.28125000000017,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 72.77343750000021,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/asym_4-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_anomaly"
+        }
+      },
+      "voxel_count": 151
+    },
+    {
+      "centroid_voxel_kij": [
+        107.66666666666667,
+        88.53333333333333,
+        140.86666666666667
+      ],
+      "channel": "heterogeneity",
+      "hemisphere": "left",
+      "id": "het_0",
+      "mean_abs_anomaly": 4.8484625816345215,
+      "peak_patient_xyz_mm": [
+        13.490840240148728,
+        -23.160937789088635,
+        9.07904925812343
+      ],
+      "peak_value": 6.238553047180176,
+      "peak_voxel_kij": [
+        107,
+        89,
+        141
+      ],
+      "source": "multimodal_result/top_heterogeneity_clusters.json",
+      "total_mass": 72.72693634033203,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 36.999999999951775,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 52.99999999993093,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 24.999999999967415,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 37.99999999995047,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 15.999999999979146,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_0",
+              "on_slice": true,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 13.999999999981753,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 5.99999999999218,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 2.99999999999609,
+              "id": "het_3",
+              "on_slice": true,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 52.99999999993092,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_0-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 38.63281249999981,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 61.09374999999963,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 27.85156249999983,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 40.42968749999977,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 24.25781249999986,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_0",
+              "on_slice": true,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 28.749999999999837,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 16.171874999999908,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 14.37499999999993,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 61.09374999999965,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_0-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 43.12500000000012,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 43.12500000000012,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 72.77343750000021,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 20.66406250000006,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 71.8750000000002,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_0",
+              "on_slice": true,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 18.867187500000068,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 2.6953125000000075,
+              "id": "het_2",
+              "on_slice": true,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 3.593750000000036,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 0.8984375000000026,
+              "id": "het_4",
+              "on_slice": true,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_0-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        }
+      },
+      "voxel_count": 15
+    },
+    {
+      "centroid_voxel_kij": [
+        121.0,
+        118.73333333333333,
+        120.6
+      ],
+      "channel": "heterogeneity",
+      "hemisphere": "right",
+      "id": "het_1",
+      "mean_abs_anomaly": 4.5001678466796875,
+      "peak_patient_xyz_mm": [
+        -5.998616888918846,
+        7.187044934862925,
+        17.893484552171376
+      ],
+      "peak_value": 5.1142497062683105,
+      "peak_voxel_kij": [
+        121,
+        121,
+        120
+      ],
+      "source": "multimodal_result/top_heterogeneity_clusters.json",
+      "total_mass": 67.50251770019531,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 50.99999999993353,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 66.99999999991267,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 38.99999999994917,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 51.99999999993222,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 29.9999999999609,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 13.999999999981753,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_1",
+              "on_slice": true,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 7.999999999989573,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 10.999999999985663,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 66.99999999991267,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_1-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 9.88281249999997,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 32.343749999999794,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 0.8984375000000077,
+              "id": "asym_2",
+              "on_slice": true,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 11.679687499999934,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 4.492187499999974,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 28.749999999999837,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_1",
+              "on_slice": true,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 12.578124999999929,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 14.374999999999906,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 32.343749999999815,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_1-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 61.99218750000018,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 24.257812500000068,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 53.906250000000156,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 39.531250000000114,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 53.007812500000156,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 18.867187500000053,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 1.2767564783189337e-14,
+              "id": "het_1",
+              "on_slice": true,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 16.171875000000046,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 15.273437500000018,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 19.765625000000057,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_1-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        }
+      },
+      "voxel_count": 15
+    },
+    {
+      "centroid_voxel_kij": [
+        111.92307692307692,
+        109.38461538461539,
+        138.0
+      ],
+      "channel": "heterogeneity",
+      "hemisphere": "left",
+      "id": "het_2",
+      "mean_abs_anomaly": 4.611094951629639,
+      "peak_patient_xyz_mm": [
+        10.277903361469896,
+        -6.181156764665396,
+        11.56064621630077
+      ],
+      "peak_value": 5.333593368530273,
+      "peak_voxel_kij": [
+        113,
+        107,
+        138
+      ],
+      "source": "multimodal_result/top_heterogeneity_clusters.json",
+      "total_mass": 59.94423294067383,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 42.99999999994395,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 58.999999999923105,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 30.999999999959595,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 43.99999999994265,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 21.999999999971326,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 5.99999999999218,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 7.999999999989573,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_2",
+              "on_slice": true,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 2.99999999999609,
+              "id": "het_3",
+              "on_slice": true,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 58.9999999999231,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_2-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 22.460937499999897,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 44.921874999999716,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 11.67968749999992,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 24.25781249999986,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 8.085937499999954,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 16.171874999999908,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 12.578124999999929,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_2",
+              "on_slice": true,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 1.7968749999999771,
+              "id": "het_3",
+              "on_slice": true,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 44.921874999999744,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_2-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 45.82031250000013,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 40.429687500000114,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 70.0781250000002,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 23.359375000000068,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 69.1796875000002,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 2.6953125000000075,
+              "id": "het_0",
+              "on_slice": true,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 16.17187500000006,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_2",
+              "on_slice": true,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 0.8984375000000281,
+              "id": "het_3",
+              "on_slice": true,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 3.59375000000001,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_2-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        }
+      },
+      "voxel_count": 13
+    },
+    {
+      "centroid_voxel_kij": [
+        108.91666666666667,
+        106.0,
+        137.0
+      ],
+      "channel": "heterogeneity",
+      "hemisphere": "left",
+      "id": "het_3",
+      "mean_abs_anomaly": 4.594088077545166,
+      "peak_patient_xyz_mm": [
+        9.275894987440253,
+        -8.642380526210147,
+        9.116406759758556
+      ],
+      "peak_value": 5.312996864318848,
+      "peak_voxel_kij": [
+        110,
+        105,
+        137
+      ],
+      "source": "multimodal_result/top_heterogeneity_clusters.json",
+      "total_mass": 55.12905502319336,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 39.99999999994786,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 55.99999999992701,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 27.999999999963507,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 40.99999999994656,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 18.999999999975234,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 2.99999999999609,
+              "id": "het_0",
+              "on_slice": true,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 10.999999999985663,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 2.99999999999609,
+              "id": "het_2",
+              "on_slice": true,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_3",
+              "on_slice": true,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 55.99999999992701,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_3-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 24.257812499999886,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 46.71874999999971,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 13.476562499999911,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 26.05468749999985,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 9.882812499999943,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 14.374999999999918,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 14.374999999999918,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 1.7968749999999898,
+              "id": "het_2",
+              "on_slice": true,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 1.2767564783189228e-14,
+              "id": "het_3",
+              "on_slice": true,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 46.71874999999974,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_3-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 46.718750000000135,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 39.531250000000114,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 69.1796875000002,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 24.257812500000068,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 68.2812500000002,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 3.59375000000001,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 15.273437500000057,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 0.8984375000000026,
+              "id": "het_2",
+              "on_slice": true,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 2.5535129566378673e-14,
+              "id": "het_3",
+              "on_slice": true,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 4.492187500000012,
+              "id": "het_4",
+              "on_slice": false,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_3-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        }
+      },
+      "voxel_count": 12
+    },
+    {
+      "centroid_voxel_kij": [
+        54.27272727272727,
+        157.0,
+        140.8181818181818
+      ],
+      "channel": "heterogeneity",
+      "hemisphere": "left",
+      "id": "het_4",
+      "mean_abs_anomaly": 4.645604133605957,
+      "peak_patient_xyz_mm": [
+        6.995540522384829,
+        24.43659745932181,
+        -55.9942878232048
+      ],
+      "peak_value": 5.1054511070251465,
+      "peak_voxel_kij": [
+        54,
+        157,
+        142
+      ],
+      "source": "multimodal_result/top_heterogeneity_clusters.json",
+      "total_mass": 51.101646423339844,
+      "views": {
+        "axial": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 15.999999999979146,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.5176470588235296
+            },
+            {
+              "depth_mm": 7.105427357591741e-15,
+              "id": "asym_1",
+              "on_slice": true,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.6156862745098038
+            },
+            {
+              "depth_mm": 27.999999999963507,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4705882352941176
+            },
+            {
+              "depth_mm": 14.99999999998045,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.5254901960784314
+            },
+            {
+              "depth_mm": 36.999999999951775,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.4549019607843137
+            },
+            {
+              "depth_mm": 52.99999999993092,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.34901960784313724
+            },
+            {
+              "depth_mm": 66.99999999991267,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4745098039215686
+            },
+            {
+              "depth_mm": 58.9999999999231,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.4196078431372549
+            },
+            {
+              "depth_mm": 55.99999999992701,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.411764705882353
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_4",
+              "on_slice": true,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.615686274509804
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_4-axial.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "coronal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 22.460937499999847,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.7411764705882353,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 2.5535129566378455e-14,
+              "id": "asym_1",
+              "on_slice": true,
+              "x_normalized": 0.36470588235294116,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 33.24218749999982,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.23529411764705882,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 20.664062499999883,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.6431372549019608,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 36.835937499999794,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.2392156862745098,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 61.09374999999965,
+              "id": "het_0",
+              "on_slice": false,
+              "x_normalized": 0.5529411764705883,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 32.343749999999815,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 44.921874999999744,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.5411764705882353,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 46.71874999999972,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.5372549019607842,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_4",
+              "on_slice": true,
+              "x_normalized": 0.5568627450980392,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_4-coronal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        },
+        "sagittal": {
+          "background": "T1 DICOM",
+          "depth_nodes": [
+            {
+              "depth_mm": 42.22656250000012,
+              "id": "asym_0",
+              "on_slice": false,
+              "x_normalized": 0.5176470588235296,
+              "y_normalized": 0.36649214659685864
+            },
+            {
+              "depth_mm": 44.02343750000013,
+              "id": "asym_1",
+              "on_slice": false,
+              "x_normalized": 0.6156862745098038,
+              "y_normalized": 0.2827225130890052
+            },
+            {
+              "depth_mm": 73.67187500000021,
+              "id": "asym_2",
+              "on_slice": false,
+              "x_normalized": 0.4705882352941176,
+              "y_normalized": 0.4293193717277487
+            },
+            {
+              "depth_mm": 19.765625000000057,
+              "id": "asym_3",
+              "on_slice": false,
+              "x_normalized": 0.5254901960784314,
+              "y_normalized": 0.3612565445026178
+            },
+            {
+              "depth_mm": 72.77343750000021,
+              "id": "asym_4",
+              "on_slice": false,
+              "x_normalized": 0.4549019607843137,
+              "y_normalized": 0.47643979057591623
+            },
+            {
+              "depth_mm": 0.8984375000000026,
+              "id": "het_0",
+              "on_slice": true,
+              "x_normalized": 0.34901960784313724,
+              "y_normalized": 0.5602094240837696
+            },
+            {
+              "depth_mm": 19.765625000000068,
+              "id": "het_1",
+              "on_slice": false,
+              "x_normalized": 0.4745098039215686,
+              "y_normalized": 0.6335078534031413
+            },
+            {
+              "depth_mm": 3.59375000000001,
+              "id": "het_2",
+              "on_slice": false,
+              "x_normalized": 0.4196078431372549,
+              "y_normalized": 0.5916230366492147
+            },
+            {
+              "depth_mm": 4.492187500000038,
+              "id": "het_3",
+              "on_slice": false,
+              "x_normalized": 0.411764705882353,
+              "y_normalized": 0.5759162303664922
+            },
+            {
+              "depth_mm": 0.0,
+              "id": "het_4",
+              "on_slice": true,
+              "x_normalized": 0.615686274509804,
+              "y_normalized": 0.28272251308900526
+            }
+          ],
+          "fade_range_mm": 40.0,
+          "image": "assets/clusters/het_4-sagittal.png",
+          "on_slice_tolerance_mm": 3.0,
+          "overlay": "combined_heterogeneity"
+        }
+      },
+      "voxel_count": 11
+    }
+  ],
+  "image_mode": "dicom"
+}
