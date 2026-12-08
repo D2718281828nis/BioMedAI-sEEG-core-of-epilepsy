@@ -18,6 +18,7 @@
       <a href="#graph" data-i18n="navGraph">Граф</a>
       <a href="#implant" data-i18n="navImplant">Имплант</a>
       <a href="#temporal" data-i18n="navTemporal">Время</a>
+      <a href="#edf-recruitment" data-i18n="navRecruitment">EDF recruitment</a>
       <a href="#seeg-wavelet" data-i18n="navSeeg">sEEG / CWT</a>
       <a href="#methods" data-i18n="navMethods">Методика</a>
     </nav>
@@ -133,9 +134,32 @@
       <div id="annotation-check"></div>
     </section>
 
+    <section id="edf-recruitment" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">06</span><h2 data-recruitment-i18n="title">Интерактивный EDF recruitment</h2></div>
+        <p data-recruitment-i18n="lead">97 каналов в исходном data-derived порядке; 13–80 Hz energy, robust median/MAD z-score.</p>
+      </div>
+      <div class="notice info" data-recruitment-i18n="notice">Это предрассчитанная матрица панели A. Фильтры меняют только отображение, не пересчитывая recruitment и не выбирая новый top N.</div>
+      <div class="seeg-controls recruitment-controls">
+        <label><span data-recruitment-i18n="role">Роль канала</span><select id="recruitment-role"><option value="all" data-recruitment-i18n="all">Все роли</option><option value="earliest">Earliest</option><option value="prior_early">Prior early</option><option value="later_recruited">Later recruited</option></select></label>
+        <label><span data-recruitment-i18n="search">Поиск канала</span><input id="recruitment-search" type="search" placeholder="EEG R1"></label>
+        <label><span data-recruitment-i18n="start">Начало, с</span><input id="recruitment-start" type="number" min="-30" max="7" step="1" value="-30"></label>
+        <label><span data-recruitment-i18n="end">Конец, с</span><input id="recruitment-end" type="number" min="-29" max="8" step="1" value="8"></label>
+        <label><span data-recruitment-i18n="zmax">Максимум шкалы z</span><input id="recruitment-zmax" type="range" min="6" max="50" step="1" value="50"><output id="recruitment-zmax-output">50</output></label>
+        <button id="recruitment-reset" class="button" type="button" data-recruitment-i18n="reset">Сбросить фильтры</button>
+      </div>
+      <div class="recruitment-summary"><strong data-recruitment-i18n="visible">Показано каналов</strong><span id="recruitment-visible">—</span><span id="recruitment-hover" data-recruitment-i18n="clickHint">Наведите или нажмите на ячейку для точного значения.</span></div>
+      <canvas id="recruitment-canvas" width="1100" height="620" aria-label="Interactive EDF recruitment heatmap"></canvas>
+      <div class="grid two recruitment-bottom">
+        <div id="recruitment-detail" class="card"></div>
+        <div id="recruitment-annotations" class="card"></div>
+      </div>
+      <details class="table-details" open><summary data-recruitment-i18n="channelTable">Таблица каналов и доступная альтернатива тепловой карте</summary><div class="table-wrap recruitment-table-wrap"><table id="recruitment-table"><thead><tr><th data-recruitment-i18n="channel">Канал</th><th data-recruitment-i18n="roleLabel">Роль</th><th data-recruitment-i18n="onset">Recruitment latency</th><th data-recruitment-i18n="peak">Пиковый z</th></tr></thead><tbody></tbody></table></div></details>
+    </section>
+
     <section id="seeg-wavelet" class="section">
       <div class="section-heading">
-        <div><span class="section-number">06</span><h2 data-seeg-i18n="title">sEEG и интерактивное wavelet-преобразование</h2></div>
+        <div><span class="section-number">07</span><h2 data-seeg-i18n="title">sEEG и интерактивное wavelet-преобразование</h2></div>
         <p data-seeg-i18n="lead">Сырые трассы, CWT с метками панели D и CWT с метками панели A.</p>
       </div>
       <div class="notice info" data-seeg-i18n="runtimeNotice">CWT вычисляется в вашем браузере в Web Worker. Заранее рассчитанных wavelet-карт нет: offline сохранены только сырые отсчёты и метки.</div>
@@ -157,19 +181,12 @@
         <label><span data-seeg-i18n="freqMin">Минимум, Гц</span><input id="cwt-freq-min" type="number" min="1" max="120" step="1" value="2"></label>
         <label><span data-seeg-i18n="freqMax">Максимум, Гц</span><input id="cwt-freq-max" type="number" min="2" max="127" step="1" value="100"></label>
         <label><span data-seeg-i18n="freqBins">Число частот</span><input id="cwt-freq-bins" type="number" min="16" max="64" step="1" value="40"></label>
+        <label><span data-seeg-i18n="motherWavelet">Материнский вейвлет</span><select id="cwt-mother"><option value="cmor1.5-1.0">Morlet · B=1.5, C=1.0</option><option value="mexh">Mexican hat / Ricker</option><option value="gaus1">Gaussian derivative · m=1</option></select></label>
       </div>
 
       <div class="cwt-grid">
         <article class="seeg-subsection">
-          <h3><span class="subsection-index">2</span><span data-seeg-i18n="cwtDTitle">CWT с метками рисунка D</span></h3>
-          <p class="muted" data-seeg-i18n="cwtDLead">Метки reservoir onset/peak и washout накладываются после вычисления скалограммы.</p>
-          <div class="seeg-controls"><label><span data-seeg-i18n="channel">Канал</span><select id="cwt-d-channel"></select></label><button id="compute-cwt-d" class="button accent" type="button" data-seeg-i18n="compute">Вычислить CWT</button></div>
-          <div class="compute-status"><span id="cwt-d-status" data-seeg-i18n="statusIdle">Ожидание запуска</span><progress id="cwt-d-progress" max="1" value="0"></progress></div>
-          <canvas id="cwt-d-canvas" width="960" height="360" aria-label="CWT with panel D markers"></canvas>
-          <div id="cwt-d-markers" class="marker-list"></div>
-        </article>
-        <article class="seeg-subsection">
-          <h3><span class="subsection-index">3</span><span data-seeg-i18n="cwtATitle">CWT с метками рисунка A</span></h3>
+          <h3><span class="subsection-index">2</span><span data-seeg-i18n="cwtATitle">CWT с метками рисунка A</span></h3>
           <p class="muted" data-seeg-i18n="cwtALead">EDF+ annotations, глобальное τmin и recruitment latency выбранного канала.</p>
           <div class="seeg-controls"><label><span data-seeg-i18n="channel">Канал</span><select id="cwt-a-channel"></select></label><button id="compute-cwt-a" class="button accent" type="button" data-seeg-i18n="compute">Вычислить CWT</button></div>
           <div class="compute-status"><span id="cwt-a-status" data-seeg-i18n="statusIdle">Ожидание запуска</span><progress id="cwt-a-progress" max="1" value="0"></progress></div>
@@ -177,12 +194,12 @@
           <div id="cwt-a-markers" class="marker-list"></div>
         </article>
       </div>
-      <p class="source" data-seeg-i18n="cwtMethod">CWT: комплексный Morlet B=1.5, C=1.0; логарифмическая амплитуда, robust color limits 2–98%. Границы свёртки не интерпретируются как физиология.</p>
+      <p class="source" id="cwt-method-note">CWT: выбранный материнский вейвлет; логарифмическая амплитуда, robust color limits 2–98%. Границы свёртки не интерпретируются как физиология.</p>
     </section>
 
     <section id="methods" class="section">
       <div class="section-heading">
-        <div><span class="section-number">07</span><h2 data-i18n="methodsTitle">Методика, ограничения и воспроизводимость</h2></div>
+        <div><span class="section-number">08</span><h2 data-i18n="methodsTitle">Методика, ограничения и воспроизводимость</h2></div>
         <p data-i18n="methodsLead">Каждая метрика сопровождается источником; ограничения являются частью результата.</p>
       </div>
       <div class="grid two">
@@ -190,7 +207,7 @@
         <article class="card"><h3 data-i18n="manifestTitle">Манифест экспорта</h3><dl id="manifest-details" class="definition-list"></dl></article>
       </div>
       <details class="source-gallery"><summary data-i18n="sourceFigures">Исходные составные рисунки</summary><figure><img src="assets/overview.png" loading="lazy" alt="Structural anomaly overview"></figure><figure><img src="assets/t1t2-fusion.png" loading="lazy" alt="T1/T2 fused structural view"></figure><figure><img src="assets/source-anatomical-graph.png" loading="lazy" alt="Source anatomical graph"></figure></details>
-      <div class="download-panel"><h3 data-i18n="downloads">Подготовленные данные</h3><div class="badge-row"><a class="button" href="data/summary.json" download>summary.json</a><a class="button" href="data/clusters.json" download>clusters.json</a><a class="button" href="data/graph.json" download>graph.json</a><a class="button" href="data/candidates.json" download>candidates.json</a><a class="button" href="data/manifest.json" download>manifest.json</a></div></div>
+      <div class="download-panel"><h3 data-i18n="downloads">Подготовленные данные</h3><div class="badge-row"><a class="button" href="data/summary.json" download>summary.json</a><a class="button" href="data/clusters.json" download>clusters.json</a><a class="button" href="data/graph.json" download>graph.json</a><a class="button" href="data/candidates.json" download>candidates.json</a><a class="button" href="data/seeg-wavelet.json" download>seeg-wavelet.json</a><a class="button" href="data/edf-recruitment.json" download>edf-recruitment.json</a><a class="button" href="data/manifest.json" download>manifest.json</a></div></div>
     </section>
   </main>
 

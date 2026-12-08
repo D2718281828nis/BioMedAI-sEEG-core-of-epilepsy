@@ -2,50 +2,46 @@ import { logarithmicFrequencies } from "./wavelet-core.js";
 
 const TEXT = {
   ru: {
-    title: "sEEG и интерактивное wavelet-преобразование", lead: "Сырые трассы, CWT с метками панели D и CWT с метками панели A.",
+    title: "sEEG и интерактивное wavelet-преобразование", lead: "Сырые трассы и CWT с метками панели A; выбор материнского вейвлета.",
     runtimeNotice: "CWT вычисляется в вашем браузере в Web Worker. Заранее рассчитанных wavelet-карт нет: offline сохранены только сырые отсчёты и метки.",
     rawTitle: "Временной график стерео-ЭЭГ", rawLead: "Выберите до шести каналов и интервал. Трассы строятся мгновенно по сырым отсчётам 256 Гц.",
     channels: "Каналы (до 6)", windowStart: "Начало от события, с", windowEnd: "Конец от события, с",
     displayMode: "Масштаб трассы", robust: "Robust z по окну", microvolts: "Микровольты",
     freqMin: "Минимум, Гц", freqMax: "Максимум, Гц", freqBins: "Число частот", channel: "Канал",
-    cwtDTitle: "CWT с метками рисунка D", cwtDLead: "Метки reservoir onset/peak и washout накладываются после вычисления скалограммы.",
+    motherWavelet: "Материнский вейвлет",
     cwtATitle: "CWT с метками рисунка A", cwtALead: "EDF+ annotations, глобальное τmin и recruitment latency выбранного канала.",
     compute: "Вычислить CWT", recompute: "Пересчитать CWT", statusIdle: "Ожидание запуска",
     loading: "Загрузка сырых sEEG…", computing: "CWT вычисляется в браузере", done: "CWT вычислен в браузере",
     error: "Ошибка вычисления", invalidRange: "Некорректный диапазон: 0 < min < max < 128 Гц; 16–64 частот",
     rawCaption: "Время относительно аннотированного события 10396.445 с. Вертикальная линия = 0 с. Отображение не является новой детекцией.",
     markerEvent: "EDF+ annotation", markerRecruitment: "Recruitment latency канала", markerEarliest: "Глобальное τmin",
-    markerOnset: "Reservoir onset", markerPeak: "Reservoir peak time", markerPeakScore: "Reservoir peak score",
-    markerWashout: "Конец washout", noOnset: "onset отсутствует", frequency: "Частота, Гц", time: "Время от события, с",
+    frequency: "Частота, Гц", time: "Время от события, с",
     power: "log10 амплитуды CWT", rawSource: "seeg_agent_output/.../analysis.json + model_result/..._model_result.json",
-    cwtMethod: "CWT: комплексный Morlet B=1.5, C=1.0; логарифмическая амплитуда, robust color limits 2–98%. Границы свёртки не интерпретируются как физиология.",
   },
   en: {
-    title: "sEEG and interactive wavelet transform", lead: "Raw traces, CWT with panel D markers, and CWT with panel A markers.",
+    title: "sEEG and interactive wavelet transform", lead: "Raw traces and CWT with panel A markers, with a selectable mother wavelet.",
     runtimeNotice: "CWT is computed in your browser inside a Web Worker. No wavelet maps are precomputed: only raw samples and markers are stored offline.",
     rawTitle: "Stereo-EEG time series", rawLead: "Select up to six channels and a time interval. Traces are rendered directly from raw 256 Hz samples.",
     channels: "Channels (up to 6)", windowStart: "Start relative to event, s", windowEnd: "End relative to event, s",
     displayMode: "Trace scale", robust: "Window robust z", microvolts: "Microvolts",
     freqMin: "Minimum, Hz", freqMax: "Maximum, Hz", freqBins: "Frequency bins", channel: "Channel",
-    cwtDTitle: "CWT with figure D markers", cwtDLead: "Reservoir onset/peak and washout are overlaid after the scalogram is computed.",
+    motherWavelet: "Mother wavelet",
     cwtATitle: "CWT with figure A markers", cwtALead: "EDF+ annotations, global τmin, and selected-channel recruitment latency.",
     compute: "Compute CWT", recompute: "Recompute CWT", statusIdle: "Waiting to start",
     loading: "Loading raw sEEG…", computing: "Computing CWT in the browser", done: "CWT computed in the browser",
     error: "Computation error", invalidRange: "Invalid range: 0 < min < max < 128 Hz; 16–64 frequencies",
     rawCaption: "Time relative to the annotated event at 10396.445 s. Vertical line = 0 s. This display is not a new detection.",
     markerEvent: "EDF+ annotation", markerRecruitment: "Channel recruitment latency", markerEarliest: "Global τmin",
-    markerOnset: "Reservoir onset", markerPeak: "Reservoir peak time", markerPeakScore: "Reservoir peak score",
-    markerWashout: "Washout end", noOnset: "no onset", frequency: "Frequency, Hz", time: "Time from event, s",
+    frequency: "Frequency, Hz", time: "Time from event, s",
     power: "CWT log10 amplitude", rawSource: "seeg_agent_output/.../analysis.json + model_result/..._model_result.json",
-    cwtMethod: "CWT: complex Morlet B=1.5, C=1.0; log amplitude, robust 2–98% colour limits. Convolution boundaries are not physiology.",
   },
 };
 
 let data;
 let language = "ru";
-const workers = { a: null, d: null };
-const requestIds = { a: 0, d: 0 };
-const lastResults = { a: null, d: null };
+let worker = null;
+let requestId = 0;
+let lastResult = null;
 const byId = (id) => document.getElementById(id);
 const t = (key) => TEXT[language][key] ?? TEXT.en[key] ?? key;
 const fmt = (value, digits = 3) => value === null || value === undefined ? "—" : new Intl.NumberFormat(language === "ru" ? "ru-RU" : "en-US", { maximumFractionDigits: digits }).format(value);
@@ -53,13 +49,14 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (character) => ({ "&": 
 
 function applyLanguage() {
   document.querySelectorAll("[data-seeg-i18n]").forEach((element) => { element.textContent = t(element.dataset.seegI18n); });
-  for (const panel of ["a", "d"]) {
-    if (lastResults[panel]) {
-      renderMarkers(panel, lastResults[panel].channel);
-      byId(`cwt-${panel}-status`).textContent = `${t("done")}: ${lastResults[panel].channel.id}`;
-    }
+  if (lastResult) {
+    renderMarkers(lastResult.channel);
+    byId("cwt-a-status").textContent = `${t("done")}: ${lastResult.channel.id}`;
   }
-  if (data) renderRawTraces();
+  if (data) {
+    renderRawTraces();
+    updateMethodNote();
+  }
 }
 
 function channelById(id) {
@@ -70,7 +67,6 @@ function roleLabel(channel) {
   const roles = [];
   if (channel.a_earliest) roles.push("A earliest");
   if (channel.a_prior) roles.push("A prior");
-  if (channel.d_onset_seconds !== null && channel.d_onset_seconds !== undefined) roles.push("D");
   return roles.length ? ` · ${roles.join("/")}` : "";
 }
 
@@ -79,12 +75,9 @@ function populateChannels() {
   multi.innerHTML = data.channels.map((channel) => `<option value="${esc(channel.id)}">${esc(channel.id)}${roleLabel(channel)}</option>`).join("");
   const defaults = ["EEG R1", "EEG FD1", "EEG PA9", "EEG PM3"].filter((name) => data.channels.some((channel) => channel.id === name));
   for (const option of multi.options) option.selected = defaults.includes(option.value);
-  for (const panel of ["a", "d"]) {
-    const names = panel === "a" ? data.channels.map((channel) => channel.id) : data.d_order;
-    byId(`cwt-${panel}-channel`).innerHTML = names.map((name) => `<option value="${esc(name)}">${esc(name)}${roleLabel(channelById(name))}</option>`).join("");
-  }
-  byId("cwt-a-channel").value = data.channels.some((channel) => channel.id === "EEG R1") ? "EEG R1" : data.channels[0].id;
-  byId("cwt-d-channel").value = data.d_order.includes("EEG PA9") ? "EEG PA9" : data.d_order[0];
+  const names = data.channels.map((channel) => channel.id);
+  byId("cwt-a-channel").innerHTML = names.map((name) => `<option value="${esc(name)}">${esc(name)}${roleLabel(channelById(name))}</option>`).join("");
+  byId("cwt-a-channel").value = names.includes("EEG R1") ? "EEG R1" : names[0];
 }
 
 function robustStats(values) {
@@ -154,6 +147,13 @@ function frequencySettings() {
   return logarithmicFrequencies(minimum, maximum, count);
 }
 
+function updateMethodNote() {
+  const mother = byId("cwt-mother").selectedOptions[0].textContent;
+  byId("cwt-method-note").textContent = language === "ru"
+    ? `CWT: ${mother}; log10 амплитуды, robust color limits 2–98%. Границы свёртки не интерпретируются как физиология.`
+    : `CWT: ${mother}; log10 amplitude, robust 2–98% colour limits. Convolution boundaries are not physiology.`;
+}
+
 function computeCwt(panel) {
   if (!data) return;
   let frequencies;
@@ -164,10 +164,9 @@ function computeCwt(panel) {
     return;
   }
   const channel = channelById(byId(`cwt-${panel}-channel`).value);
-  workers[panel]?.terminate();
-  const id = ++requestIds[panel];
-  const worker = new Worker("js/wavelet-worker.js", { type: "module" });
-  workers[panel] = worker;
+  worker?.terminate();
+  const id = ++requestId;
+  worker = new Worker("js/wavelet-worker.js", { type: "module" });
   byId(`cwt-${panel}-status`).textContent = `${t("computing")}: ${channel.id}`;
   delete byId(`cwt-${panel}-canvas`).dataset.computed;
   byId(`cwt-${panel}-progress`).value = 0;
@@ -184,7 +183,7 @@ function computeCwt(panel) {
       return;
     }
     const result = { ...event.data.result, channel };
-    lastResults[panel] = result;
+    lastResult = result;
     renderCwt(panel, result);
     byId(`cwt-${panel}-status`).textContent = `${t("done")}: ${channel.id}`;
     byId(`cwt-${panel}-progress`).value = 1;
@@ -194,7 +193,13 @@ function computeCwt(panel) {
     byId(`compute-cwt-${panel}`).disabled = false;
     byId(`cwt-${panel}-status`).textContent = `${t("error")}: ${event.message}`;
   };
-  worker.postMessage({ id, values: Float64Array.from(channel.values_uv), sfreq: data.window.sfreq, frequencies });
+  worker.postMessage({
+    id,
+    values: Float64Array.from(channel.values_uv),
+    sfreq: data.window.sfreq,
+    frequencies,
+    mother: byId("cwt-mother").value,
+  });
 }
 
 const COLOR_STOPS = [
@@ -276,43 +281,22 @@ function renderCwt(panel, result) {
   context.textAlign = "left";
   context.fillText(`${t("power")}: ${fmt(result.low, 2)}…${fmt(result.high, 2)}`, 70, 16);
 
-  if (panel === "d") {
-    const washoutX = markerX(data.window.washout_end_seconds);
-    context.save();
-    context.fillStyle = "rgba(128,128,128,.25)";
-    context.fillRect(70, 24, Math.max(0, washoutX - 70), 282);
-    context.restore();
-    drawMarker(context, markerX(0), "#00b8b8");
-    if (result.channel.d_onset_seconds !== null) drawMarker(context, markerX(result.channel.d_onset_seconds), "#ffffff");
-    if (result.channel.d_peak_time_seconds !== null) drawMarker(context, markerX(result.channel.d_peak_time_seconds), "#ffe119");
-  } else {
-    for (const [onset] of data.annotations) drawMarker(context, markerX(onset - data.event.time_seconds), "#00b8b8");
-    drawMarker(context, markerX(data.a_earliest_latency_seconds), "#ffe119");
-    if (result.channel.a_onset_seconds !== null) drawMarker(context, markerX(result.channel.a_onset_seconds), "#ffffff");
-  }
-  renderMarkers(panel, result.channel);
+  for (const [onset] of data.annotations) drawMarker(context, markerX(onset - data.event.time_seconds), "#00b8b8");
+  drawMarker(context, markerX(data.a_earliest_latency_seconds), "#ffe119");
+  if (result.channel.a_onset_seconds !== null) drawMarker(context, markerX(result.channel.a_onset_seconds), "#ffffff");
+  renderMarkers(result.channel);
 }
 
 function markerCard(label, value, source) {
   return `<div class="marker-card"><span>${label}</span><strong>${value}</strong><small>${esc(source)}</small></div>`;
 }
 
-function renderMarkers(panel, channel) {
-  if (panel === "d") {
-    byId("cwt-d-markers").innerHTML = [
-      markerCard(t("markerEvent"), "0 s", data.sources.edf_analysis),
-      markerCard(t("markerOnset"), channel.d_onset_seconds === null ? t("noOnset") : `${fmt(channel.d_onset_seconds, 5)} s`, data.sources.reservoir),
-      markerCard(t("markerPeak"), channel.d_peak_time_seconds === null ? "—" : `${fmt(channel.d_peak_time_seconds, 5)} s`, data.sources.reservoir),
-      markerCard(t("markerPeakScore"), channel.d_peak_score === null ? "—" : fmt(channel.d_peak_score, 4), data.sources.reservoir),
-      markerCard(t("markerWashout"), `${fmt(data.window.washout_end_seconds, 6)} s`, data.sources.reservoir),
-    ].join("");
-  } else {
-    const annotations = data.annotations.map(([onset, label]) => markerCard(`${t("markerEvent")}: ${esc(label)}`, `${fmt(onset - data.event.time_seconds, 4)} s`, data.sources.edf_analysis)).join("");
-    byId("cwt-a-markers").innerHTML = annotations + [
-      markerCard(t("markerEarliest"), `${fmt(data.a_earliest_latency_seconds, 5)} s`, data.sources.edf_analysis),
-      markerCard(t("markerRecruitment"), channel.a_onset_seconds === null ? "—" : `${fmt(channel.a_onset_seconds, 5)} s`, data.sources.edf_analysis),
-    ].join("");
-  }
+function renderMarkers(channel) {
+  const annotations = data.annotations.map(([onset, label]) => markerCard(`${t("markerEvent")}: ${esc(label)}`, `${fmt(onset - data.event.time_seconds, 4)} s`, data.sources.edf_analysis)).join("");
+  byId("cwt-a-markers").innerHTML = annotations + [
+    markerCard(t("markerEarliest"), `${fmt(data.a_earliest_latency_seconds, 5)} s`, data.sources.edf_analysis),
+    markerCard(t("markerRecruitment"), channel.a_onset_seconds === null ? "—" : `${fmt(channel.a_onset_seconds, 5)} s`, data.sources.edf_analysis),
+  ].join("");
 }
 
 function bind() {
@@ -322,10 +306,12 @@ function bind() {
     renderRawTraces();
   });
   for (const id of ["seeg-start", "seeg-end", "seeg-display"]) byId(id).addEventListener("input", renderRawTraces);
-  for (const panel of ["a", "d"]) {
-    byId(`compute-cwt-${panel}`).addEventListener("click", () => computeCwt(panel));
-    byId(`cwt-${panel}-channel`).addEventListener("change", () => computeCwt(panel));
-  }
+  byId("compute-cwt-a").addEventListener("click", () => computeCwt("a"));
+  byId("cwt-a-channel").addEventListener("change", () => computeCwt("a"));
+  byId("cwt-mother").addEventListener("change", () => {
+    updateMethodNote();
+    computeCwt("a");
+  });
   document.addEventListener("lab-language", (event) => {
     language = event.detail;
     applyLanguage();
@@ -346,11 +332,10 @@ export function initSeegWavelet() {
       populateChannels();
       renderRawTraces();
       byId("cwt-a-status").textContent = t("statusIdle");
-      byId("cwt-d-status").textContent = t("statusIdle");
+      updateMethodNote();
       window.setTimeout(() => computeCwt("a"), 0);
     })
     .catch((error) => {
       byId("cwt-a-status").textContent = `${t("error")}: ${error.message}`;
-      byId("cwt-d-status").textContent = `${t("error")}: ${error.message}`;
     });
 }

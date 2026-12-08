@@ -27,9 +27,12 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 - coarse и voxel-wise проверки гипотезы импланта;
 - native/bipolar temporal и structural picks, аннотация 10396.445 s и crop boundary 10550 s;
 - RU/EN, светлая/тёмная тема, permalink и экспорт состояния JSON;
-- отдельная sEEG/CWT-секция: сырые трассы, CWT с метками панели D и CWT с метками панели A.
+- интерактивная EDF recruitment тепловая карта: 97 каналов, фильтры роли/времени/z, поиск и таблица;
+- отдельная sEEG/CWT-секция: сырые трассы и CWT только с метками панели A.
 
-CWT Morlet вычисляется на лету в браузере через FFT в Web Worker. Файл `docs/data/seeg-wavelet.json` содержит только 21 канал сырых отсчётов 256 Гц и метки; `wavelet_precomputed=false`. Частотный диапазон и каналы можно менять без повторного экспорта или ожидания генерации изображений.
+CWT вычисляется на лету в браузере через FFT в Web Worker. Доступны Morlet, Mexican hat/Ricker и Gaussian derivative m=1; смена материнского вейвлета запускает пересчёт. Файл `docs/data/seeg-wavelet.json` содержит только 21 канал сырых отсчётов 256 Гц и метки; `wavelet_precomputed=false`. Частотный диапазон, mother wavelet и каналы можно менять без повторного экспорта.
+
+`docs/data/edf-recruitment.json` содержит 97 × 756 z-score из исходной `_beta_gamma_z_scores`; фильтры меняют только отображение и не выбирают новый top N.
 
 `score`, `confidence` и `structural_alignment_score` являются эвристическими величинами, не калиброванными вероятностями.
 
@@ -39,6 +42,8 @@ CWT Morlet вычисляется на лету в браузере через F
 
 ```bash
 python3 scripts/export_multimodal_lab.py
+python3 scripts/export_seeg_wavelet_data.py
+python3 scripts/export_edf_recruitment.py
 ```
 
 Если `dataset/MRI-with-electrodes/DCM` доступен, скрипт использует существующий `multimodal_approach.dicom_geometry` и создаёт 30 срезов. Иначе он переходит на существующие composite PNG и явно записывает `image_mode=composite`.
@@ -54,6 +59,7 @@ python3 scripts/export_multimodal_lab.py --skip-dicom
 ```bash
 python3 scripts/export_multimodal_lab.py --check
 python3 scripts/export_seeg_wavelet_data.py --check
+python3 scripts/export_edf_recruitment.py --check
 ```
 
 После пересчёта `multimodal_result` необходимо заново выполнить экспорт, тесты и только затем опубликовать изменения. `docs/data/manifest.json` содержит Git commit, timestamp, SHA-256 источников, версии, единицы, graph config, masking method и список файлов.
@@ -96,12 +102,14 @@ docs/js/app.js                  состояние, рендеринг и i18n
 docs/js/graph-core.js           чистые численные функции графа
 docs/js/wavelet-core.js         FFT и CWT Morlet в браузере и Node
 docs/js/wavelet-worker.js       фоновое вычисление CWT
-docs/js/seeg-wavelet.js         сырые трассы, панели A/D и метки
+docs/js/seeg-wavelet.js         сырые трассы, CWT-A и mother wavelet
+docs/js/edf-recruitment.js      интерактивная recruitment-тепловая карта
 docs/js/data-utils.js           форматирование и JSON download
 docs/data/                      browser-friendly результаты и manifest
 docs/assets/                    производные PNG, без исходных DICOM/NPZ
 scripts/export_multimodal_lab.py offline-экспорт MRI
 scripts/export_seeg_wavelet_data.py экспорт сырых sEEG и меток, без wavelet-карт
+scripts/export_edf_recruitment.py экспорт исходной recruitment z-матрицы
 tests/site/                     Node и Playwright tests
 tests/test_multimodal_lab_export.py export/privacy tests
 ```

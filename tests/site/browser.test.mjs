@@ -117,11 +117,23 @@ try {
   check((await page.locator("#seeg-channels option").count()) === 21, "Raw sEEG export provides 21 channels");
   check((await page.locator("#seeg-trace path").count()) === 4, "Four raw sEEG traces are rendered");
   check((await page.locator("#cwt-a-markers .marker-card").count()) === 5, "CWT-A shows three annotations, global tau, and channel recruitment");
-  await page.locator("#compute-cwt-d").click();
-  await page.waitForFunction(() => document.querySelector("#cwt-d-canvas")?.dataset.computed === "true");
-  check((await page.locator("#cwt-d-status").textContent()).includes("CWT computed"), "CWT-D is computed at runtime");
-  check((await page.locator("#cwt-d-markers .marker-card").count()) === 5, "CWT-D shows event, onset, peak, peak score, and washout");
-  check((await page.locator("#cwt-d-canvas").evaluate((canvas) => canvas.width)) === 960, "CWT-D scalogram canvas is rendered");
+  check((await page.locator("#compute-cwt-d").count()) === 0, "CWT-D is removed from the page");
+  for (const mother of ["mexh", "gaus1"]) {
+    await page.locator("#cwt-mother").selectOption(mother);
+    await page.waitForFunction(() => document.querySelector("#cwt-a-canvas")?.dataset.computed === "true");
+    check((await page.locator("#cwt-mother").inputValue()) === mother, `CWT-A recomputes with ${mother}`);
+  }
+  check((await page.locator("#cwt-a-canvas").evaluate((canvas) => canvas.width)) === 960, "CWT-A scalogram canvas is rendered");
+  await page.waitForFunction(() => document.querySelector("#recruitment-canvas")?.dataset.ready === "true");
+  check((await page.locator("#recruitment-canvas").getAttribute("data-rows")) === "97", "Recruitment starts with all 97 channels");
+  await page.locator("#recruitment-role").selectOption("earliest");
+  check((await page.locator("#recruitment-table tbody tr").count()) === 5, "Recruitment earliest filter selects five channels");
+  await page.locator("#recruitment-reset").click();
+  check((await page.locator("#recruitment-table tbody tr").count()) === 97, "Recruitment reset restores all channels");
+  await page.locator("#recruitment-search").fill("EEG R1");
+  await page.locator('tr[data-recruitment-channel="EEG R1"]').click();
+  check((await page.locator("#recruitment-detail").textContent()).includes("EEG R1"), "Recruitment table and details are synchronized");
+  await page.locator("#recruitment-reset").click();
 
   await page.setViewportSize({ width: 360, height: 780 });
   const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, inner: window.innerWidth }));

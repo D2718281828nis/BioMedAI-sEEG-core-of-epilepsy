@@ -46,6 +46,22 @@ def test_seeg_export_contains_raw_samples_but_no_wavelet_maps():
     assert all(channel["values_uv"] for channel in payload["channels"])
 
 
+def test_recruitment_export_uses_original_matrix_and_channels():
+    completed = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/export_edf_recruitment.py"), "--check"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    payload = json.loads((DOCS / "data/edf-recruitment.json").read_text(encoding="utf-8"))
+    assert len(payload["channels"]) == 97
+    assert len(payload["times_seconds"]) == 756
+    assert payload["source_math"] == "extreme_event_agent.edf_workflow._beta_gamma_z_scores"
+    assert sum(channel["role"] == "earliest" for channel in payload["channels"]) == 5
+
+
 def test_public_site_contains_no_raw_medical_recordings():
     forbidden_suffixes = {".edf", ".bdf", ".dcm", ".npz"}
     forbidden = [path for path in DOCS.rglob("*") if path.is_file() and path.suffix.lower() in forbidden_suffixes]

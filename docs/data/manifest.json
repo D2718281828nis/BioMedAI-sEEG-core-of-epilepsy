@@ -1,6 +1,6 @@
 {
   "dicom_source_published": false,
-  "exported_at": "2026-12-08T15:41:22.106832+00:00",
+  "exported_at": "2026-12-08T16:27:57.966513+00:00",
   "generated_files": [
     ".nojekyll",
     "README.md",
@@ -41,19 +41,21 @@
     "css/site.css",
     "data/candidates.json",
     "data/clusters.json",
+    "data/edf-recruitment.json",
     "data/graph.json",
     "data/seeg-wavelet.json",
     "data/summary.json",
     "index.html",
     "js/app.js",
     "js/data-utils.js",
+    "js/edf-recruitment.js",
     "js/graph-core.js",
     "js/seeg-wavelet.js",
     "js/wavelet-core.js",
     "js/wavelet-worker.js",
     "ru/index.html"
   ],
-  "git_commit": "d36e6f7ccc1c0daf8bd3ca0747df50bcf8f62657",
+  "git_commit": "059480ddaef19969a6186bccbe4c0bfc5023f2c1",
   "graph": {
     "distance_threshold_mm": 40.0,
     "top_k_per_node": 3

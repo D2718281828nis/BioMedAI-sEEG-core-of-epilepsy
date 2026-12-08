@@ -63,11 +63,34 @@ function robustLimits(power) {
   return { low, high: high > low ? high : low + 1e-9 };
 }
 
-export function cwtMorlet(input, sfreq, frequencies, { bandwidth = 1.5, center = 1.0, onProgress } = {}) {
+export const MOTHER_WAVELETS = {
+  "cmor1.5-1.0": { label: "Morlet B=1.5, C=1.0", center: 1.0 },
+  mexh: { label: "Mexican hat / Ricker", center: 0.25 },
+  gaus1: { label: "Gaussian derivative m=1", center: 0.2 },
+};
+
+function evaluateMotherWavelet(mother, time, scale, bandwidth, center) {
+  if (mother === "mexh") {
+    const value = 2 / (Math.sqrt(3) * Math.pow(Math.PI, 0.25)) * (1 - time * time)
+      * Math.exp(-time * time / 2) / Math.sqrt(scale);
+    return [value, 0];
+  }
+  if (mother === "gaus1") {
+    const value = -Math.sqrt(2) * time * Math.exp(-time * time / 2) / Math.sqrt(scale);
+    return [value, 0];
+  }
+  const envelope = Math.pow(Math.PI, -0.25) * Math.exp(-time * time / bandwidth) / Math.sqrt(scale);
+  const phase = 2 * Math.PI * center * time;
+  return [envelope * Math.cos(phase), envelope * Math.sin(phase)];
+}
+
+export function cwtMorlet(input, sfreq, frequencies, { bandwidth = 1.5, center = 1.0, mother = "cmor1.5-1.0", onProgress } = {}) {
   const values = input instanceof Float64Array ? input : Float64Array.from(input);
   if (!values.length || !(sfreq > 0) || !frequencies.length) throw new RangeError("Invalid CWT input");
   if (Math.max(...frequencies) >= sfreq / 2) throw new RangeError("CWT frequencies must be below Nyquist");
-  const scales = frequencies.map((frequency) => center / (frequency / sfreq));
+  if (!MOTHER_WAVELETS[mother]) throw new RangeError(`Unknown mother wavelet: ${mother}`);
+  const centralFrequency = mother === "cmor1.5-1.0" ? center : MOTHER_WAVELETS[mother].center;
+  const scales = frequencies.map((frequency) => centralFrequency / (frequency / sfreq));
   const maximumRadius = Math.ceil(Math.max(...scales) * 4);
   const fftLength = nextPowerOfTwo(values.length + 2 * maximumRadius);
   const signalReal = new Float64Array(fftLength);
@@ -86,11 +109,10 @@ export function cwtMorlet(input, sfreq, frequencies, { bandwidth = 1.5, center =
     const kernelImaginary = new Float64Array(fftLength);
     for (let offset = -radius; offset <= radius; offset += 1) {
       const time = offset / scale;
-      const envelope = Math.pow(Math.PI, -0.25) * Math.exp(-time * time / bandwidth) / Math.sqrt(scale);
-      const phase = 2 * Math.PI * center * time;
+      const [real, imaginary] = evaluateMotherWavelet(mother, time, scale, bandwidth, center);
       const index = offset >= 0 ? offset : fftLength + offset;
-      kernelReal[index] = envelope * Math.cos(phase);
-      kernelImaginary[index] = envelope * Math.sin(phase);
+      kernelReal[index] = real;
+      kernelImaginary[index] = imaginary;
     }
     fft(kernelReal, kernelImaginary);
     for (let index = 0; index < fftLength; index += 1) {
@@ -116,7 +138,8 @@ export function cwtMorlet(input, sfreq, frequencies, { bandwidth = 1.5, center =
     low: limits.low,
     high: limits.high,
     bandwidth,
-    center,
+    center: centralFrequency,
+    mother,
     fftLength,
   };
 }

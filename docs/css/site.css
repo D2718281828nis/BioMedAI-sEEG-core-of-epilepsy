@@ -246,3 +246,14 @@ tbody tr[tabindex]:hover, tbody tr.selected { background: var(--accent-soft); }
   #seeg-trace { min-height: 240px; }
   .seeg-subsection { padding: .65rem; }
 }
+
+.recruitment-summary { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: .6rem 0; color: var(--muted); font-size: .78rem; }
+#recruitment-visible { padding: .2rem .5rem; border-radius: .3rem; color: var(--accent-strong); background: var(--accent-soft); font-weight: 800; }
+#recruitment-hover { margin-left: auto; }
+#recruitment-canvas { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: .6rem; background: var(--surface); cursor: crosshair; }
+.recruitment-bottom { margin-top: .8rem; }
+.recruitment-table-wrap { max-height: 420px; overflow: auto; }
+#recruitment-table tbody tr { cursor: pointer; }
+@media (max-width: 760px) {
+  #recruitment-hover { margin-left: 0; width: 100%; }
+}
