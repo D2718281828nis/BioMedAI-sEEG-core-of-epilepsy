@@ -5,15 +5,14 @@ on:
     branches: [main]
     paths:
       - "docs/**"
-      - "scripts/export_multimodal_lab.py"
-      - "scripts/export_seeg_wavelet_data.py"
-      - "scripts/export_edf_recruitment.py"
-      - "scripts/export_electrodes.py"
-      - "scripts/export_mri_volume.py"
+      - "scripts/export_*.py"
       - "electrode_registration_result/electrode_registration_result.json"
+      - "object_model_result/sEEG-HFOs-8/*.graphml"
+      - "gnn_model_result/**/*result.json"
       - "tests/site/**"
       - "tests/test_multimodal_lab_export.py"
       - "tests/test_mri_volume_export.py"
+      - "tests/test_gnn_lab_export.py"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/pages.yml"
@@ -31,27 +30,7 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-      - run: python -m pip install numpy networkx matplotlib pytest
-      - run: npm ci
-      - run: python scripts/export_multimodal_lab.py --check
-      - run: python scripts/export_seeg_wavelet_data.py --check
-      - run: python scripts/export_edf_recruitment.py --check
-      - run: python scripts/export_electrodes.py --check
-      - run: python scripts/export_mri_volume.py --check
-      - run: python -m pytest -q tests/test_multimodal_lab_export.py tests/test_mri_volume_export.py
-      - run: npm run test:graph
-      - run: npx playwright install chromium --with-deps
-      - run: npm run test:browser
+    uses: ./.github/workflows/site-check.yml
 
   deploy:
     needs: check

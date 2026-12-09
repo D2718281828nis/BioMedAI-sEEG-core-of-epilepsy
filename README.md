@@ -6,6 +6,26 @@
 
 ## English
 
+**Start here**
+
+- **Interactive laboratory** (GitHub Pages, no backend): <https://d2718281828nis.github.io/BioMedAI-sEEG-core-of-epilepsy/>.
+  It covers hemispheres, MRI clusters, an MRI/DICOM viewer, the proximity graph, EDF recruitment, sEEG + CWT,
+  and section 09, *How the GNN works*. Source and local run instructions: [`docs/README.md`](docs/README.md).
+- **Install**: `python -m pip install -e ".[dev]"`, then `python -m pytest -q`. Site checks: `npm ci && npm test`.
+- **Repository map**
+
+  | Path | What it is |
+  |---|---|
+  | [`src/extreme_event_agent/`](src/extreme_event_agent/) | installable agent and `seeg-event-agent` CLI (EDF analysis, recruitment, graphs) |
+  | [`src/dicom_viewer/`](src/dicom_viewer/) | local orthogonal DICOM viewer (`seeg-dicom-viewer`) |
+  | [`model/`](model/), [`object_model/`](object_model/), [`multimodal_approach/`](multimodal_approach/), [`electrode_registration/`](electrode_registration/), [`gnn_model/`](gnn_model/) | research pipelines, run as `python -m <package>.run_*` |
+  | `*_result/`, [`top_idea_figures/`](top_idea_figures/) | frozen outputs those pipelines wrote; the site and tests read them |
+  | `*.ipynb` (root) | Colab/Jupyter notebooks; they resolve `dataset/` from the working directory, so run them from the repo root |
+  | [`docs/`](docs/), [`scripts/export_*.py`](scripts/) | static site and the exporters that feed it |
+  | [`MANIFEST.md`](MANIFEST.md) | catalogue of every agent skill |
+  | [`prompts/`](prompts/) | task briefs behind past features |
+  | `dataset/` | EDF and DICOM inputs (not in git; see the Zenodo link below) |
+
 Biomarkers of sEEG timeseries analysis to find core of epilepsy as a dynamic process.
 
 sourced dataset: https://zenodo.org/records/21967993
@@ -1456,6 +1476,14 @@ someone to conclude, separate from the mechanics of getting each number:
 ---
 
 ## Русский
+
+**С чего начать**
+
+- **Интерактивная лаборатория** (GitHub Pages, без backend): <https://d2718281828nis.github.io/BioMedAI-sEEG-core-of-epilepsy/?lang=ru>.
+  Разделы: полушария, MRI-кластеры, просмотрщик MRI/DICOM, граф близости, EDF recruitment, sEEG + CWT
+  и секция 09 «Как работает GNN». Исходники и локальный запуск описаны в [`docs/README.md`](docs/README.md).
+- **Установка**: `python -m pip install -e ".[dev]"`, затем `python -m pytest -q`. Проверки сайта: `npm ci && npm test`.
+- Карта репозитория приведена в таблице английского раздела выше.
 
 Биомаркеры динамики sEEG-сигналов для поиска очага (ядра) эпилепсии как динамического процесса.
 

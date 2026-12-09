@@ -1,0 +1,3125 @@
+{
+"generated_by": "gnn_model.model with torch_geometric; regenerate with the snippet in tests/site/gnn-core.test.mjs",
+"rows": [
+{
+"architecture": "gcn",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 24
+},
+{
+"architecture": "gcn",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 28
+},
+{
+"architecture": "gcn",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 24
+},
+{
+"architecture": "gcn",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 28
+},
+{
+"architecture": "gcn",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 24
+},
+{
+"architecture": "gcn",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 28
+},
+{
+"architecture": "gcn",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 30
+},
+{
+"architecture": "gcn",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 34
+},
+{
+"architecture": "gcn",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 114
+},
+{
+"architecture": "gcn",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 130
+},
+{
+"architecture": "gcn",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 226
+},
+{
+"architecture": "gcn",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 258
+},
+{
+"architecture": "gcn",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 36
+},
+{
+"architecture": "gcn",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 40
+},
+{
+"architecture": "gcn",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 186
+},
+{
+"architecture": "gcn",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 202
+},
+{
+"architecture": "gcn",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 498
+},
+{
+"architecture": "gcn",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 530
+},
+{
+"architecture": "gcn",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 42
+},
+{
+"architecture": "gcn",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 46
+},
+{
+"architecture": "gcn",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 258
+},
+{
+"architecture": "gcn",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 274
+},
+{
+"architecture": "gcn",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 770
+},
+{
+"architecture": "gcn",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 802
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 76
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 88
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 54
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 62
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 76
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 88
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 54
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 62
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 128
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 148
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 106
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 122
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 128
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 148
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 106
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 122
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 232
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 268
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 210
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 242
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 232
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 268
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 210
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 242
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 76
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 88
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 54
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 62
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 76
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 88
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 54
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 62
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 128
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 148
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 106
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 122
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 128
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 148
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 106
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 122
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 232
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 268
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 210
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 242
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 232
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 268
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 210
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 242
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 76
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 88
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 54
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 62
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 76
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 88
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 54
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 62
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 128
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 148
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 106
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 122
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 128
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 148
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 106
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 122
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 232
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 268
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 210
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 242
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 232
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 268
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 210
+},
+{
+"architecture": "gat",
+"num_layers": 1,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 242
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 98
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 110
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 72
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 80
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 98
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 110
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 72
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 80
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 186
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 210
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 134
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 150
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 150
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 170
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 124
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 140
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 362
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 410
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 258
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 290
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 254
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 290
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 228
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 260
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 362
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 410
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 258
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 290
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 362
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 410
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 258
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 290
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 714
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 810
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 506
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 570
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 570
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 650
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 466
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 530
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 1418
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 1610
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 1002
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 1130
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 986
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 1130
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 882
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 1010
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 714
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 810
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 506
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 570
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 714
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 810
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 506
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 570
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 1418
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 1610
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 1002
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 1130
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 1130
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 1290
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 922
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 1050
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 2826
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 3210
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 1994
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 2250
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 1962
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 2250
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 1754
+},
+{
+"architecture": "gat",
+"num_layers": 2,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 2010
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 120
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 132
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 90
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 98
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 120
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 132
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 90
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 98
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 254
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 278
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 186
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 202
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 188
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 208
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 158
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 174
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 594
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 642
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 426
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 458
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 324
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 360
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 294
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 326
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 594
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 642
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 426
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 458
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 594
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 642
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 426
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 458
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 1562
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 1658
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 1098
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 1162
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 962
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 1042
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 794
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 858
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 4650
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 4842
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 3210
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 3338
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 1698
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 1842
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 1530
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 1658
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 1562
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 1658
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 1098
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 1162
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 1562
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 1658
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 1098
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 1162
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 4650
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 4842
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 3210
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 3338
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 2554
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 2714
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 2090
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 2218
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 15434
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 15818
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 10506
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 10762
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 4538
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 4826
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 4074
+},
+{
+"architecture": "gat",
+"num_layers": 3,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 4330
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 142
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 154
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 108
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 116
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 142
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 154
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 108
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 116
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 322
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 346
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 238
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 254
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 226
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 246
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 192
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 208
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 826
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 874
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 594
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 626
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 394
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 430
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 360
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 2,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 392
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 826
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 874
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 594
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 626
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 826
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 874
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 594
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 626
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 2410
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 2506
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 1690
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 1754
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 1354
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 1434
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 1122
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 1186
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 7882
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 8074
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 5418
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 5546
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 2410
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 2554
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 2178
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 8,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 2306
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 2410
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 2506
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 1690
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 1754
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 2410
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 2506
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 1690
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 1,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 1754
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 7882
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 8074
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 5418
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 5546
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 3978
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 4138
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 3258
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 2,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 3386
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 11,
+"parameters": 28042
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": true,
+"in_channels": 13,
+"parameters": 28426
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 11,
+"parameters": 19018
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": true,
+"residual": false,
+"in_channels": 13,
+"parameters": 19274
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 11,
+"parameters": 7114
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": true,
+"in_channels": 13,
+"parameters": 7402
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 11,
+"parameters": 6394
+},
+{
+"architecture": "gat",
+"num_layers": 4,
+"hidden_channels": 16,
+"heads": 4,
+"concat_heads": false,
+"residual": false,
+"in_channels": 13,
+"parameters": 6650
+}
+]
+}

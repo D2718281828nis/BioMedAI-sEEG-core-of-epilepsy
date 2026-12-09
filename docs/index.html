@@ -21,6 +21,7 @@
       <a href="#temporal" data-i18n="navTemporal">Время</a>
       <a href="#edf-recruitment" data-i18n="navRecruitment">EDF recruitment</a>
       <a href="#seeg-wavelet" data-i18n="navSeeg">sEEG / CWT</a>
+      <a href="#gnn" data-gnn-i18n="nav">GNN</a>
       <a href="#methods" data-i18n="navMethods">Методика</a>
     </nav>
     <div class="header-actions">
@@ -307,9 +308,102 @@
       </div>
     </section>
 
+    <section id="gnn" class="section">
+      <div class="section-heading">
+        <div><span class="section-number">09</span><h2 data-gnn-i18n="title">Как работает графовая нейросеть (GNN)</h2></div>
+        <p data-gnn-i18n="lead">Тот же граф объектной модели, на котором обучался gnn_model: 97 каналов + узел PEAK, 370 рёбер. Меняйте параметры и смотрите, что происходит на каждом шаге.</p>
+      </div>
+      <div class="notice info" data-gnn-i18n="notice">Задача — классификация ролей узлов: earliest (5 каналов) против later_recruited (92). Роли получены эвристикой recruitment, а не исходом операции, поэтому метрики описывают согласие с этой эвристикой. is_initiator исключён из признаков, чтобы не подсказывать ответ.</div>
+      <div class="flow gnn-flow" aria-label="GNN pipeline">
+        <div class="flow-card"><strong data-gnn-i18n="flowGraph">1 · Граф</strong><span data-gnn-i18n="flowGraphText">узлы-каналы, рёбра recruitment и co-activation</span></div><div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-card"><strong data-gnn-i18n="flowFeatures">2 · Признаки</strong><span data-gnn-i18n="flowFeaturesText">11–13 чисел на узел, z-score</span></div><div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-card"><strong data-gnn-i18n="flowPassing">3 · Передача сообщений</strong><span data-gnn-i18n="flowPassingText">каждый слой смешивает соседей</span></div><div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-card"><strong data-gnn-i18n="flowLoss">4 · Логиты и потеря</strong><span data-gnn-i18n="flowLossText">взвешенная cross-entropy, Adam</span></div>
+      </div>
+
+      <h3 class="gnn-step" data-gnn-i18n="stepGraph">Шаг 1–2 · Граф, признаки и рецептивное поле</h3>
+      <div class="gnn-layout">
+        <figure class="chart-card gnn-graph-card">
+          <figcaption><strong data-gnn-i18n="graphTitle">Граф объектной модели</strong><span class="muted" data-gnn-i18n="graphLead">Каналы по кругу в порядке стволов, PEAK в центре. Щелчок выбирает узел.</span></figcaption>
+          <svg id="gnn-graph" class="chart" viewBox="0 0 560 560" role="img" aria-label="GNN graph: nodes and edges"></svg>
+          <div id="gnn-graph-legend" class="legend"></div>
+          <span class="source">source: object_model_result/sEEG-HFOs-8/object_model_graph_dfa.graphml</span>
+        </figure>
+        <div class="gnn-side">
+          <div class="seeg-controls gnn-controls">
+            <label><span data-gnn-i18n="node">Узел</span><select id="gnn-node"></select></label>
+            <label><span data-gnn-i18n="colorBy">Цвет узлов</span><select id="gnn-color"><option value="role" data-gnn-i18n="colorRole">Роль (цель)</option><option value="feature" data-gnn-i18n="colorFeature">Признак</option><option value="smoothed" data-gnn-i18n="colorSmoothed">Признак после k слоёв</option><option value="prediction" data-gnn-i18n="colorPrediction">Предсказание (шаг 4)</option></select></label>
+            <label><span data-gnn-i18n="feature">Признак</span><select id="gnn-feature"></select></label>
+            <label><span data-gnn-i18n="hops">Слоёв k (рецептивное поле)</span><input id="gnn-hops" type="range" min="0" max="4" step="1"><output id="gnn-hops-output" for="gnn-hops"></output></label>
+            <label><span data-gnn-i18n="alpha">Residual-смешивание α</span><input id="gnn-alpha" type="range" min="0" max="0.9" step="0.1"><output id="gnn-alpha-output" for="gnn-alpha"></output></label>
+            <label class="checkbox"><input id="gnn-peak" type="checkbox"><span data-gnn-i18n="includePeak">Узел PEAK (хаб)</span></label>
+            <label class="checkbox"><input id="gnn-weighted" type="checkbox"><span data-gnn-i18n="weighted">Учитывать веса рёбер</span></label>
+            <label class="checkbox"><input id="gnn-coactivation" type="checkbox"><span data-gnn-i18n="showCoactivation">Рёбра co-activation</span></label>
+            <label class="checkbox"><input id="gnn-recruitment" type="checkbox"><span data-gnn-i18n="showRecruitment">Рёбра recruitment</span></label>
+          </div>
+          <div id="gnn-node-detail" class="card"></div>
+        </div>
+      </div>
+      <div class="grid two">
+        <figure class="chart-card"><figcaption><strong data-gnn-i18n="receptiveTitle">Рецептивное поле выбранного узла</strong><span class="muted" data-gnn-i18n="receptiveLead">Сколько узлов влияет на выход после k слоёв. С хабом PEAK весь граф достижим за 2 шага.</span></figcaption><svg id="gnn-receptive" class="chart" viewBox="0 0 460 230" role="img" aria-label="Receptive field size by layer"></svg></figure>
+        <figure class="chart-card"><figcaption><strong data-gnn-i18n="smoothTitle">Пересглаживание (oversmoothing)</strong><span class="muted" data-gnn-i18n="smoothLead">Разброс признака по каналам после k шагов Â·h без весов: α=0 — чистый GCN, α&gt;0 — residual-путь.</span></figcaption><svg id="gnn-smoothing" class="chart" viewBox="0 0 460 230" role="img" aria-label="Feature spread by number of propagation steps"></svg></figure>
+      </div>
+      <details class="table-details"><summary data-gnn-i18n="coefTable">Коэффициенты GCN для соседей выбранного узла</summary><div class="table-wrap"><table id="gnn-coef-table"><thead><tr><th data-gnn-i18n="neighbour">Сосед</th><th data-gnn-i18n="edgeKind">Тип ребра</th><th data-gnn-i18n="edgeWeight">|вес|</th><th data-gnn-i18n="coefficient">w/√(dᵢdⱼ)</th></tr></thead><tbody></tbody></table></div></details>
+
+      <h3 class="gnn-step" data-gnn-i18n="stepArch">Шаг 3 · Архитектура: GCN или GATv2</h3>
+      <div class="seeg-controls gnn-controls">
+        <div class="segmented" role="group" aria-label="Architecture"><button type="button" data-gnn-arch="gcn">GCN</button><button type="button" data-gnn-arch="gat">GATv2</button></div>
+        <label><span data-gnn-i18n="layers">Слоёв</span><input id="gnn-layers" type="range" min="1" max="4" step="1"><output id="gnn-layers-output" for="gnn-layers"></output></label>
+        <label><span data-gnn-i18n="hidden">Скрытая ширина</span><select id="gnn-hidden"><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option></select></label>
+        <label><span data-gnn-i18n="heads">Голов внимания</span><input id="gnn-heads" type="range" min="1" max="4" step="1"><output id="gnn-heads-output" for="gnn-heads"></output></label>
+        <label class="checkbox"><input id="gnn-concat" type="checkbox"><span data-gnn-i18n="concat">Конкатенировать головы</span></label>
+        <label class="checkbox"><input id="gnn-residual" type="checkbox"><span data-gnn-i18n="residual">Residual</span></label>
+        <label class="checkbox"><input id="gnn-dfa" type="checkbox"><span data-gnn-i18n="useDfa">Признаки DFA (+2)</span></label>
+      </div>
+      <div class="grid two">
+        <figure class="chart-card"><figcaption><strong data-gnn-i18n="archTitle">Слои и ширины</strong><span class="muted" id="gnn-arch-caption"></span></figcaption><svg id="gnn-arch" class="chart" viewBox="0 0 560 220" role="img" aria-label="Layer diagram"></svg></figure>
+        <div class="card"><div id="gnn-arch-stats" class="stat-stack"></div><div class="table-wrap"><table id="gnn-arch-table"><thead><tr><th>#</th><th data-gnn-i18n="layerType">Слой</th><th data-gnn-i18n="shape">Форма</th><th data-gnn-i18n="params">Параметры</th></tr></thead><tbody></tbody></table></div><p class="muted" data-gnn-i18n="archNote">Счёт параметров совпадает с torch_geometric (проверено на 312 конфигурациях и на всех сохранённых запусках).</p></div>
+      </div>
+
+      <h3 class="gnn-step" data-gnn-i18n="stepTrain">Шаг 4 · Обучение прямо в браузере</h3>
+      <div class="notice neutral" data-gnn-i18n="trainNotice">Браузер обучает GCN той же глубины и ширины (ручное обратное распространение, Adam, взвешенная cross-entropy, DropEdge, early stopping). Это учебная копия: генератор случайных чисел и разбиение отличаются от PyTorch, поэтому числа не совпадут с сохранёнными запусками — сравнивайте тенденции.</div>
+      <div class="seeg-controls gnn-controls">
+        <label><span data-gnn-i18n="lr">Learning rate</span><select id="gnn-lr"><option>0.001</option><option>0.003</option><option>0.01</option><option>0.03</option><option>0.1</option></select></label>
+        <label><span data-gnn-i18n="weightDecay">Weight decay</span><select id="gnn-wd"><option>0</option><option>0.0005</option><option>0.001</option><option>0.01</option><option>0.1</option></select></label>
+        <label><span data-gnn-i18n="dropout">Dropout</span><input id="gnn-dropout" type="range" min="0" max="0.8" step="0.1"><output id="gnn-dropout-output" for="gnn-dropout"></output></label>
+        <label><span data-gnn-i18n="dropEdge">DropEdge p</span><input id="gnn-dropedge" type="range" min="0" max="0.6" step="0.1"><output id="gnn-dropedge-output" for="gnn-dropedge"></output></label>
+        <label><span data-gnn-i18n="epochs">Эпох</span><input id="gnn-epochs" type="range" min="20" max="500" step="10"><output id="gnn-epochs-output" for="gnn-epochs"></output></label>
+        <label><span data-gnn-i18n="patience">Early stopping (0 = выкл.)</span><input id="gnn-patience" type="range" min="0" max="100" step="5"><output id="gnn-patience-output" for="gnn-patience"></output></label>
+        <label><span data-gnn-i18n="metric">Метрика остановки</span><select id="gnn-metric"><option value="val_loss">val_loss</option><option value="val_macro_f1">val_macro_f1</option><option value="val_accuracy">val_accuracy</option></select></label>
+        <label><span data-gnn-i18n="valFraction">Доля валидации</span><input id="gnn-valfrac" type="range" min="0.1" max="0.5" step="0.05"><output id="gnn-valfrac-output" for="gnn-valfrac"></output></label>
+        <label><span data-gnn-i18n="seed">Seed</span><input id="gnn-seed" type="number" min="0" max="9999" step="1"></label>
+        <label class="checkbox"><input id="gnn-groupshaft" type="checkbox"><span data-gnn-i18n="groupShaft">Разбиение по стволам</span></label>
+        <label class="checkbox"><input id="gnn-classweights" type="checkbox"><span data-gnn-i18n="classWeights">Веса классов 1/частота</span></label>
+        <button id="gnn-train" class="button accent" type="button" data-gnn-i18n="train">Обучить</button>
+        <button id="gnn-stop" class="button" type="button" data-gnn-i18n="stop" disabled>Стоп</button>
+      </div>
+      <div id="gnn-train-status" class="recruitment-summary" aria-live="polite"></div>
+      <div class="grid two">
+        <figure class="chart-card"><figcaption><strong data-gnn-i18n="lossTitle">Потеря: train и validation</strong><span class="muted" data-gnn-i18n="lossLead">Растущая val_loss при падающей train loss — переобучение.</span></figcaption><svg id="gnn-loss" class="chart" viewBox="0 0 460 240" role="img" aria-label="Browser training loss curves"></svg></figure>
+        <figure class="chart-card"><figcaption><strong data-gnn-i18n="metricsTitle">Точность и macro-F1</strong><span class="muted" data-gnn-i18n="metricsLead">При 92 против 5 accuracy обманчива: смотрите macro-F1.</span></figcaption><svg id="gnn-metrics" class="chart" viewBox="0 0 460 240" role="img" aria-label="Browser training metrics"></svg></figure>
+      </div>
+      <div id="gnn-confusion" class="grid two"></div>
+
+      <h3 class="gnn-step" data-gnn-i18n="stepRuns">Шаг 5 · Сохранённые запуски PyTorch</h3>
+      <div class="seeg-controls gnn-controls"><label><span data-gnn-i18n="run">Запуск</span><select id="gnn-run"></select></label></div>
+      <div class="grid two">
+        <figure class="chart-card"><figcaption><strong id="gnn-run-chart-title"></strong><span class="muted" id="gnn-run-chart-lead"></span></figcaption><svg id="gnn-run-chart" class="chart" viewBox="0 0 460 240" role="img" aria-label="Saved run training curves"></svg><span class="source" id="gnn-run-source"></span></figure>
+        <div class="card"><dl id="gnn-run-config" class="definition-list"></dl><div id="gnn-run-confusion"></div></div>
+      </div>
+      <figure class="chart-card"><figcaption><strong data-gnn-i18n="compareTitle">Сравнение запусков: macro-F1 на отложенных узлах</strong><span class="muted" data-gnn-i18n="compareLead">Столбик: один split — val macro-F1, CV — out-of-fold macro-F1. Точка с линией: среднее ± σ по фолдам. Пунктир 0,5 ≈ всегда предсказывать большинство.</span></figcaption><svg id="gnn-compare" class="chart" viewBox="0 0 760 330" role="img" aria-label="Macro-F1 across saved runs"></svg>
+        <details class="table-details"><summary data-gnn-i18n="compareTable">Таблица запусков</summary><div class="table-wrap"><table id="gnn-compare-table"><thead><tr><th data-gnn-i18n="run">Запуск</th><th data-gnn-i18n="params">Параметры</th><th data-gnn-i18n="evaluation">Оценка</th><th>macro-F1</th><th data-gnn-i18n="earliestFound">earliest найдено</th></tr></thead><tbody></tbody></table></div></details>
+      </figure>
+      <div class="notice warning" data-gnn-i18n="caveat">Только 5 положительных узлов: один узел меняет recall на 20 п.п. Разбиение по стволам честнее (соседние контакты не попадают по разные стороны), и на нём DFA-модель с seed 7 не находит ни одного earliest. Этот запуск чувствителен к seed и даже к BLAS-библиотеке — это одна выборка из широкого распределения, не измерение.</div>
+    </section>
+
     <section id="methods" class="section">
       <div class="section-heading">
-        <div><span class="section-number">09</span><h2 data-i18n="methodsTitle">Методика, ограничения и воспроизводимость</h2></div>
+        <div><span class="section-number">10</span><h2 data-i18n="methodsTitle">Методика, ограничения и воспроизводимость</h2></div>
         <p data-i18n="methodsLead">Каждая метрика сопровождается источником; ограничения являются частью результата.</p>
       </div>
       <div class="grid two">
@@ -317,7 +411,7 @@
         <article class="card"><h3 data-i18n="manifestTitle">Манифест экспорта</h3><dl id="manifest-details" class="definition-list"></dl></article>
       </div>
       <details class="source-gallery"><summary data-i18n="sourceFigures">Исходные составные рисунки</summary><figure><img src="assets/overview.png" loading="lazy" alt="Structural anomaly overview"></figure><figure><img src="assets/t1t2-fusion.png" loading="lazy" alt="T1/T2 fused structural view"></figure><figure><img src="assets/source-anatomical-graph.png" loading="lazy" alt="Source anatomical graph"></figure></details>
-      <div class="download-panel"><h3 data-i18n="downloads">Подготовленные данные</h3><div class="badge-row"><a class="button" href="data/summary.json" download>summary.json</a><a class="button" href="data/clusters.json" download>clusters.json</a><a class="button" href="data/graph.json" download>graph.json</a><a class="button" href="data/candidates.json" download>candidates.json</a><a class="button" href="data/seeg-wavelet.json" download>seeg-wavelet.json</a><a class="button" href="data/edf-recruitment.json" download>edf-recruitment.json</a><a class="button" href="data/electrodes.json" download>electrodes.json</a><a class="button" href="data/manifest.json" download>manifest.json</a></div></div>
+      <div class="download-panel"><h3 data-i18n="downloads">Подготовленные данные</h3><div class="badge-row"><a class="button" href="data/summary.json" download>summary.json</a><a class="button" href="data/clusters.json" download>clusters.json</a><a class="button" href="data/graph.json" download>graph.json</a><a class="button" href="data/candidates.json" download>candidates.json</a><a class="button" href="data/seeg-wavelet.json" download>seeg-wavelet.json</a><a class="button" href="data/edf-recruitment.json" download>edf-recruitment.json</a><a class="button" href="data/electrodes.json" download>electrodes.json</a><a class="button" href="data/gnn.json" download>gnn.json</a><a class="button" href="data/manifest.json" download>manifest.json</a></div></div>
     </section>
   </main>
 

@@ -3,6 +3,7 @@ import { clamp, downloadJson, formatInteger, formatNumber, sourceTag } from "./d
 import { initSeegWavelet } from "./seeg-wavelet.js";
 import { initEdfRecruitment } from "./edf-recruitment.js";
 import { initDicomViewer } from "./dicom-viewer.js";
+import { initGnnLab } from "./gnn-lab.js";
 import { checkboxGroup, dualRange } from "./controls.js";
 import { bindTooltips, colormap, linearScale, niceTicks } from "./chart-utils.js";
 import { params, setParams, listParam, numberListParam, numberParam, registerState, collectState } from "./url-state.js";
@@ -916,6 +917,7 @@ async function load() {
     initSeegWavelet();
     initEdfRecruitment();
     initDicomViewer();
+    initGnnLab();
     renderAll();
     byId("status").textContent = "";
     document.dispatchEvent(new CustomEvent("lab-cluster-select", { detail: { id: state.cluster } }));

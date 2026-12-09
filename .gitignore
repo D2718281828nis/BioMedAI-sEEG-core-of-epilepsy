@@ -11,3 +11,10 @@ dataset/
 seeg_agent_output/
 seeg_graph_output/
 .DS_Store
+
+# Local environments and tool state
+.venv/
+.gigacode/
+.claude/settings.local.json
+# GitHub Pages build output (assembled by .github/workflows/pages.yml)
+_site/

@@ -28,7 +28,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 - native/bipolar temporal и structural picks, аннотация 10396.445 s и crop boundary 10550 s;
 - RU/EN, светлая/тёмная тема, permalink и экспорт состояния JSON;
 - интерактивная EDF recruitment тепловая карта: 97 каналов, фильтры роли/времени/z, поиск и таблица;
-- отдельная sEEG/CWT-секция: сырые трассы и CWT только с метками панели A.
+- отдельная sEEG/CWT-секция: сырые трассы и CWT только с метками панели A;
+- секция 09 «Как работает GNN»: граф объектной модели, признаки узлов, рецептивное поле и oversmoothing, конструктор архитектуры GCN/GATv2 с точным счётом параметров, обучение GCN в браузере и сохранённые запуски PyTorch.
 
 ### Элементы управления
 
@@ -67,6 +68,17 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Данные sEEG и MRI загружаются лениво, при приближении к секции.
 
+### Как работает GNN (секция 09)
+
+Данные: `docs/data/gnn.json` — граф `object_model_graph_dfa.graphml` (97 каналов + PEAK, 370 рёбер), матрица признаков в том же виде, что строит `gnn_model.data` (z-score непрерывных признаков, флаги наличия слоёв, one-hot полушария, нулевая строка PEAK), и 8 сохранённых запусков из `gnn_model_result/` (история, матрицы ошибок, конфигурация).
+
+- шаги 1–2: выбор узла, цвет по роли/признаку/признаку после k слоёв/предсказанию; рецептивное поле после k слоёв; переключатели PEAK-хаба и весов рёбер; кривые oversmoothing для α = 0 и residual-смешивания; таблица коэффициентов GCN `w/√(dᵢdⱼ)` для соседей;
+- шаг 3: GCN/GATv2, число слоёв, ширина, головы, конкатенация, residual, признаки DFA; счёт параметров по формулам torch_geometric (`docs/js/gnn-core.js`), проверен на 312 конфигурациях (`tests/site/fixtures/gnn-parameter-grid.json`) и на всех сохранённых запусках; совпадение с сохранённым запуском показывается ссылкой;
+- шаг 4: обучение GCN той же глубины и ширины в браузере — ручной backprop (проверен конечными разностями), Adam с L2 weight decay, веса классов 1/частота, dropout, DropEdge, early stopping по val_loss/val_macro_f1/val_accuracy, стратифицированное разбиение или разбиение по стволам; кривые потерь, accuracy, macro-F1 и матрицы ошибок. GATv2 в браузере не обучается. ГСЧ и разбиение отличаются от PyTorch, поэтому числа не совпадают с сохранёнными запусками;
+- шаг 5: выбор сохранённого запуска, история обучения или эпохи по фолдам, out-of-fold матрица ошибок и сравнение macro-F1 всех запусков.
+
+Метрики описывают согласие с эвристическими ролями recruitment (5 earliest из 97), а не клинический исход.
+
 ### Связи между секциями
 
 - кнопка «Показать в sEEG» в таблице кандидатов (06) открывает окно −60…+20 с вокруг аннотации;
@@ -94,7 +106,10 @@ python3 scripts/export_multimodal_lab.py
 python3 scripts/export_seeg_wavelet_data.py
 python3 scripts/export_edf_recruitment.py
 python3 scripts/export_electrodes.py
+python3 scripts/export_gnn_lab.py
 ```
+
+`export_gnn_lab.py` пишет `docs/data/gnn.json` из GraphML объектной модели и `gnn_model_result/*/sEEG-HFOs-8/*result.json`; torch не нужен. `--check` также проверяет, что признаки графа без DFA совпадают с признаками DFA-графа без двух DFA-столбцов, а `tests/test_gnn_lab_export.py` сравнивает матрицу с `gnn_model.data` при установленном torch.
 
 `export_electrodes.py` строит `docs/data/electrodes.json` из `electrode_registration_result/electrode_registration_result.json` (12 стволов, длины, полушария, концы в patient-координатах).
 
@@ -128,6 +143,7 @@ python3 scripts/export_seeg_wavelet_data.py --check
 python3 scripts/export_edf_recruitment.py --check
 python3 scripts/export_electrodes.py --check
 python3 scripts/export_mri_volume.py --check
+python3 scripts/export_gnn_lab.py --check
 ```
 
 `export_mri_volume.py --check` проходит и без опубликованного объёма; если объём есть — проверяет допустимые ключи, размеры, хэши и запись в manifest.
@@ -142,7 +158,7 @@ npx playwright install chromium
 npm run test:graph
 npm run test:browser
 python3 scripts/export_multimodal_lab.py --check
-python3 -m pytest -q tests/test_multimodal_lab_export.py tests/test_mri_volume_export.py
+python3 -m pytest -q tests/test_multimodal_lab_export.py tests/test_mri_volume_export.py tests/test_gnn_lab_export.py
 ```
 
 Браузерный тест подставляет синтетический MRI-фантом (`tests/site/mri-fixture.mjs`) и проверяет синхронность стека sEEG, кэш CWT, связи между секциями, просмотрщик, permalink, RU/EN, тёмную тему, отсутствие внешних запросов и переполнения на 360 px.
@@ -184,6 +200,8 @@ docs/js/filter-core.js          biquad Butterworth и filtfilt для отобр
 docs/js/url-state.js            permalink и реестр экспортируемого состояния
 docs/js/volume-core.js          геометрия срезов, LPS-аффинная матрица, LUT
 docs/js/dicom-viewer.js         ортогональный MRI-просмотрщик
+docs/js/gnn-core.js             параметры GCN/GATv2, нормализация GCN, рецептивное поле, обучение GCN
+docs/js/gnn-lab.js              секция 09 «Как работает GNN»
 docs/data/                      browser-friendly результаты и manifest
 docs/assets/                    производные PNG, без исходных DICOM/NPZ
 scripts/export_multimodal_lab.py offline-экспорт MRI
@@ -191,9 +209,11 @@ scripts/export_seeg_wavelet_data.py экспорт сырых sEEG и меток
 scripts/export_edf_recruitment.py экспорт исходной recruitment z-матрицы
 scripts/export_electrodes.py    экспорт регистрации стволов электродов
 scripts/export_mri_volume.py    экспорт обезличенного MRI-объёма в исходном разрешении
+scripts/export_gnn_lab.py       экспорт графа, признаков и сохранённых запусков GNN
 tests/site/                     Node и Playwright tests
 tests/test_multimodal_lab_export.py export/privacy tests
 tests/test_mri_volume_export.py MRI/electrode export и privacy tests
+tests/test_gnn_lab_export.py    GNN export: совпадение с gnn_model.data
 ```
 
 ## Научные ограничения

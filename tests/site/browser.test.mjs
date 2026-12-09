@@ -72,6 +72,7 @@ try {
   check((await page.locator("#li-value").textContent()).replace("−", "-").includes("-0,109738"), "LI is computed in the browser");
   check(!dataRequests.some((url) => url.includes("seeg") && !url.includes("recruitment")), `Raw sEEG is lazy (${dataRequests.join(" ")})`);
   check(!dataRequests.some((url) => url.includes("/data/mri/")), "MRI volume is lazy");
+  check(!dataRequests.some((url) => url.includes("gnn.json")), "GNN data is lazy");
   check((await page.locator("#graph-stats .stat-box strong").nth(0).textContent()) === "9", "Default graph has nine edges");
   check((await page.locator("#graph-stats .stat-box strong").nth(1).textContent()) === "4", "Default graph has four components");
   check((await page.locator("#view-axial img").getAttribute("src")).includes("asym_0-axial.png"), "Default MRI card belongs to asym_0");
@@ -330,6 +331,48 @@ try {
   await page.locator("#export-state").click();
   const download = await downloadPromise;
   check(download.suggestedFilename() === "seeg-mri-lab-state.json", "State export downloads JSON");
+
+  // --- Section 09: GNN -----------------------------------------------------------------------
+  await page.locator("#gnn").scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector("#gnn")?.dataset.ready === "true", null, { timeout: 30000 });
+  check((await page.locator("#gnn-graph [data-gnn-node]").count()) === 98, "GNN graph draws 97 channels and PEAK");
+  check((await page.locator("#gnn-receptive").getAttribute("data-counts")) === "1,5,97,97,97", "PEAK hub makes the whole graph reachable in two layers");
+  await page.locator("#gnn-peak").uncheck();
+  check((await page.locator("#gnn-graph [data-gnn-node]").count()) === 97, "Removing PEAK hides the hub node");
+  check((await page.locator("#gnn-receptive").getAttribute("data-counts")) !== "1,5,97,97,97", "Without PEAK the receptive field grows more slowly");
+  await page.locator("#gnn-peak").check();
+  await page.locator("#gnn-node").selectOption("EEG CC8");
+  check((await page.locator("#gnn-graph").getAttribute("data-selected")) === "EEG CC8", "Node select drives the graph");
+  check((await page.locator("#gnn-node-detail").textContent()).includes("EEG CC8"), "Node detail follows the selection");
+  check((await page.locator("#gnn-coef-table tbody tr").count()) >= 2, "GCN coefficient table lists neighbours and the self loop");
+  await page.locator('[data-gnn-arch="gat"]').click();
+  await setRange(page, "#gnn-layers", 3);
+  await page.locator("#gnn-hidden").selectOption("8");
+  await setRange(page, "#gnn-heads", 2);
+  await page.locator("#gnn-residual").check();
+  check((await page.locator("#gnn-param-total").textContent()).replace(/\D/g, "") === "1658", "GATv2 3x(8x2)+residual+DFA has 1658 parameters like the saved run");
+  check((await page.locator("#gnn-arch-stats").textContent()).includes("DFA"), "Architecture is matched to the saved DFA runs");
+  await page.locator("#gnn-dfa").uncheck();
+  check((await page.locator("#gnn-param-total").textContent()).replace(/\D/g, "") === "1562", "Without DFA features the same model has 1562 parameters");
+  await setRange(page, "#gnn-epochs", 40);
+  await page.locator("#gnn-train").click();
+  await page.waitForFunction(() => document.querySelector("#gnn-train-status")?.dataset.state === "done", null, { timeout: 60000 });
+  check((await page.locator("#gnn-loss").getAttribute("data-epochs")) === "40", "Browser training runs the requested epochs");
+  check((await page.locator("#gnn-confusion table").count()) === 2, "Training shows train and validation confusion matrices");
+  check((await page.locator("#gnn-color").inputValue()) === "prediction", "Graph switches to predictions after training");
+  await page.locator("#gnn-run").selectOption("baseline_overfit");
+  check((await page.locator("#gnn-run-chart").getAttribute("data-run")) === "baseline_overfit", "Saved run select drives the run chart");
+  check((await page.locator("#gnn-run-chart polyline").count()) === 2, "Single-split run shows train and val loss curves");
+  check((await page.locator("#gnn-compare [data-gnn-run]").count()) === 8, "Comparison chart lists all eight saved runs");
+  check(new URL(page.url()).searchParams.get("gar") === "gat" && new URL(page.url()).searchParams.get("grun") === "baseline_overfit", "GNN controls are in the permalink");
+  const gnnUrl = page.url();
+  const restored = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await routeMriFixture(restored, BASE);
+  await restored.goto(gnnUrl.replace(/#.*$/, "") + "#gnn");
+  await restored.waitForFunction(() => document.querySelector("#gnn")?.dataset.ready === "true", null, { timeout: 30000 });
+  check((await restored.locator("#gnn-param-total").textContent()).replace(/\D/g, "") === "1562", "Permalink restores the GNN architecture");
+  check((await restored.locator("#gnn-graph").getAttribute("data-selected")) === "EEG CC8", "Permalink restores the selected GNN node");
+  await restored.close();
 
   await page.setViewportSize({ width: 360, height: 780 });
   await page.waitForTimeout(300);

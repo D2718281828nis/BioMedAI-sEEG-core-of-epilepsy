@@ -4,15 +4,14 @@ on:
   pull_request:
     paths:
       - "docs/**"
-      - "scripts/export_multimodal_lab.py"
-      - "scripts/export_seeg_wavelet_data.py"
-      - "scripts/export_edf_recruitment.py"
-      - "scripts/export_electrodes.py"
-      - "scripts/export_mri_volume.py"
+      - "scripts/export_*.py"
       - "electrode_registration_result/electrode_registration_result.json"
+      - "object_model_result/sEEG-HFOs-8/*.graphml"
+      - "gnn_model_result/**/*result.json"
       - "tests/site/**"
       - "tests/test_multimodal_lab_export.py"
       - "tests/test_mri_volume_export.py"
+      - "tests/test_gnn_lab_export.py"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/site-check.yml"
@@ -20,18 +19,19 @@ on:
     branches: [main]
     paths:
       - "docs/**"
-      - "scripts/export_multimodal_lab.py"
-      - "scripts/export_seeg_wavelet_data.py"
-      - "scripts/export_edf_recruitment.py"
-      - "scripts/export_electrodes.py"
-      - "scripts/export_mri_volume.py"
+      - "scripts/export_*.py"
       - "electrode_registration_result/electrode_registration_result.json"
+      - "object_model_result/sEEG-HFOs-8/*.graphml"
+      - "gnn_model_result/**/*result.json"
       - "tests/site/**"
       - "tests/test_multimodal_lab_export.py"
       - "tests/test_mri_volume_export.py"
+      - "tests/test_gnn_lab_export.py"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/site-check.yml"
+  # pages.yml runs this same job before every deploy.
+  workflow_call:
 
 permissions:
   contents: read
@@ -62,8 +62,10 @@ jobs:
         run: python scripts/export_electrodes.py --check
       - name: Validate derived MRI volume export (passes when not published)
         run: python scripts/export_mri_volume.py --check
+      - name: Validate GNN graph and saved-run export
+        run: python scripts/export_gnn_lab.py --check
       - name: Run export tests
-        run: python -m pytest -q tests/test_multimodal_lab_export.py tests/test_mri_volume_export.py
+        run: python -m pytest -q tests/test_multimodal_lab_export.py tests/test_mri_volume_export.py tests/test_gnn_lab_export.py
       - name: Run graph and source-value tests
         run: npm run test:graph
       - name: Install Chromium

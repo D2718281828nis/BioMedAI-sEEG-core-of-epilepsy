@@ -10,6 +10,10 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.23", "scipy>=1.10", "matplotlib>=3.7", "mne>=1.6", "networkx>=3.0", "pydicom>=2.4",
                "torch>=2.0", "torch-geometric>=2.4", "scikit-learn>=1.3", "threadpoolctl>=3.0"]
 
+[project.optional-dependencies]
+# Test-only: pytest, plus edfio, which MNE needs to write the temporary EDF files in tests/test_agent.py.
+dev = ["pytest>=8", "edfio>=0.4"]
+
 [project.scripts]
 seeg-event-agent = "extreme_event_agent.cli:main"
 seeg-dicom-viewer = "dicom_viewer.viewer:main"

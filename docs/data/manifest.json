@@ -6,6 +6,22 @@
       "source": "electrode_registration_result/electrode_registration_result.json",
       "source_sha256": "c8b596ce19640e705fff1b357eba81a83aa0bab57ab6f8c011db513924dafd82"
     },
+    "gnn": {
+      "output_sha256": "ae59659db52eff4227614c4852dbcb647d12cd2272108e57e6517f3c39137441",
+      "script": "scripts/export_gnn_lab.py",
+      "sources_sha256": {
+        "gnn_model_result/attention/sEEG-HFOs-8/gnn_model_result.json": "1c22f0baef313d9a252d08288ab895fa8fc027540640803fbdb73d02a9e0a11e",
+        "gnn_model_result/attention_deep/sEEG-HFOs-8/gnn_model_result.json": "8243c15892d0cb3fde8cdd33b86d428e24bac162cad53963ea6a3a5b3617ec2d",
+        "gnn_model_result/attention_deep_cv/sEEG-HFOs-8/gnn_cv_result.json": "c769d949df07be60702cfaccd0fd022bef78d8b4eff7db36b6c69da1548ab6de",
+        "gnn_model_result/attention_deep_cv_shaft/sEEG-HFOs-8/gnn_cv_result.json": "5ceadc125c1e887f5a41d163d0e2084e62e3832d85e30e47cd376b31d8ccfb1c",
+        "gnn_model_result/attention_deep_dfa_cv/sEEG-HFOs-8/gnn_cv_result.json": "3a645e4628ab533f3fc297610f9c877321d4168b7f646cf3bfd1edc3e5d9c37d",
+        "gnn_model_result/attention_deep_dfa_cv_shaft/sEEG-HFOs-8/gnn_cv_result.json": "4c1fc09f3489ee5fcc384e61f80e3e013c1af52ff185546bda2208451b63b52b",
+        "gnn_model_result/baseline_overfit/sEEG-HFOs-8/gnn_model_result.json": "b938f56fe386a33ddd8b3b7a272c703f14c88c1bb6b615804cb9acce9b8da4c6",
+        "gnn_model_result/regularized/sEEG-HFOs-8/gnn_model_result.json": "8855bd2084051aad3a6f990ed7c3c26294505adc89306c97658a17aa6963f306",
+        "object_model_result/sEEG-HFOs-8/object_model_graph.graphml": "28509640e3fda251f43f131537661c9236373ea01feca396ca85d0b5bf67133b",
+        "object_model_result/sEEG-HFOs-8/object_model_graph_dfa.graphml": "1c3bd63024d295da224f6951cf276ad1afa69408b59151f0843c49a0d34d1a08"
+      }
+    },
     "mri_volume": {
       "files": {
         "data/mri/anomaly.u8.bin.gz": "2339ace2679e202eda97afa18a64fa03eca08e242835ac1054759d640fb3e2f0",

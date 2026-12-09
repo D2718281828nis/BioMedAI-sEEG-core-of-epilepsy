@@ -393,3 +393,50 @@ tbody tr[tabindex]:hover, tbody tr.selected { background: var(--accent-soft); }
 /* sEEG preprocessing group */
 .seeg-preprocess { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; flex-basis: 100%; margin: 0; padding: .5rem .8rem .7rem; border: 1px solid var(--border); border-radius: .6rem; }
 .seeg-preprocess legend { padding: 0 .3rem; font-size: .8rem; font-weight: 600; color: var(--muted); }
+
+/* Section 09: how the GNN works */
+.gnn-step { margin: 2rem 0 .6rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.gnn-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.gnn-graph-card { margin: 0; }
+.gnn-side { display: grid; gap: .8rem; min-width: 0; }
+.gnn-side .gnn-controls { margin: 0; }
+.gnn-controls output { color: var(--text); font-weight: 700; }
+.gnn-controls input:disabled, .gnn-controls select:disabled { opacity: .45; }
+.gnn-feature-table { max-height: 18rem; margin-top: .6rem; }
+.gnn-feature-table td, .gnn-feature-table th { padding: .3rem .55rem; }
+.chart .gnn-edge { fill: none; stroke: var(--muted); stroke-opacity: .12; stroke-width: .8; }
+.chart .gnn-edge.recruitment { stroke-dasharray: 2 3; }
+.chart .gnn-edge.active { stroke: var(--accent); stroke-opacity: .32; }
+.chart .gnn-edge.hot { stroke: #f0ad28; stroke-opacity: .95; stroke-width: 1.6; }
+.chart .gnn-node { stroke: var(--surface); stroke-width: 1.2; cursor: pointer; transition: opacity .15s; }
+.chart .gnn-node.faded { opacity: .2; }
+.chart .gnn-node.selected { stroke: #f0ad28; stroke-width: 3.5; opacity: 1; }
+.chart .gnn-node.val { stroke: var(--text); stroke-dasharray: 2 1.5; stroke-width: 1.6; }
+.chart .gnn-node.wrong { stroke: #f0ad28; stroke-width: 3; }
+.gnn-swatch { display: inline-block; width: .8rem; height: .8rem; margin: 0 .25rem 0 .6rem; border-radius: 50%; vertical-align: middle; }
+.gnn-swatch.ring-wrong { border: 3px solid #f0ad28; }
+.gnn-swatch.ring-val { border: 2px dashed var(--text); }
+.chart .gnn-bar { fill: var(--accent); fill-opacity: .55; }
+.chart .gnn-bar.current { fill-opacity: 1; }
+.chart .gnn-bar.best { fill: var(--asym); fill-opacity: .8; }
+.chart .gnn-bar.cv { fill: var(--left); fill-opacity: .75; }
+.chart .gnn-bar.single { fill: var(--right); fill-opacity: .75; }
+.chart .gnn-other { fill: var(--surface); stroke: var(--asym); stroke-width: 2; }
+.chart .gnn-line { fill: none; stroke-width: 2; }
+.chart .gnn-line.dashed { stroke-dasharray: 5 4; stroke-width: 1.5; }
+.chart .gnn-marker { stroke: #f0ad28; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.chart .gnn-block { fill: var(--accent); fill-opacity: .8; }
+.chart .gnn-block.input { fill: var(--muted); }
+.chart .gnn-arrow { stroke: var(--muted); stroke-width: 1.5; }
+.chart .gnn-whisker { stroke: var(--text); stroke-width: 2; }
+.chart .gnn-mean { fill: var(--text); }
+.chart .gnn-reference { stroke: var(--asym); stroke-dasharray: 4 3; stroke-width: 1; }
+.chart .gnn-run-row { cursor: pointer; }
+.chart .gnn-run-row.selected text { fill: var(--accent-strong); font-weight: 800; }
+.gnn-matrix { margin-top: .8rem; }
+.gnn-matrix table { width: auto; margin-top: .35rem; }
+.gnn-matrix td.gnn-cell { min-width: 4.5rem; text-align: center; font-weight: 700; background: color-mix(in srgb, var(--asym) calc(var(--share) * 100%), var(--surface)); }
+.gnn-matrix td.gnn-cell.diag { background: color-mix(in srgb, var(--good) calc(var(--share) * 100% + 8%), var(--surface)); }
+@media (max-width: 1100px) {
+  .gnn-layout { grid-template-columns: minmax(0, 1fr); }
+}
