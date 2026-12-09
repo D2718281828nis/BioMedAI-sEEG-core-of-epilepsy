@@ -25,6 +25,51 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def window_from_model(model) -> dict:
+    baseline = float(model["window"]["baseline_seconds"])
+    washout = int(model["reservoir_config"]["washout"])
+    sfreq = float(model["window"]["sfreq"])
+    return {
+        "start_seconds": -baseline,
+        "end_seconds": float(model["window"]["analysis_seconds"]),
+        "sfreq": sfreq,
+        "washout_end_seconds": -baseline + washout / sfreq,
+    }
+
+
+def check() -> None:
+    """Validate the committed export.
+
+    ``model_result/`` is tracked, so the window, the reservoir hash and the panel-D channels are always
+    checked against it. ``seeg_agent_output/`` is git-ignored (it is regenerated from the EDF), so on a
+    clean checkout such as CI the panel-A source is absent; then the payload is checked for internal
+    consistency instead, and the comparison against the source runs wherever the source exists.
+    """
+    model = read_json(MODEL_RESULT)
+    payload = read_json(OUTPUT)
+    ids = [channel["id"] for channel in payload["channels"]]
+    assert payload["format"] == "raw-seeg-samples-for-browser-cwt-v1"
+    assert payload["wavelet_precomputed"] is False
+    assert payload["window"] == window_from_model(model)
+    assert payload["source_sha256"]["reservoir"] == sha256(MODEL_RESULT), "model_result changed; re-export"
+    assert set(model["per_channel_evaluation"]["onset_seconds"]).issubset(ids)
+    assert len(ids) == len(set(ids))
+    assert payload["annotations"] == payload["event"]["annotations"]
+    expected_samples = round((payload["window"]["end_seconds"] - payload["window"]["start_seconds"]) * payload["window"]["sfreq"])
+    for channel in payload["channels"]:
+        assert len(channel["values_uv"]) == channel["sample_count"]
+        assert abs(channel["sample_count"] - expected_samples) <= 1, channel["id"]
+    if EDF_ANALYSIS.exists():
+        _, analysis, names, _ = metadata()
+        assert ids == names
+        assert payload["annotations"] == analysis["annotated_event"]["annotations"]
+        assert payload["source_sha256"]["edf_analysis"] == sha256(EDF_ANALYSIS), "analysis.json changed; re-export"
+        print("sEEG raw-data export validation passed; no wavelet maps are precomputed.")
+    else:
+        print("sEEG raw-data export validation passed (seeg_agent_output/ absent: internal consistency and "
+              "model_result checks only); no wavelet maps are precomputed.")
+
+
 def metadata():
     model = read_json(MODEL_RESULT)
     analysis = read_json(EDF_ANALYSIS)
@@ -34,30 +79,16 @@ def metadata():
     required = set(process["earliest_contacts"]) | set(process["prior_matched"]) | set(d_evaluation["onset_seconds"])
     if not required.issubset(names):
         raise ValueError("EDF channel list does not contain every panel A/D channel")
-    baseline = float(model["window"]["baseline_seconds"])
-    washout = int(model["reservoir_config"]["washout"])
-    sfreq = float(model["window"]["sfreq"])
-    return model, analysis, names, {
-        "start_seconds": -baseline,
-        "end_seconds": float(model["window"]["analysis_seconds"]),
-        "sfreq": sfreq,
-        "washout_end_seconds": -baseline + washout / sfreq,
-    }
+    return model, analysis, names, window_from_model(model)
 
 
 def export(check_only: bool = False) -> None:
+    if check_only:
+        check()
+        return
     model, analysis, names, window = metadata()
     process = analysis["brain_process"]
     d_evaluation = model["per_channel_evaluation"]
-    if check_only:
-        payload = read_json(OUTPUT)
-        assert [channel["id"] for channel in payload["channels"]] == names
-        assert payload["window"] == window
-        assert payload["annotations"] == analysis["annotated_event"]["annotations"]
-        for channel in payload["channels"]:
-            assert len(channel["values_uv"]) == channel["sample_count"]
-        print("sEEG raw-data export validation passed; no wavelet maps are precomputed.")
-        return
 
     for import_root in (ROOT / "src", ROOT):
         if str(import_root) not in sys.path:
